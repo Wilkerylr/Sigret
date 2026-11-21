@@ -62,13 +62,14 @@ export function useHistorialCambios() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filtros, paginaActual, itemsPorPagina]);
 
-  const actualizarFiltro = useCallback((
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
-  ) => {
-    const { name, value } = e.target;
-    setFiltros(prev => ({ ...prev, [name]: value }));
-    setPaginaActual(1);
-  }, []);
+  const actualizarFiltro = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+      const { name, value } = e.target;
+      setFiltros((prev) => ({ ...prev, [name]: value }));
+      setPaginaActual(1);
+    },
+    [],
+  );
 
   const limpiarFiltros = useCallback(() => {
     setFiltros({ ...FILTROS_INICIALES });
@@ -85,25 +86,34 @@ export function useHistorialCambios() {
   }, []);
 
   const toggleExpandir = useCallback((id: string) => {
-    setEntradaExpandida(prev => prev === id ? null : id);
+    setEntradaExpandida((prev) => (prev === id ? null : id));
   }, []);
 
   const getColorAccion = useCallback((accion: EntradaHistorial['accion']): string => {
     switch (accion) {
-      case 'creacion': return '#10b981';
-      case 'edicion': return '#3b82f6';
-      case 'eliminacion': return '#ef4444';
-      default: return '#6b7280';
+      case 'creacion':
+        return '#10b981';
+      case 'edicion':
+        return '#3b82f6';
+      case 'eliminacion':
+        return '#ef4444';
+      default:
+        return '#6b7280';
     }
   }, []);
 
   const getTextoAccion = useCallback((accion: EntradaHistorial['accion']): string => {
     switch (accion) {
-      case 'creacion': return 'Creación';
-      case 'edicion': return 'Edición';
-      case 'eliminacion': return 'Eliminación';
-      case 'restauracion': return 'Restauración';
-      default: return accion;
+      case 'creacion':
+        return 'Creación';
+      case 'edicion':
+        return 'Edición';
+      case 'eliminacion':
+        return 'Eliminación';
+      case 'restauracion':
+        return 'Restauración';
+      default:
+        return accion;
     }
   }, []);
 

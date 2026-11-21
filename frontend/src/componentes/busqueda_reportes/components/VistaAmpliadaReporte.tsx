@@ -24,11 +24,11 @@ const VistaAmpliadaReporte: React.FC<VistaAmpliadaReporteProps> = ({ reporte, on
       </div>
 
       <div className="vista-ampliada-cuerpo">
-
         {/* Datos del Cliente */}
         <section className="vista-ampliada-seccion">
           <div className="vista-ampliada-seccion-header">
-            <File size={18} /><span>Datos del Cliente</span>
+            <File size={18} />
+            <span>Datos del Cliente</span>
           </div>
           <div className="vista-ampliada-grid">
             <div className="vista-ampliada-campo">
@@ -45,7 +45,8 @@ const VistaAmpliadaReporte: React.FC<VistaAmpliadaReporteProps> = ({ reporte, on
         {/* Datos del Servicio */}
         <section className="vista-ampliada-seccion">
           <div className="vista-ampliada-seccion-header">
-            <FileText size={18} /><span>Datos del Servicio</span>
+            <FileText size={18} />
+            <span>Datos del Servicio</span>
           </div>
           <div className="vista-ampliada-grid">
             <div className="vista-ampliada-campo vista-ampliada-campo-ancho">
@@ -78,7 +79,8 @@ const VistaAmpliadaReporte: React.FC<VistaAmpliadaReporteProps> = ({ reporte, on
         {/* Repuestos Empleados */}
         <section className="vista-ampliada-seccion">
           <div className="vista-ampliada-seccion-header">
-            <Package size={18} /><span>Repuestos Empleados</span>
+            <Package size={18} />
+            <span>Repuestos Empleados</span>
           </div>
           <div className="vista-ampliada-repuestos">
             {reporte.repuestos && reporte.repuestos.length > 0 ? (
@@ -86,7 +88,9 @@ const VistaAmpliadaReporte: React.FC<VistaAmpliadaReporteProps> = ({ reporte, on
                 {reporte.repuestos.map((r) => (
                   <li key={r.id || r.nombre} className="vista-ampliada-item-repuesto">
                     <span className="vista-ampliada-repuesto-nombre">{r.nombre}</span>
-                    <span className="vista-ampliada-repuesto-cantidad">{r.cantidad > 1 ? r.cantidad + ' x' : ''}</span>
+                    <span className="vista-ampliada-repuesto-cantidad">
+                      {r.cantidad > 1 ? r.cantidad + ' x' : ''}
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -99,7 +103,8 @@ const VistaAmpliadaReporte: React.FC<VistaAmpliadaReporteProps> = ({ reporte, on
         {/* Etiquetas y Técnicos */}
         <section className="vista-ampliada-seccion">
           <div className="vista-ampliada-seccion-header">
-            <Users size={18} /><span>Etiquetas y Técnicos</span>
+            <Users size={18} />
+            <span>Etiquetas y Técnicos</span>
           </div>
           <div className="vista-ampliada-grid vista-ampliada-grid-dos">
             <div className="vista-ampliada-campo">
@@ -107,7 +112,9 @@ const VistaAmpliadaReporte: React.FC<VistaAmpliadaReporteProps> = ({ reporte, on
               <div className="vista-ampliada-etiquetas">
                 {reporte.etiquetas && reporte.etiquetas.length > 0 ? (
                   reporte.etiquetas.map((e) => (
-                    <span key={e} className="vista-ampliada-tag">{e}</span>
+                    <span key={e} className="vista-ampliada-tag">
+                      {e}
+                    </span>
                   ))
                 ) : (
                   <span className="vista-ampliada-texto-vacio">Sin etiquetas</span>
@@ -119,7 +126,9 @@ const VistaAmpliadaReporte: React.FC<VistaAmpliadaReporteProps> = ({ reporte, on
               <div className="vista-ampliada-tecnicos">
                 {reporte.tecnicos && reporte.tecnicos.length > 0 ? (
                   reporte.tecnicos.map((t) => (
-                    <span key={t} className="vista-ampliada-tag">{t}</span>
+                    <span key={t} className="vista-ampliada-tag">
+                      {t}
+                    </span>
                   ))
                 ) : (
                   <span className="vista-ampliada-texto-vacio">Sin técnicos asignados</span>
@@ -132,7 +141,8 @@ const VistaAmpliadaReporte: React.FC<VistaAmpliadaReporteProps> = ({ reporte, on
         {/* Datos de Control */}
         <section className="vista-ampliada-seccion">
           <div className="vista-ampliada-seccion-header">
-            <ClipboardList size={18} /><span>Datos de Control</span>
+            <ClipboardList size={18} />
+            <span>Datos de Control</span>
           </div>
           <div className="vista-ampliada-grid">
             <div className="vista-ampliada-campo">
@@ -161,7 +171,6 @@ const VistaAmpliadaReporte: React.FC<VistaAmpliadaReporteProps> = ({ reporte, on
             </div>
           </div>
         </section>
-
       </div>
     </div>
   );

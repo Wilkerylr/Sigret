@@ -40,14 +40,11 @@ export function useGestionPlantillas() {
 
   useEffect(() => {
     cargarPlantillas();
-     
   }, []);
 
-  const actualizarFiltro = useCallback((
-    e: React.ChangeEvent<HTMLInputElement>
-  ) => {
+  const actualizarFiltro = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setFiltros(prev => ({ ...prev, [name]: value }));
+    setFiltros((prev) => ({ ...prev, [name]: value }));
   }, []);
 
   const limpiarFiltros = useCallback(() => {
@@ -59,11 +56,11 @@ export function useGestionPlantillas() {
 
     if (filtros.nombre.trim()) {
       const term = filtros.nombre.toLowerCase().trim();
-      resultado = resultado.filter(p => p.nombre.toLowerCase().includes(term));
+      resultado = resultado.filter((p) => p.nombre.toLowerCase().includes(term));
     }
     if (filtros.descripcion.trim()) {
       const term = filtros.descripcion.toLowerCase().trim();
-      resultado = resultado.filter(p => p.descripcion?.toLowerCase().includes(term));
+      resultado = resultado.filter((p) => p.descripcion?.toLowerCase().includes(term));
     }
 
     return resultado;
@@ -76,9 +73,14 @@ export function useGestionPlantillas() {
 
   const iniciarCreacion = useCallback(() => {
     setPlantillaEditando({
-      id: 0, nombre: '', descripcion: '', equipo: '',
-      descripcionFalla: '', trabajoRealizado: '',
-      estado: null, etiqueta: null,
+      id: 0,
+      nombre: '',
+      descripcion: '',
+      equipo: '',
+      descripcionFalla: '',
+      trabajoRealizado: '',
+      estado: null,
+      etiqueta: null,
     });
     setModoCrear(true);
   }, []);

@@ -14,7 +14,9 @@ interface EtiquetasTecnicosProps {
   onAgregarTecnico: () => void;
   onEliminarTecnico: (index: number) => void;
   onNuevoEtiqueta?: (nombre: string) => Promise<{ value: string; label: string }>;
-  onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => void;
+  onChange: (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
+  ) => void;
 }
 
 const EtiquetasTecnicos: React.FC<EtiquetasTecnicosProps> = ({

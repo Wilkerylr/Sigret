@@ -49,7 +49,7 @@ app.use(
       if (res.statusCode >= 400) return 'warn';
       return 'info';
     },
-  })
+  }),
 );
 
 // Body parser con límite explícito
@@ -58,7 +58,9 @@ app.use(express.json({ limit: '1mb' }));
 // CORS: solo orígenes permitidos
 const origenesPermitidos = CORS_ORIGIN;
 if (origenesPermitidos.length === 0 && process.env.NODE_ENV !== 'production') {
-  logger.warn('[CORS] Advertencia: CORS_ORIGIN no está configurado. Se permitirán todas las solicitudes (solo desarrollo).');
+  logger.warn(
+    '[CORS] Advertencia: CORS_ORIGIN no está configurado. Se permitirán todas las solicitudes (solo desarrollo).',
+  );
 }
 app.use(
   cors({
@@ -70,10 +72,7 @@ app.use(
       // En desarrollo, permitir cualquier origen localhost (cualquier puerto)
       // para evitar problemas de CORS cuando Vite cambia de puerto.
       if (process.env.NODE_ENV !== 'production') {
-        if (
-          origin.startsWith('http://localhost:') ||
-          origin.startsWith('http://127.0.0.1:')
-        ) {
+        if (origin.startsWith('http://localhost:') || origin.startsWith('http://127.0.0.1:')) {
           return callback(null, true);
         }
         // Si no hay orígenes configurados, permitir todos en desarrollo.
@@ -87,7 +86,7 @@ app.use(
       return callback(new Error(`Origen no permitido por CORS: ${origin}`));
     },
     credentials: true,
-  })
+  }),
 );
 
 // Limitador global de peticiones (evita abuso)
@@ -129,11 +128,11 @@ const { testConnection } = require('./db/supabase');
 
 // Probar conexión al iniciar (no bloquea el arranque)
 testConnection().then((conectado) => {
-    if (conectado) {
-        logger.info('✅ Base de datos conectada correctamente');
-    } else {
-        logger.warn('⚠️  No se pudo conectar a Supabase. Verifica las credenciales en .env');
-    }
+  if (conectado) {
+    logger.info('✅ Base de datos conectada correctamente');
+  } else {
+    logger.warn('⚠️  No se pudo conectar a Supabase. Verifica las credenciales en .env');
+  }
 });
 
 // ==========================================
@@ -142,11 +141,11 @@ testConnection().then((conectado) => {
 
 // Health check
 app.get('/', (req, res) => {
-    res.send('Servidor corriendo');
+  res.send('Servidor corriendo');
 });
 
 app.get('/ping', (req, res) => {
-    res.send('Pong');
+  res.send('Pong');
 });
 
 // --- Módulo de Autenticación ---
@@ -203,23 +202,23 @@ app.use('/api/estadisticas', estadisticasRouter);
 
 // 404 - Ruta no encontrada
 app.use((req, res) => {
-    res.status(404).json({ error: 'Ruta no encontrada' });
+  res.status(404).json({ error: 'Ruta no encontrada' });
 });
 
 // 500 - Error interno del servidor
 app.use((err, req, res, _next) => {
-    // Error de CORS (origen no permitido)
-    if (err.message && err.message.includes('CORS')) {
-        return res.status(403).json({ error: err.message });
-    }
-    logger.error('[SERVER] Error:', err);
-    res.status(500).json({ error: 'Error interno del servidor' });
+  // Error de CORS (origen no permitido)
+  if (err.message && err.message.includes('CORS')) {
+    return res.status(403).json({ error: err.message });
+  }
+  logger.error('[SERVER] Error:', err);
+  res.status(500).json({ error: 'Error interno del servidor' });
 });
 
 // ==========================================
 // INICIALIZAR SERVIDOR
 // ==========================================
 app.listen(PUERTO, () => {
-    logger.info(`🚀 Servidor corriendo en http://localhost:${PUERTO}`);
-    logger.info(`📋 Endpoint de usuarios: http://localhost:${PUERTO}/api/usuarios`);
+  logger.info(`🚀 Servidor corriendo en http://localhost:${PUERTO}`);
+  logger.info(`📋 Endpoint de usuarios: http://localhost:${PUERTO}/api/usuarios`);
 });

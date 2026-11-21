@@ -14,28 +14,15 @@ interface EmptyStateProps {
   };
 }
 
-const EmptyState: React.FC<EmptyStateProps> = ({
-  mensaje,
-  descripcion,
-  icono,
-  accion,
-}) => {
+const EmptyState: React.FC<EmptyStateProps> = ({ mensaje, descripcion, icono, accion }) => {
   return (
     <div className="empty-state">
       <div className="empty-state-contenido">
-        <div className="empty-state-icono">
-          {icono || <Inbox size={48} />}
-        </div>
+        <div className="empty-state-icono">{icono || <Inbox size={48} />}</div>
         <p className="empty-state-mensaje">{mensaje}</p>
-        {descripcion && (
-          <p className="empty-state-descripcion">{descripcion}</p>
-        )}
+        {descripcion && <p className="empty-state-descripcion">{descripcion}</p>}
         {accion && (
-          <button
-            type="button"
-            className="empty-state-btn"
-            onClick={accion.onClick}
-          >
+          <button type="button" className="empty-state-btn" onClick={accion.onClick}>
             {accion.etiqueta}
           </button>
         )}

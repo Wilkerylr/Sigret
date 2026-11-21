@@ -7,7 +7,9 @@ interface DatosServicioProps {
   posibleCausa: string;
   anotaciones: string;
   reportadoPor: string;
-  onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => void;
+  onChange: (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
+  ) => void;
 }
 
 const DatosServicio: React.FC<DatosServicioProps> = ({
@@ -49,7 +51,7 @@ const DatosServicio: React.FC<DatosServicioProps> = ({
         type="textarea"
         required={true}
       />
-      
+
       <CampoFormulario
         label="Posible causa"
         name="posibleCausa"
@@ -58,7 +60,7 @@ const DatosServicio: React.FC<DatosServicioProps> = ({
         placeholder="Solo debe ser llenado en caso de tener pruebas suficientes para conocer la causa de la falla (muestras de agua, circuitos quemados por alto voltaje, etc)"
         type="textarea"
       />
-      
+
       <CampoFormulario
         label="Anotaciones"
         name="anotaciones"

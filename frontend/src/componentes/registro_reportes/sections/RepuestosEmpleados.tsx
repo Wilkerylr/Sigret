@@ -10,7 +10,9 @@ interface RepuestosEmpleadosProps {
   opcionesRepuestos: Opcion[];
   onAgregar: () => void;
   onEliminar: (index: number) => void;
-  onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => void;
+  onChange: (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
+  ) => void;
   onNumericChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   onNuevoRepuesto?: (nombre: string) => Promise<{ value: string; label: string }>;
 }
@@ -41,7 +43,7 @@ const RepuestosEmpleados: React.FC<RepuestosEmpleadosProps> = ({
       tipo="conCantidad"
       requerido={false}
       inputCantidad={{
-        name: "cantidad",
+        name: 'cantidad',
         value: cantidad,
         onChange: onNumericChange,
       }}

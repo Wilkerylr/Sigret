@@ -57,14 +57,11 @@ const TabEtiquetas: React.FC = () => {
           <div>
             <h2 className="tab-titulo">Sistema de Etiquetas</h2>
             <p className="tab-descripcion">
-              Gestiona las etiquetas (tags) para organizar, categorizar y filtrar los reportes técnicos.
+              Gestiona las etiquetas (tags) para organizar, categorizar y filtrar los reportes
+              técnicos.
             </p>
           </div>
-          <button
-            type="button"
-            className="tab-btn-agregar"
-            onClick={iniciarCreacion}
-          >
+          <button type="button" className="tab-btn-agregar" onClick={iniciarCreacion}>
             <Plus size={16} />
             Agregar Etiqueta
           </button>
@@ -75,7 +72,9 @@ const TabEtiquetas: React.FC = () => {
       <div className="tab-filtros">
         <div className="tab-filtros-grid">
           <div className="tab-filtro-grupo">
-            <label className="tab-filtro-label" htmlFor="etq-nombre">Nombre</label>
+            <label className="tab-filtro-label" htmlFor="etq-nombre">
+              Nombre
+            </label>
             <div className="tab-filtro-input-wrapper">
               <Search size={14} className="tab-filtro-icono" />
               <input

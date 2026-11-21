@@ -24,7 +24,8 @@ function formatearServicio(servicio) {
     tecnico: servicio.usuarios
       ? {
           id: servicio.usuarios.id,
-          nombre: `${servicio.usuarios.nombre_usuario} ${servicio.usuarios.apellido_usuario}`.trim(),
+          nombre:
+            `${servicio.usuarios.nombre_usuario} ${servicio.usuarios.apellido_usuario}`.trim(),
         }
       : null,
     reporte: servicio.reportes
@@ -48,10 +49,14 @@ router.post('/', verificarToken, requiereAdmin, async (req, res) => {
     const { tecnicoId, reporteId } = req.body;
 
     if (!tecnicoId || isNaN(Number(tecnicoId))) {
-      return res.status(400).json({ error: 'El campo "tecnicoId" es obligatorio y debe ser un número' });
+      return res
+        .status(400)
+        .json({ error: 'El campo "tecnicoId" es obligatorio y debe ser un número' });
     }
     if (!reporteId || isNaN(Number(reporteId))) {
-      return res.status(400).json({ error: 'El campo "reporteId" es obligatorio y debe ser un número' });
+      return res
+        .status(400)
+        .json({ error: 'El campo "reporteId" es obligatorio y debe ser un número' });
     }
 
     // Verificar que el técnico exista y esté activo
@@ -96,11 +101,13 @@ router.post('/', verificarToken, requiereAdmin, async (req, res) => {
         tecnico_servicio: Number(tecnicoId),
         reporte_servicio: Number(reporteId),
       })
-      .select(`
+      .select(
+        `
         id,
         usuarios ( id, nombre_usuario, apellido_usuario ),
         reportes ( id, numero_reporte, equipo_reporte )
-      `)
+      `,
+      )
       .single();
 
     if (error) {
@@ -130,11 +137,13 @@ router.get('/', verificarToken, async (req, res) => {
 
     let query = supabase
       .from('servicios_tecnicos')
-      .select(`
+      .select(
+        `
         id,
         usuarios ( id, nombre_usuario, apellido_usuario ),
         reportes ( id, numero_reporte, equipo_reporte )
-      `)
+      `,
+      )
       .order('id', { ascending: false });
 
     if (tecnicoId && !isNaN(Number(tecnicoId))) {
@@ -173,11 +182,13 @@ router.get('/tecnico/:tecnicoId', verificarToken, async (req, res) => {
 
     const { data, error } = await supabase
       .from('servicios_tecnicos')
-      .select(`
+      .select(
+        `
         id,
         usuarios ( id, nombre_usuario, apellido_usuario ),
         reportes ( id, numero_reporte, equipo_reporte )
-      `)
+      `,
+      )
       .eq('tecnico_servicio', tecnicoId)
       .order('id', { ascending: false });
 
@@ -216,10 +227,7 @@ router.delete('/:id', verificarToken, requiereAdmin, async (req, res) => {
       return res.status(404).json({ error: 'Servicio no encontrado' });
     }
 
-    const { error } = await supabase
-      .from('servicios_tecnicos')
-      .delete()
-      .eq('id', servicioId);
+    const { error } = await supabase.from('servicios_tecnicos').delete().eq('id', servicioId);
 
     if (error) {
       logger.error('[SERVICIOS-TECNICOS] Error al desasignar:', error.message);

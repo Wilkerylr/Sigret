@@ -78,7 +78,10 @@ export const validarNumeroPositivo = (valor: string): ValidacionResultado => {
   return { valido: true };
 };
 
-export const validarCampoRequerido = (valor: string | any[], campo: string): ValidacionResultado => {
+export const validarCampoRequerido = (
+  valor: string | any[],
+  campo: string,
+): ValidacionResultado => {
   if (Array.isArray(valor)) {
     if (valor.length === 0) {
       return {

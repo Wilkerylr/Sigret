@@ -84,9 +84,7 @@ function TablaGenerica<T extends Record<string, any>>({
                 </th>
               ))}
               {acciones && acciones.length > 0 && (
-                <th className="tabla-generica-th tabla-generica-th-acciones">
-                  Acciones
-                </th>
+                <th className="tabla-generica-th tabla-generica-th-acciones">Acciones</th>
               )}
             </tr>
           </thead>
@@ -94,13 +92,8 @@ function TablaGenerica<T extends Record<string, any>>({
             {datos.map((fila, index) => (
               <tr key={getKey(fila, index)} className="tabla-generica-tr">
                 {columnas.map((col) => (
-                  <td
-                    key={col.key}
-                    className={`tabla-generica-td ${col.className || ''}`}
-                  >
-                    {col.render
-                      ? col.render(fila[col.key], fila)
-                      : String(fila[col.key] ?? '—')}
+                  <td key={col.key} className={`tabla-generica-td ${col.className || ''}`}>
+                    {col.render ? col.render(fila[col.key], fila) : String(fila[col.key] ?? '—')}
                   </td>
                 ))}
                 {acciones && acciones.length > 0 && (
@@ -117,9 +110,7 @@ function TablaGenerica<T extends Record<string, any>>({
                             title={acc.etiqueta}
                           >
                             {acc.icono}
-                            <span className="tabla-generica-btn-texto">
-                              {acc.etiqueta}
-                            </span>
+                            <span className="tabla-generica-btn-texto">{acc.etiqueta}</span>
                           </button>
                         ))}
                     </div>
@@ -148,7 +139,9 @@ function TablaGenerica<T extends Record<string, any>>({
                   onChange={(e) => onCambiarItemsPorPagina(Number(e.target.value))}
                 >
                   {[5, 10, 15, 20, 30].map((n) => (
-                    <option key={n} value={n}>{n}</option>
+                    <option key={n} value={n}>
+                      {n}
+                    </option>
                   ))}
                 </select>
               </div>
@@ -179,7 +172,7 @@ function TablaGenerica<T extends Record<string, any>>({
                   items.push(
                     <span key={`dots-${p}`} className="tabla-generica-paginacion-dots">
                       ...
-                    </span>
+                    </span>,
                   );
                 }
                 items.push(
@@ -192,7 +185,7 @@ function TablaGenerica<T extends Record<string, any>>({
                     aria-current={p === paginaActual ? 'page' : undefined}
                   >
                     {p}
-                  </button>
+                  </button>,
                 );
                 return items;
               })}

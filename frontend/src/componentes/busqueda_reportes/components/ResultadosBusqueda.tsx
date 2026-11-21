@@ -69,17 +69,12 @@ const ResultadosBusqueda: React.FC<ResultadosBusquedaProps> = ({
 
       {resultados.map((reporte) => (
         <div key={reporte.id} className="busqueda-resultado-card">
-          <div
-            className="busqueda-resultado-header"
-            onClick={() => toggleExpandir(reporte.id)}
-          >
+          <div className="busqueda-resultado-header" onClick={() => toggleExpandir(reporte.id)}>
             <div className="busqueda-resultado-info">
               <span className="busqueda-resultado-titulo">
                 {reporte.numeroReporte} — {reporte.cliente}
               </span>
-              <span className="busqueda-resultado-subtitulo">
-                {reporte.equipo}
-              </span>
+              <span className="busqueda-resultado-subtitulo">{reporte.equipo}</span>
               <div className="busqueda-resultado-meta">
                 <span>📅 {reporte.fechaReporte}</span>
                 <span>🏷️ {reporte.etiquetas.join(', ') || 'Sin etiquetas'}</span>
@@ -111,15 +106,10 @@ const ResultadosBusqueda: React.FC<ResultadosBusquedaProps> = ({
             </div>
           </div>
 
-          {expandidoId === reporte.id && (
-            <DetalleResumen reporte={reporte} />
-          )}
+          {expandidoId === reporte.id && <DetalleResumen reporte={reporte} />}
 
           {ampliadoId === reporte.id && (
-            <VistaAmpliadaReporte
-              reporte={reporte}
-              onCerrar={() => setAmpliadoId(null)}
-            />
+            <VistaAmpliadaReporte reporte={reporte} onCerrar={() => setAmpliadoId(null)} />
           )}
         </div>
       ))}

@@ -26,11 +26,9 @@ const SALT_ROUNDS = 10;
  * Se distingue del token normal porque tiene un purpose explícito.
  */
 function generarTokenTemporal(usuarioId, email) {
-  return jwt.sign(
-    { id: usuarioId, email, purpose: 'recuperar_contraseña' },
-    JWT_SECRET,
-    { expiresIn: '15m' }
-  );
+  return jwt.sign({ id: usuarioId, email, purpose: 'recuperar_contraseña' }, JWT_SECRET, {
+    expiresIn: '15m',
+  });
 }
 
 /**
@@ -121,9 +119,7 @@ router.post('/registrar-preguntas', verificarToken, async (req, res) => {
       });
     }
 
-    const { error: insertError } = await supabase
-      .from('respuestas_seguridad')
-      .insert(inserts);
+    const { error: insertError } = await supabase.from('respuestas_seguridad').insert(inserts);
 
     if (insertError) {
       logger.error('[AUTH] Error al registrar preguntas:', insertError.message);
@@ -172,7 +168,9 @@ router.post('/verificar-preguntas', async (req, res) => {
       .eq('usuario_respuesta', usuario.id);
 
     if (respError || !respuestasGuardadas || respuestasGuardadas.length === 0) {
-      return res.status(400).json({ error: 'El usuario no tiene preguntas de seguridad registradas' });
+      return res
+        .status(400)
+        .json({ error: 'El usuario no tiene preguntas de seguridad registradas' });
     }
 
     // Si respuestas está vacío, es una verificación previa (solo confirmar existencia)
@@ -183,7 +181,9 @@ router.post('/verificar-preguntas', async (req, res) => {
         .eq('usuario_respuesta', usuario.id);
 
       if (!preguntasUsuario || preguntasUsuario.length === 0) {
-        return res.status(400).json({ error: 'El usuario no tiene preguntas de seguridad registradas' });
+        return res
+          .status(400)
+          .json({ error: 'El usuario no tiene preguntas de seguridad registradas' });
       }
 
       const idsRespondidas = preguntasUsuario.map((r) => r.pregunta_respuesta);
@@ -211,14 +211,15 @@ router.post('/verificar-preguntas', async (req, res) => {
     // Verificar cada respuesta
     let todasCorrectas = true;
     for (const { preguntaId, respuesta } of respuestas) {
-      const guardada = respuestasGuardadas.find(
-        (r) => r.pregunta_respuesta === Number(preguntaId)
-      );
+      const guardada = respuestasGuardadas.find((r) => r.pregunta_respuesta === Number(preguntaId));
       if (!guardada) {
         todasCorrectas = false;
         break;
       }
-      const coincide = await bcrypt.compare(respuesta.trim().toLowerCase(), guardada.respuesta_hash);
+      const coincide = await bcrypt.compare(
+        respuesta.trim().toLowerCase(),
+        guardada.respuesta_hash,
+      );
       if (!coincide) {
         todasCorrectas = false;
         break;
@@ -274,7 +275,9 @@ router.post('/recuperar-password', async (req, res) => {
     const { nueva_contraseña } = req.body;
 
     if (!nueva_contraseña || nueva_contraseña.length < 6) {
-      return res.status(400).json({ error: 'La nueva contraseña debe tener al menos 6 caracteres' });
+      return res
+        .status(400)
+        .json({ error: 'La nueva contraseña debe tener al menos 6 caracteres' });
     }
 
     const usuarioId = decoded.id;

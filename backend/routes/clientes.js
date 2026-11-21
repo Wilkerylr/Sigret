@@ -32,7 +32,8 @@ const { nombreCompletoUsuario } = require('../utils/usuario');
  * Si la tabla aún no tiene secuencia, calcula max+1 como respaldo.
  */
 async function insertarCliente(data) {
-  const select = 'id, nombre_cliente, direccion_cliente, rif_cliente, telefono_cliente, email_cliente';
+  const select =
+    'id, nombre_cliente, direccion_cliente, rif_cliente, telefono_cliente, email_cliente';
 
   const { data: resultado, error } = await supabase
     .from('clientes')
@@ -97,7 +98,9 @@ router.get('/', verificarToken, async (req, res) => {
 
     let query = supabase
       .from('clientes')
-      .select('id, nombre_cliente, direccion_cliente, rif_cliente, telefono_cliente, email_cliente, is_delete')
+      .select(
+        'id, nombre_cliente, direccion_cliente, rif_cliente, telefono_cliente, email_cliente, is_delete',
+      )
       .order('id', { ascending: true });
 
     if (activos === 'true') {
@@ -143,7 +146,9 @@ router.get('/:id', verificarToken, async (req, res) => {
 
     const { data, error } = await supabase
       .from('clientes')
-      .select('id, nombre_cliente, direccion_cliente, rif_cliente, telefono_cliente, email_cliente, is_delete')
+      .select(
+        'id, nombre_cliente, direccion_cliente, rif_cliente, telefono_cliente, email_cliente, is_delete',
+      )
       .eq('id', clienteId)
       .single();
 
@@ -274,7 +279,9 @@ router.put('/:id', verificarToken, requiereAdminOAdministrativo, async (req, res
 
     // Validar email si se proporciona
     if (email && (typeof email !== 'string' || !email.includes('@'))) {
-      return res.status(400).json({ error: 'El campo "email" debe ser un correo electrónico válido' });
+      return res
+        .status(400)
+        .json({ error: 'El campo "email" debe ser un correo electrónico válido' });
     }
 
     // Verificar nombre duplicado (excluyendo el actual, solo activos)
@@ -319,7 +326,9 @@ router.put('/:id', verificarToken, requiereAdminOAdministrativo, async (req, res
     if (nombre !== undefined) updateData.nombre_cliente = nombre.trim();
     if (rif !== undefined) updateData.rif_cliente = rif?.trim() || '';
     if (telefono !== undefined) {
-      updateData.telefono_cliente = telefono ? Number(String(telefono).replace(/[^0-9]/g, '')) : null;
+      updateData.telefono_cliente = telefono
+        ? Number(String(telefono).replace(/[^0-9]/g, ''))
+        : null;
     }
     if (direccion !== undefined) updateData.direccion_cliente = direccion?.trim() || '';
     if (email !== undefined) updateData.email_cliente = email?.trim() || '';
@@ -328,10 +337,7 @@ router.put('/:id', verificarToken, requiereAdminOAdministrativo, async (req, res
       return res.status(400).json({ error: 'No se proporcionaron campos para actualizar' });
     }
 
-    const { error } = await supabase
-      .from('clientes')
-      .update(updateData)
-      .eq('id', clienteId);
+    const { error } = await supabase.from('clientes').update(updateData).eq('id', clienteId);
 
     if (error) {
       logger.error('[CLIENTES] Error al actualizar:', error.message);
@@ -362,75 +368,73 @@ router.put('/:id', verificarToken, requiereAdminOAdministrativo, async (req, res
  * que NO tengan registros en la tabla reportes.
  * Solo accessible por administradores.
  */
-router.delete('/inactivos-sin-reportes', verificarToken, requiereAdminOAdministrativo, async (req, res) => {
-  try {
-    // 1. Obtener IDs de clientes que tienen al menos un reporte
-    const { data: clientesConReportes } = await supabase
-      .from('reportes')
-      .select('cliente_reporte');
+router.delete(
+  '/inactivos-sin-reportes',
+  verificarToken,
+  requiereAdminOAdministrativo,
+  async (req, res) => {
+    try {
+      // 1. Obtener IDs de clientes que tienen al menos un reporte
+      const { data: clientesConReportes } = await supabase
+        .from('reportes')
+        .select('cliente_reporte');
 
-    const idsConReportes = new Set(
-      (clientesConReportes || [])
-        .map(r => r.cliente_reporte)
-        .filter(id => id != null)
-    );
+      const idsConReportes = new Set(
+        (clientesConReportes || []).map((r) => r.cliente_reporte).filter((id) => id != null),
+      );
 
-    // 2. Obtener clientes inactivos
-    const { data: clientesInactivos, error: fetchError } = await supabase
-      .from('clientes')
-      .select('id, nombre_cliente, rif_cliente')
-      .eq('is_delete', true);
+      // 2. Obtener clientes inactivos
+      const { data: clientesInactivos, error: fetchError } = await supabase
+        .from('clientes')
+        .select('id, nombre_cliente, rif_cliente')
+        .eq('is_delete', true);
 
-    if (fetchError) {
-      logger.error('[CLIENTES] Error al obtener inactivos:', fetchError.message);
-      return res.status(500).json({ error: 'Error al obtener clientes inactivos' });
-    }
+      if (fetchError) {
+        logger.error('[CLIENTES] Error al obtener inactivos:', fetchError.message);
+        return res.status(500).json({ error: 'Error al obtener clientes inactivos' });
+      }
 
-    // 3. Filtrar solo los que NO tienen reportes
-    const aEliminar = (clientesInactivos || []).filter(c => !idsConReportes.has(c.id));
+      // 3. Filtrar solo los que NO tienen reportes
+      const aEliminar = (clientesInactivos || []).filter((c) => !idsConReportes.has(c.id));
 
-    if (aEliminar.length === 0) {
-      return res.json({
-        message: 'No hay clientes inactivos sin reportes para eliminar',
-        eliminados: 0,
-        nombres: [],
-      });
-    }
+      if (aEliminar.length === 0) {
+        return res.json({
+          message: 'No hay clientes inactivos sin reportes para eliminar',
+          eliminados: 0,
+          nombres: [],
+        });
+      }
 
-    // 4. Eliminar físicamente
-    const idsEliminar = aEliminar.map(c => c.id);
-    const { error: deleteError } = await supabase
-      .from('clientes')
-      .delete()
-      .in('id', idsEliminar);
+      // 4. Eliminar físicamente
+      const idsEliminar = aEliminar.map((c) => c.id);
+      const { error: deleteError } = await supabase.from('clientes').delete().in('id', idsEliminar);
 
-    if (deleteError) {
-      logger.error('[CLIENTES] Error al eliminar inactivos:', deleteError.message);
-      return res.status(500).json({ error: 'Error al eliminar clientes inactivos' });
-    }
+      if (deleteError) {
+        logger.error('[CLIENTES] Error al eliminar inactivos:', deleteError.message);
+        return res.status(500).json({ error: 'Error al eliminar clientes inactivos' });
+      }
 
-    // 5. Registrar en auditoría
-    const nombreUsuario = await nombreCompletoUsuario(req);
-    const nombres = aEliminar.map(c => c.nombre_cliente).join(', ');
-    await supabase
-      .from('modificaciones_reportes')
-      .insert({
+      // 5. Registrar en auditoría
+      const nombreUsuario = await nombreCompletoUsuario(req);
+      const nombres = aEliminar.map((c) => c.nombre_cliente).join(', ');
+      await supabase.from('modificaciones_reportes').insert({
         reporte_modificado: null,
         usuario_modificacion: req.usuario.id,
         descripcion_modificacion: `Eliminación masiva de ${aEliminar.length} cliente(s) inactivo(s) sin reportes: [${nombres}] por el usuario ${nombreUsuario}`,
         fecha_modificacion: new Date().toISOString().split('T')[0],
       });
 
-    res.json({
-      message: `${aEliminar.length} cliente(s) inactivo(s) sin reportes eliminado(s) exitosamente`,
-      eliminados: aEliminar.length,
-      nombres: aEliminar.map(c => c.nombre_cliente),
-    });
-  } catch (error) {
-    logger.error('[CLIENTES] Error inesperado en DELETE /inactivos-sin-reportes:', error);
-    res.status(500).json({ error: 'Error interno del servidor' });
-  }
-});
+      res.json({
+        message: `${aEliminar.length} cliente(s) inactivo(s) sin reportes eliminado(s) exitosamente`,
+        eliminados: aEliminar.length,
+        nombres: aEliminar.map((c) => c.nombre_cliente),
+      });
+    } catch (error) {
+      logger.error('[CLIENTES] Error inesperado en DELETE /inactivos-sin-reportes:', error);
+      res.status(500).json({ error: 'Error interno del servidor' });
+    }
+  },
+);
 
 /**
  * DELETE /api/clientes/:id
@@ -472,14 +476,12 @@ router.delete('/:id', verificarToken, requiereAdminOAdministrativo, async (req, 
     // Registrar en historial de auditoría
     const nombreUsuario = await nombreCompletoUsuario(req);
     const descripcion = `Desactivación del cliente "${cliente.nombre_cliente}" (RIF: ${cliente.rif_cliente || 'N/A'}) por el usuario ${nombreUsuario}`;
-    await supabase
-      .from('modificaciones_reportes')
-      .insert({
-        reporte_modificado: null,
-        usuario_modificacion: req.usuario.id,
-        descripcion_modificacion: descripcion,
-        fecha_modificacion: new Date().toISOString().split('T')[0],
-      });
+    await supabase.from('modificaciones_reportes').insert({
+      reporte_modificado: null,
+      usuario_modificacion: req.usuario.id,
+      descripcion_modificacion: descripcion,
+      fecha_modificacion: new Date().toISOString().split('T')[0],
+    });
 
     res.json({
       message: 'Cliente desactivado exitosamente',
@@ -528,14 +530,12 @@ router.patch('/:id/restaurar', verificarToken, requiereAdminOAdministrativo, asy
 
     const nombreUsuario = await nombreCompletoUsuario(req);
     const descripcion = `Reactivación del cliente "${cliente.nombre_cliente}" (RIF: ${cliente.rif_cliente || 'N/A'}) por el usuario ${nombreUsuario}`;
-    await supabase
-      .from('modificaciones_reportes')
-      .insert({
-        reporte_modificado: null,
-        usuario_modificacion: req.usuario.id,
-        descripcion_modificacion: descripcion,
-        fecha_modificacion: new Date().toISOString().split('T')[0],
-      });
+    await supabase.from('modificaciones_reportes').insert({
+      reporte_modificado: null,
+      usuario_modificacion: req.usuario.id,
+      descripcion_modificacion: descripcion,
+      fecha_modificacion: new Date().toISOString().split('T')[0],
+    });
 
     res.json({
       message: 'Cliente reactivado exitosamente',

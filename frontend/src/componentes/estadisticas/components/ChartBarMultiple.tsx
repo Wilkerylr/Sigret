@@ -1,5 +1,5 @@
-import { TrendingUp, TrendingDown } from "lucide-react"
-import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
+import { TrendingUp, TrendingDown } from 'lucide-react';
+import { Bar, BarChart, CartesianGrid, XAxis } from 'recharts';
 
 import {
   Card,
@@ -8,31 +8,31 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/componentes/ui/card"
+} from '@/componentes/ui/card';
 import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
-} from "@/componentes/ui/chart"
-import type { ReportesPorMes } from "@/types/estadistica.types"
+} from '@/componentes/ui/chart';
+import type { ReportesPorMes } from '@/types/estadistica.types';
 
 const chartConfig = {
   Reportes: {
-    label: "Reportes",
-    color: "var(--chart-1)",
+    label: 'Reportes',
+    color: 'var(--chart-1)',
   },
-} satisfies ChartConfig
+} satisfies ChartConfig;
 
 interface ChartBarMultipleProps {
   porMes: ReportesPorMes;
 }
 
 function ChartBarMultiple({ porMes }: ChartBarMultipleProps) {
-  const chartData = porMes.meses.map((m) => ({ month: m.mes, Reportes: m.cantidad }))
+  const chartData = porMes.meses.map((m) => ({ month: m.mes, Reportes: m.cantidad }));
 
-  const conDatos = chartData.filter((d) => d.Reportes > 0)
-  const total = chartData.reduce((acc, d) => acc + d.Reportes, 0)
+  const conDatos = chartData.filter((d) => d.Reportes > 0);
+  const total = chartData.reduce((acc, d) => acc + d.Reportes, 0);
 
   const calcularIncremento = (): number | null => {
     if (conDatos.length < 2) return null;
@@ -65,10 +65,7 @@ function ChartBarMultiple({ porMes }: ChartBarMultipleProps) {
               axisLine={false}
               tickFormatter={(value) => value.slice(0, 3)}
             />
-            <ChartTooltip
-              cursor={false}
-              content={<ChartTooltipContent indicator="dashed" />}
-            />
+            <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dashed" />} />
             <Bar dataKey="Reportes" fill="var(--color-Reportes)" radius={4} />
           </BarChart>
         </ChartContainer>
@@ -92,7 +89,7 @@ function ChartBarMultiple({ porMes }: ChartBarMultipleProps) {
         </div>
       </CardFooter>
     </Card>
-  )
+  );
 }
 
-export default ChartBarMultiple
+export default ChartBarMultiple;

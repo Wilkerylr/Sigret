@@ -87,11 +87,14 @@ const ComboboxConBuscador: React.FC<ComboboxConBuscadorProps> = ({
     }
   };
 
-  const seleccionar = useCallback((opcion: OpcionCombobox) => {
-    onChange(opcion.value);
-    setTextoInput(opcion.label);
-    setAbierto(false);
-  }, [onChange]);
+  const seleccionar = useCallback(
+    (opcion: OpcionCombobox) => {
+      onChange(opcion.value);
+      setTextoInput(opcion.label);
+      setAbierto(false);
+    },
+    [onChange],
+  );
 
   const limpiar = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -115,7 +118,10 @@ const ComboboxConBuscador: React.FC<ComboboxConBuscadorProps> = ({
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowDown') {
       e.preventDefault();
-      itemHighlightRef.current = Math.min(itemHighlightRef.current + 1, opcionesFiltradas.length - 1);
+      itemHighlightRef.current = Math.min(
+        itemHighlightRef.current + 1,
+        opcionesFiltradas.length - 1,
+      );
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       itemHighlightRef.current = Math.max(itemHighlightRef.current - 1, -1);
@@ -141,10 +147,7 @@ const ComboboxConBuscador: React.FC<ComboboxConBuscadorProps> = ({
           {label}
         </label>
       )}
-      <div
-        className="combobox-con-buscador-input-wrapper"
-        onClick={toggleDropdown}
-      >
+      <div className="combobox-con-buscador-input-wrapper" onClick={toggleDropdown}>
         <input
           ref={inputRef}
           type="text"
@@ -152,7 +155,9 @@ const ComboboxConBuscador: React.FC<ComboboxConBuscadorProps> = ({
           placeholder={placeholder}
           value={inputValue}
           onChange={handleInputChange}
-          onFocus={() => { if (!abierto) setAbierto(true); }}
+          onFocus={() => {
+            if (!abierto) setAbierto(true);
+          }}
           onKeyDown={handleKeyDown}
           disabled={deshabilitado}
           autoComplete="off"
@@ -185,21 +190,19 @@ const ComboboxConBuscador: React.FC<ComboboxConBuscadorProps> = ({
       {mostrarDropdown && (
         <div className="combobox-con-buscador-dropdown">
           {opcionesFiltradas.length === 0 ? (
-            <div className="combobox-con-buscador-sin-resultados">
-              Sin resultados
-            </div>
+            <div className="combobox-con-buscador-sin-resultados">Sin resultados</div>
           ) : (
             opcionesFiltradas.map((opcion, idx) => (
               <div
                 key={opcion.value}
                 className={`combobox-con-buscador-item ${idx === itemHighlightRef.current ? 'resaltado' : ''} ${opcion.value === valor ? 'seleccionado' : ''}`}
                 onClick={() => seleccionar(opcion)}
-                onMouseEnter={() => { itemHighlightRef.current = idx; }}
+                onMouseEnter={() => {
+                  itemHighlightRef.current = idx;
+                }}
               >
                 {opcion.label}
-                {opcion.value === valor && (
-                  <span className="combobox-con-buscador-check">✓</span>
-                )}
+                {opcion.value === valor && <span className="combobox-con-buscador-check">✓</span>}
               </div>
             ))
           )}

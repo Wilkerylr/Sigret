@@ -73,7 +73,9 @@ const Paginacion: React.FC<PaginacionProps> = ({
             onChange={(e) => onCambiarItemsPorPagina(Number(e.target.value))}
           >
             {OPCIONES_ITEMS.map((n) => (
-              <option key={n} value={n}>{n}</option>
+              <option key={n} value={n}>
+                {n}
+              </option>
             ))}
           </select>
         </div>
@@ -106,7 +108,7 @@ const Paginacion: React.FC<PaginacionProps> = ({
             >
               {item}
             </button>
-          )
+          ),
         )}
 
         <button

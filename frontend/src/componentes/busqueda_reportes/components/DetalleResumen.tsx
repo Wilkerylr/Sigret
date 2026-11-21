@@ -80,7 +80,9 @@ const DetalleResumen: React.FC<DetalleResumenProps> = ({ reporte }) => {
           <div className="busqueda-detalle-tags">
             {reporte.etiquetas.length > 0 ? (
               reporte.etiquetas.map((etiqueta) => (
-                <span key={etiqueta} className="busqueda-detalle-tag">{etiqueta}</span>
+                <span key={etiqueta} className="busqueda-detalle-tag">
+                  {etiqueta}
+                </span>
               ))
             ) : (
               <span className="busqueda-detalle-campo-valor">Sin etiquetas</span>
@@ -93,7 +95,9 @@ const DetalleResumen: React.FC<DetalleResumenProps> = ({ reporte }) => {
           <div className="busqueda-detalle-tags">
             {reporte.tecnicos.length > 0 ? (
               reporte.tecnicos.map((tecnico) => (
-                <span key={tecnico} className="busqueda-detalle-tag">{tecnico}</span>
+                <span key={tecnico} className="busqueda-detalle-tag">
+                  {tecnico}
+                </span>
               ))
             ) : (
               <span className="busqueda-detalle-campo-valor">Sin técnicos asignados</span>

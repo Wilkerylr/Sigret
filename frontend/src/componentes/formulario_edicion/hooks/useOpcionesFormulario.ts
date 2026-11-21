@@ -43,12 +43,13 @@ interface ReferenciaItem {
 }
 
 function toOpcion(item: ReferenciaItem): OpcionFormulario {
-  const nombre = item.nombre
-    || item.nombre_cliente
-    || item.nombre_repuesto
-    || item.nombre_etiqueta
-    || [item.nombre_usuario, item.apellido_usuario].filter(Boolean).join(' ')
-    || '';
+  const nombre =
+    item.nombre ||
+    item.nombre_cliente ||
+    item.nombre_repuesto ||
+    item.nombre_etiqueta ||
+    [item.nombre_usuario, item.apellido_usuario].filter(Boolean).join(' ') ||
+    '';
   return { value: String(item.id), label: nombre };
 }
 
@@ -77,10 +78,7 @@ export function useOpcionesFormulario() {
 
   const etiquetas = useQuery({
     queryKey: ['opciones-formulario', 'etiquetas'],
-    queryFn: () =>
-      apiClient
-        .get<ReferenciaItem[]>('/etiquetas')
-        .then((r) => r.data.map(toOpcion)),
+    queryFn: () => apiClient.get<ReferenciaItem[]>('/etiquetas').then((r) => r.data.map(toOpcion)),
     staleTime: 5 * 60 * 1000,
   });
 
@@ -89,18 +87,14 @@ export function useOpcionesFormulario() {
     queryFn: () =>
       apiClient
         .get<ReferenciaItem[]>('/usuarios')
-        .then((r) =>
-          r.data.filter((u) => u.activo !== false).map(toOpcion),
-        ),
+        .then((r) => r.data.filter((u) => u.activo !== false).map(toOpcion)),
     staleTime: 5 * 60 * 1000,
   });
 
   const plantillas = useQuery({
     queryKey: ['opciones-formulario', 'plantillas'],
     queryFn: () =>
-      apiClient
-        .get<ReferenciaItem[]>('/plantillas')
-        .then((r) => r.data.map(toOpcionSimple)),
+      apiClient.get<ReferenciaItem[]>('/plantillas').then((r) => r.data.map(toOpcionSimple)),
     staleTime: 5 * 60 * 1000,
   });
 
@@ -113,19 +107,25 @@ export function useOpcionesFormulario() {
   const estados = useQuery({
     queryKey: ['opciones-formulario', 'estados'],
     queryFn: () =>
-      apiClient
-        .get<ReferenciaItem[]>('/estados-equipos')
-        .then((r) => r.data.map(toOpcion)),
+      apiClient.get<ReferenciaItem[]>('/estados-equipos').then((r) => r.data.map(toOpcion)),
     staleTime: 5 * 60 * 1000,
   });
 
   const isLoading =
-    clientes.isLoading || repuestos.isLoading || etiquetas.isLoading ||
-    tecnicos.isLoading || plantillas.isLoading || estados.isLoading;
+    clientes.isLoading ||
+    repuestos.isLoading ||
+    etiquetas.isLoading ||
+    tecnicos.isLoading ||
+    plantillas.isLoading ||
+    estados.isLoading;
 
   const error =
-    clientes.error || repuestos.error || etiquetas.error ||
-    tecnicos.error || plantillas.error || estados.error;
+    clientes.error ||
+    repuestos.error ||
+    etiquetas.error ||
+    tecnicos.error ||
+    plantillas.error ||
+    estados.error;
 
   return {
     isLoading,

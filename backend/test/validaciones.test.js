@@ -4,7 +4,14 @@
  */
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { sanitizar, esHoraValida, aHoraMin, esFechaValida, hoy, escapeFiltroPostgrest } = require('../utils/validaciones');
+const {
+  sanitizar,
+  esHoraValida,
+  aHoraMin,
+  esFechaValida,
+  hoy,
+  escapeFiltroPostgrest,
+} = require('../utils/validaciones');
 
 test('esHoraValida acepta HH:MM y HH:MM:SS', () => {
   assert.equal(esHoraValida('08:00'), true);

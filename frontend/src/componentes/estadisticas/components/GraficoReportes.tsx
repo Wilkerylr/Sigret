@@ -1,13 +1,7 @@
-import * as React from "react"
-import { Area, AreaChart, CartesianGrid, XAxis } from "recharts"
+import * as React from 'react';
+import { Area, AreaChart, CartesianGrid, XAxis } from 'recharts';
 
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/componentes/ui/card"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/componentes/ui/card';
 import {
   ChartContainer,
   ChartLegend,
@@ -15,33 +9,33 @@ import {
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
-} from "@/componentes/ui/chart"
+} from '@/componentes/ui/chart';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/componentes/ui/select"
-import type { DatosPorDia } from "@/types/estadistica.types"
+} from '@/componentes/ui/select';
+import type { DatosPorDia } from '@/types/estadistica.types';
 
 const chartConfig = {
   total: {
-    label: "Reportes",
-    color: "var(--chart-1)",
+    label: 'Reportes',
+    color: 'var(--chart-1)',
   },
-} satisfies ChartConfig
+} satisfies ChartConfig;
 
 interface GraficoReportesProps {
   data: DatosPorDia[];
 }
 
 function GraficoReportes({ data }: GraficoReportesProps) {
-  const [timeRange, setTimeRange] = React.useState("90d")
+  const [timeRange, setTimeRange] = React.useState('90d');
 
-  const dias = timeRange === "7d" ? 7 : timeRange === "30d" ? 30 : 90
-  const filteredData = data.slice(-dias)
-  const total = filteredData.reduce((acc, item) => acc + (item.total || 0), 0)
+  const dias = timeRange === '7d' ? 7 : timeRange === '30d' ? 30 : 90;
+  const filteredData = data.slice(-dias);
+  const total = filteredData.reduce((acc, item) => acc + (item.total || 0), 0);
 
   return (
     <Card className="estadisticas-card pt-0">
@@ -49,9 +43,9 @@ function GraficoReportes({ data }: GraficoReportesProps) {
         <div className="grid flex-1 gap-1">
           <CardTitle className="estadisticas-card-titulo">Reportes por rango de tiempo</CardTitle>
           <CardDescription className="estadisticas-card-descripcion">
-            Mostrando reportes de {timeRange === "7d" && "los últimos 7 días"}
-            {timeRange === "30d" && "los últimos 30 días"}
-            {timeRange === "90d" && "los últimos 3 meses"} · {total} reportes
+            Mostrando reportes de {timeRange === '7d' && 'los últimos 7 días'}
+            {timeRange === '30d' && 'los últimos 30 días'}
+            {timeRange === '90d' && 'los últimos 3 meses'} · {total} reportes
           </CardDescription>
         </div>
         <Select value={timeRange} onValueChange={setTimeRange}>
@@ -75,23 +69,12 @@ function GraficoReportes({ data }: GraficoReportesProps) {
         </Select>
       </CardHeader>
       <CardContent className="estadisticas-chart-wrapper">
-        <ChartContainer
-          config={chartConfig}
-          className="aspect-auto h-[250px] w-full"
-        >
+        <ChartContainer config={chartConfig} className="aspect-auto h-[250px] w-full">
           <AreaChart data={filteredData}>
             <defs>
               <linearGradient id="fillReportes" x1="0" y1="0" x2="0" y2="1">
-                <stop
-                  offset="5%"
-                  stopColor="var(--color-total)"
-                  stopOpacity={0.8}
-                />
-                <stop
-                  offset="95%"
-                  stopColor="var(--color-total)"
-                  stopOpacity={0.1}
-                />
+                <stop offset="5%" stopColor="var(--color-total)" stopOpacity={0.8} />
+                <stop offset="95%" stopColor="var(--color-total)" stopOpacity={0.1} />
               </linearGradient>
             </defs>
             <CartesianGrid vertical={false} />
@@ -102,11 +85,11 @@ function GraficoReportes({ data }: GraficoReportesProps) {
               tickMargin={8}
               minTickGap={32}
               tickFormatter={(value) => {
-                const date = new Date(value)
-                return date.toLocaleDateString("es-ES", {
-                  month: "short",
-                  day: "numeric",
-                })
+                const date = new Date(value);
+                return date.toLocaleDateString('es-ES', {
+                  month: 'short',
+                  day: 'numeric',
+                });
               }}
             />
             <ChartTooltip
@@ -114,10 +97,10 @@ function GraficoReportes({ data }: GraficoReportesProps) {
               content={
                 <ChartTooltipContent
                   labelFormatter={(value) => {
-                    return new Date(value).toLocaleDateString("es-ES", {
-                      month: "short",
-                      day: "numeric",
-                    })
+                    return new Date(value).toLocaleDateString('es-ES', {
+                      month: 'short',
+                      day: 'numeric',
+                    });
                   }}
                   indicator="dot"
                 />
@@ -135,7 +118,7 @@ function GraficoReportes({ data }: GraficoReportesProps) {
         </ChartContainer>
       </CardContent>
     </Card>
-  )
+  );
 }
 
-export default GraficoReportes
+export default GraficoReportes;

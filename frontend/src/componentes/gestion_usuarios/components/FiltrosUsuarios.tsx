@@ -66,18 +66,16 @@ const FiltrosUsuarios: React.FC<FiltrosUsuariosProps> = ({
             onChange={onActualizarFiltro}
           >
             <option value="">Todos los roles</option>
-            {OPCIONES_ROLES.map(r => (
-              <option key={r.value} value={r.value}>{r.label}</option>
+            {OPCIONES_ROLES.map((r) => (
+              <option key={r.value} value={r.value}>
+                {r.label}
+              </option>
             ))}
           </select>
         </div>
       </div>
       <div className="gestion-usuarios-filtros-acciones">
-        <button
-          type="button"
-          className="gestion-usuarios-btn-limpiar"
-          onClick={onLimpiarFiltros}
-        >
+        <button type="button" className="gestion-usuarios-btn-limpiar" onClick={onLimpiarFiltros}>
           <RotateCcw size={14} />
           Limpiar filtros
         </button>

@@ -4,7 +4,6 @@ const router = express.Router();
 const { supabase } = require('../db/supabase');
 const { verificarToken, requiereAdmin } = require('../middlewares/auth');
 
-
 function formatearRepuesto(repuesto) {
   return {
     id: repuesto.id,

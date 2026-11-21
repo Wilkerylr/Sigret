@@ -71,11 +71,7 @@ const ModalAgregarItem: React.FC<ModalAgregarItemProps> = ({
           />
         </div>
         <div className="modal-footer">
-          <button
-            type="button"
-            className="modal-btn-cancelar"
-            onClick={handleClose}
-          >
+          <button type="button" className="modal-btn-cancelar" onClick={handleClose}>
             Cancelar
           </button>
           <button

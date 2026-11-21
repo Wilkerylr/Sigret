@@ -31,13 +31,23 @@
 }
 
 @keyframes edicion-fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes edicion-slide-up {
-  from { transform: translateY(20px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 /* ─── Contenedor del formulario ──────────────────────────────────── */
@@ -60,7 +70,7 @@
 .edicion-titulo {
   font-size: 1.25rem;
   font-weight: var(--font-weight-bold, 700);
-  color: var(--color-fondo-oscuro, #021F54);
+  color: var(--color-fondo-oscuro, #021f54);
   margin: 0;
 }
 
@@ -124,9 +134,15 @@
   gap: 0.35rem;
 }
 
-.edicion-campo--completo { width: 100%; }
-.edicion-campo--mitad { width: calc(50% - 0.5rem); }
-.edicion-campo--tercio { width: calc(33.333% - 0.667rem); }
+.edicion-campo--completo {
+  width: 100%;
+}
+.edicion-campo--mitad {
+  width: calc(50% - 0.5rem);
+}
+.edicion-campo--tercio {
+  width: calc(33.333% - 0.667rem);
+}
 
 .edicion-label {
   font-size: 0.85rem;
@@ -147,13 +163,15 @@
   border-radius: var(--border-radius2, 10px);
   background: var(--color-fondo-card, #ffffff);
   color: var(--color-texto-oscuro, #000000);
-  transition: border-color 0.15s, box-shadow 0.15s;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
   box-sizing: border-box;
 }
 
 .edicion-input:focus {
   outline: none;
-  border-color: var(--color-fondo-oscuro, #021F54);
+  border-color: var(--color-fondo-oscuro, #021f54);
   box-shadow: 0 0 0 3px var(--color-input-focus-sombra, rgba(2, 31, 84, 0.12));
 }
 
@@ -199,7 +217,7 @@
   cursor: pointer;
 }
 
-.edicion-radio-item input[type="radio"] {
+.edicion-radio-item input[type='radio'] {
   cursor: pointer;
 }
 
@@ -228,8 +246,8 @@
   padding: 0.5rem 0.9rem;
   font-size: 0.85rem;
   font-weight: 500;
-  background: var(--color-fondo-oscuro, #021F54);
-  color: var(--color-texto-claro, #FFFFFF);
+  background: var(--color-fondo-oscuro, #021f54);
+  color: var(--color-texto-claro, #ffffff);
   border: none;
   border-radius: var(--border-radius2, 10px);
   cursor: pointer;
@@ -258,8 +276,8 @@
   gap: 0.35rem;
   padding: 0.25rem 0.6rem;
   font-size: 0.82rem;
-  background: var(--color-fondo-claro, #D4E3FC);
-  color: var(--color-fondo-oscuro, #021F54);
+  background: var(--color-fondo-claro, #d4e3fc);
+  color: var(--color-fondo-oscuro, #021f54);
   border: 1px solid var(--color-principal, #7faadcac);
   border-radius: 20px;
 }
@@ -296,8 +314,8 @@
   text-align: center;
   border: 1px solid var(--color-principal, #7faadcac);
   border-radius: 6px;
-  background: var(--color-texto-claro, #FFFFFF);
-  color: var(--color-fondo-oscuro, #021F54);
+  background: var(--color-texto-claro, #ffffff);
+  color: var(--color-fondo-oscuro, #021f54);
 }
 
 /* ─── Mensajes ───────────────────────────────────────────────────── */
@@ -336,7 +354,9 @@
   border: none;
   border-radius: var(--border-radius2, 10px);
   cursor: pointer;
-  transition: background 0.15s, opacity 0.15s;
+  transition:
+    background 0.15s,
+    opacity 0.15s;
 }
 
 .edicion-btn:disabled {
@@ -355,8 +375,8 @@
 }
 
 .edicion-btn--guardar {
-  background: var(--color-fondo-oscuro, #021F54);
-  color: var(--color-texto-claro, #FFFFFF);
+  background: var(--color-fondo-oscuro, #021f54);
+  color: var(--color-texto-claro, #ffffff);
 }
 
 .edicion-btn--guardar:hover:not(:disabled) {

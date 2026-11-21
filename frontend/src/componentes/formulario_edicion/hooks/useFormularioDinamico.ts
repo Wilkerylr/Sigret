@@ -17,7 +17,7 @@ import { EntidadEditable, SeccionConfig, UseFormularioDinamicoRetorno } from '..
 export function useFormularioDinamico(
   entidadInicial: EntidadEditable,
   configuracion: SeccionConfig[],
-  onGuardar: (datos: EntidadEditable) => Promise<boolean>
+  onGuardar: (datos: EntidadEditable) => Promise<boolean>,
 ): UseFormularioDinamicoRetorno {
   const [datos, setDatos] = useState<EntidadEditable>({ ...entidadInicial });
   const [guardando, setGuardando] = useState(false);
@@ -31,7 +31,7 @@ export function useFormularioDinamico(
   /** Obtiene la configuración de un campo por su nombre */
   const getCampoConfig = useCallback(
     (nombre: string) => todosLosCampos.find((c) => c.nombre === nombre),
-    [todosLosCampos]
+    [todosLosCampos],
   );
 
   /** Valida un campo específico */
@@ -57,7 +57,7 @@ export function useFormularioDinamico(
 
       return null;
     },
-    [getCampoConfig]
+    [getCampoConfig],
   );
 
   /** Calcula errores de todos los campos */
@@ -75,16 +75,13 @@ export function useFormularioDinamico(
   }, [errores]);
 
   /** Maneja el cambio de un campo */
-  const handleChange = useCallback(
-    (nombre: string, valor: any) => {
-      setDatos((prev) => {
-        const nuevos = { ...prev, [nombre]: valor };
-        return nuevos;
-      });
-      setSucio(true);
-    },
-    []
-  );
+  const handleChange = useCallback((nombre: string, valor: any) => {
+    setDatos((prev) => {
+      const nuevos = { ...prev, [nombre]: valor };
+      return nuevos;
+    });
+    setSucio(true);
+  }, []);
 
   /** Maneja el envío del formulario */
   const handleSubmit = useCallback(async (): Promise<boolean> => {

@@ -1,13 +1,13 @@
 /**
  * Cliente de Supabase
- * 
+ *
  * Inicializa el cliente de Supabase usando las credenciales del proyecto.
  * Este cliente reemplaza el pool de conexiones directas a PostgreSQL.
- * 
+ *
  * Uso:
  *   const supabase = require('./db/supabase');
  *   const { data, error } = await supabase.from('Usuarios').select('*');
- * 
+ *
  * Documentación: https://supabase.com/docs/reference/javascript/introduction
  */
 
@@ -21,8 +21,7 @@ const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 // todas las operaciones de administración). Si no está definida, se usa
 // la publishable key como fallback para desarrollo.
 const supabaseKey =
-  process.env.SUPABASE_SERVICE_ROLE_KEY ||
-  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
 if (!supabaseUrl) {
   logger.error('[SUPABASE] Error: NEXT_PUBLIC_SUPABASE_URL no está definida en .env');
@@ -30,12 +29,16 @@ if (!supabaseUrl) {
 }
 
 if (!supabaseKey) {
-  logger.error('[SUPABASE] Error: SUPABASE_SERVICE_ROLE_KEY o NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY no están definidas en .env');
+  logger.error(
+    '[SUPABASE] Error: SUPABASE_SERVICE_ROLE_KEY o NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY no están definidas en .env',
+  );
   process.exit(1);
 }
 
 if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
-  logger.warn('[SUPABASE] Advertencia: se usa la publishable key. Se recomienda definir SUPABASE_SERVICE_ROLE_KEY en .env para el backend.');
+  logger.warn(
+    '[SUPABASE] Advertencia: se usa la publishable key. Se recomienda definir SUPABASE_SERVICE_ROLE_KEY en .env para el backend.',
+  );
 }
 
 // --- Crear el cliente de Supabase ---
@@ -56,12 +59,12 @@ const supabase = createClient(supabaseUrl, supabaseKey, {
 async function testConnection() {
   try {
     const { error } = await supabase.from('roles').select('id', { count: 'exact', head: true });
-    
+
     if (error) {
       logger.error('[SUPABASE] Error de conexión:', error.message);
       return false;
     }
-    
+
     logger.info('[SUPABASE] Conexión exitosa a Supabase Project');
     return true;
   } catch (err) {

@@ -30,18 +30,20 @@
   border-radius: var(--border-radius2);
   color: var(--color-texto-claro);
   background-color: transparent;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 /* ---- Botón de menú: hover ---- */
 .sidebar-menu-button:hover,
-.sidebar-menu-button[data-active="true"]:hover {
+.sidebar-menu-button[data-active='true']:hover {
   background-color: var(--color-fondo-claro);
   color: var(--color-texto-oscuro);
 }
 
 /* ---- Botón de menú: estado activo (data-active de shadcn/ui) ---- */
-.sidebar-menu-button[data-active="true"] {
+.sidebar-menu-button[data-active='true'] {
   font-weight: 600;
   background-color: var(--color-fondo-claro);
   color: var(--color-texto-oscuro);
@@ -97,6 +99,6 @@
 
 /* ---- Mobile: forzar fondo oscuro en sidebar (Sheet) ---- */
 /* shadcn/ui usa data-mobile="true" cuando el sidebar se renderiza como Sheet */
-[data-sidebar="sidebar"][data-mobile="true"] {
+[data-sidebar='sidebar'][data-mobile='true'] {
   background-color: var(--color-fondo-oscuro) !important;
 }

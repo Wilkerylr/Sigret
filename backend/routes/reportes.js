@@ -28,7 +28,12 @@ const router = express.Router();
 const { supabase } = require('../db/supabase');
 const { verificarToken, requiereAdmin, verificarPermiso } = require('../middlewares/auth');
 const {
-  sanitizar, esHoraValida, aHoraMin, esFechaValida, hoy, escapeFiltroPostgrest,
+  sanitizar,
+  esHoraValida,
+  aHoraMin,
+  esFechaValida,
+  hoy,
+  escapeFiltroPostgrest,
 } = require('../utils/validaciones');
 
 // ==========================================
@@ -71,7 +76,7 @@ function formatearReporte(reporte, mapaDetallesRepuestos, mapaTecnicos) {
   if (mapaDetallesRepuestos) {
     const detalles = mapaDetallesRepuestos.get(reporte.id) || [];
     for (const d of detalles) {
-      if (d.nombre && !repuestos.some(r => r.id === d.repuestoId)) {
+      if (d.nombre && !repuestos.some((r) => r.id === d.repuestoId)) {
         repuestos.push({ id: d.repuestoId, nombre: d.nombre, cantidad: d.cantidad });
       }
     }
@@ -87,19 +92,19 @@ function formatearReporte(reporte, mapaDetallesRepuestos, mapaTecnicos) {
     });
   }
 
-      // Tecnicos: principal (FK tecnico_reporte) + adicionales (servicios_tecnicos)
-    const tecnicosLista = [];
-    if (reporte.usuarios) {
-      tecnicosLista.push(reporte.usuarios.nombre_usuario + ' ' + reporte.usuarios.apellido_usuario);
-    }
-    if (mapaTecnicos && mapaTecnicos.has(reporte.id)) {
-      for (const t of mapaTecnicos.get(reporte.id)) {
-        if (!tecnicosLista.includes(t.nombre)) {
-          tecnicosLista.push(t.nombre);
-        }
+  // Tecnicos: principal (FK tecnico_reporte) + adicionales (servicios_tecnicos)
+  const tecnicosLista = [];
+  if (reporte.usuarios) {
+    tecnicosLista.push(reporte.usuarios.nombre_usuario + ' ' + reporte.usuarios.apellido_usuario);
+  }
+  if (mapaTecnicos && mapaTecnicos.has(reporte.id)) {
+    for (const t of mapaTecnicos.get(reporte.id)) {
+      if (!tecnicosLista.includes(t.nombre)) {
+        tecnicosLista.push(t.nombre);
       }
     }
-return {
+  }
+  return {
     id: reporte.id,
     numeroReporte: `REP-${String(reporte.numero_reporte).padStart(3, '0')}`,
     cliente: reporte.clientes?.nombre_cliente || null,
@@ -114,7 +119,6 @@ return {
     etiqueta: reporte.etiquetas_reportes?.nombre_etiqueta || null,
     etiquetaId: reporte.etiquetas_reportes?.id || null,
     tecnicos: tecnicosLista,
-
 
     estado: reporte.estados_equipos?.nombre || null,
     estadoId: reporte.estados_equipos?.id || null,
@@ -135,7 +139,9 @@ async function obtenerDetallesRepuestos(reporteIds) {
   if (!reporteIds || reporteIds.length === 0) return new Map();
   const { data, error } = await supabase
     .from('detalle_repuestos')
-    .select('reporte_repuesto, repuesto_detalle, cantidad_repuesto, repuestos ( id, nombre_repuesto )')
+    .select(
+      'reporte_repuesto, repuesto_detalle, cantidad_repuesto, repuestos ( id, nombre_repuesto )',
+    )
     .in('reporte_repuesto', reporteIds);
 
   if (error) {
@@ -145,7 +151,7 @@ async function obtenerDetallesRepuestos(reporteIds) {
   }
 
   const mapa = new Map();
-  for (const d of (data || [])) {
+  for (const d of data || []) {
     const key = d.reporte_repuesto;
     if (!mapa.has(key)) mapa.set(key, []);
     mapa.get(key).push({
@@ -194,14 +200,12 @@ async function obtenerTecnicosReporte(reporteIds) {
  * Registra una modificación en el historial de auditoría
  */
 async function registrarModificacion({ reporteId, usuarioId, descripcion, fecha }) {
-  await supabase
-    .from('modificaciones_reportes')
-    .insert({
-      reporte_modificado: reporteId,
-      usuario_modificacion: usuarioId,
-      descripcion_modificacion: descripcion,
-      fecha_modificacion: fecha || new Date().toISOString().split('T')[0],
-    });
+  await supabase.from('modificaciones_reportes').insert({
+    reporte_modificado: reporteId,
+    usuario_modificacion: usuarioId,
+    descripcion_modificacion: descripcion,
+    fecha_modificacion: fecha || new Date().toISOString().split('T')[0],
+  });
 }
 
 // ==========================================
@@ -227,9 +231,15 @@ async function registrarModificacion({ reporteId, usuarioId, descripcion, fecha 
 router.get('/', verificarToken, verificarPermiso('view-busqueda-reportes'), async (req, res) => {
   try {
     const {
-      numero, cliente, equipo, etiqueta, tecnico,
-      desde, hasta,
-      pagina = 1, items = 10,
+      numero,
+      cliente,
+      equipo,
+      etiqueta,
+      tecnico,
+      desde,
+      hasta,
+      pagina = 1,
+      items = 10,
     } = req.query;
 
     const paginaNum = Math.max(1, Number(pagina));
@@ -271,7 +281,7 @@ router.get('/', verificarToken, verificarPermiso('view-busqueda-reportes'), asyn
         .select('id')
         .or(
           `nombre_usuario.ilike.${escapeFiltroPostgrest(patronTecnico)},` +
-          `apellido_usuario.ilike.${escapeFiltroPostgrest(patronTecnico)}`
+            `apellido_usuario.ilike.${escapeFiltroPostgrest(patronTecnico)}`,
         )
         .eq('is_delete', false);
 
@@ -316,11 +326,11 @@ router.get('/', verificarToken, verificarPermiso('view-busqueda-reportes'), asyn
     const totalItems = count || 0;
     const totalPaginas = Math.max(1, Math.ceil(totalItems / itemsNum));
 
-    const mapaDetalles = await obtenerDetallesRepuestos((data || []).map(r => r.id));
-    const mapaTecnicos = await obtenerTecnicosReporte((data || []).map(r => r.id));
+    const mapaDetalles = await obtenerDetallesRepuestos((data || []).map((r) => r.id));
+    const mapaTecnicos = await obtenerTecnicosReporte((data || []).map((r) => r.id));
 
     res.json({
-      reportes: (data || []).map(r => formatearReporte(r, mapaDetalles, mapaTecnicos)),
+      reportes: (data || []).map((r) => formatearReporte(r, mapaDetalles, mapaTecnicos)),
       paginacion: {
         paginaActual: paginaNum,
         totalPaginas,
@@ -362,13 +372,15 @@ router.get('/:id', verificarToken, async (req, res) => {
     // Obtener técnicos adicionales de servicios_tecnicos
     const { data: serviciosTecnicos } = await supabase
       .from('servicios_tecnicos')
-      .select(`
+      .select(
+        `
         id,
         usuarios ( id, nombre_usuario, apellido_usuario )
-      `)
+      `,
+      )
       .eq('reporte_servicio', reporteId);
 
-    const tecnicosAdicionales = (serviciosTecnicos || []).map(st => ({
+    const tecnicosAdicionales = (serviciosTecnicos || []).map((st) => ({
       id: st.usuarios.id,
       nombre: `${st.usuarios.nombre_usuario} ${st.usuarios.apellido_usuario}`,
     }));
@@ -416,10 +428,19 @@ router.post('/', verificarToken, verificarPermiso('view-registro-reportes'), asy
   try {
     const {
       numeroReporte,
-      clienteId, equipo, fechaReporte, fechaAtencion,
-      horaInicio, horaFinalizacion, descripcionFalla, trabajoRealizado,
-      etiquetaId, estadoId,
-      posibleCausa, anotaciones, reportadoPor,
+      clienteId,
+      equipo,
+      fechaReporte,
+      fechaAtencion,
+      horaInicio,
+      horaFinalizacion,
+      descripcionFalla,
+      trabajoRealizado,
+      etiquetaId,
+      estadoId,
+      posibleCausa,
+      anotaciones,
+      reportadoPor,
     } = req.body;
 
     const errores = [];
@@ -453,10 +474,18 @@ router.post('/', verificarToken, verificarPermiso('view-registro-reportes'), asy
     if (!horaFinalizacion) {
       errores.push('El campo "horaFinalizacion" es obligatorio');
     }
-    if (!descripcionFalla || typeof descripcionFalla !== 'string' || descripcionFalla.trim().length === 0) {
+    if (
+      !descripcionFalla ||
+      typeof descripcionFalla !== 'string' ||
+      descripcionFalla.trim().length === 0
+    ) {
       errores.push('El campo "descripcionFalla" es obligatorio');
     }
-    if (!trabajoRealizado || typeof trabajoRealizado !== 'string' || trabajoRealizado.trim().length === 0) {
+    if (
+      !trabajoRealizado ||
+      typeof trabajoRealizado !== 'string' ||
+      trabajoRealizado.trim().length === 0
+    ) {
       errores.push('El campo "trabajoRealizado" es obligatorio');
     }
     if (!etiquetaId || isNaN(Number(etiquetaId))) {
@@ -595,7 +624,9 @@ router.post('/', verificarToken, verificarPermiso('view-registro-reportes'), asy
         tecnicoPrincipalId = tId;
         tecnicosIds.push(tId);
       } else {
-        return res.status(400).json({ error: `El técnico con ID ${tId} no existe o está inactivo` });
+        return res
+          .status(400)
+          .json({ error: `El técnico con ID ${tId} no existe o está inactivo` });
       }
     }
 
@@ -709,13 +740,15 @@ router.post('/', verificarToken, verificarPermiso('view-registro-reportes'), asy
     // ── Insertar técnicos adicionales en servicios_tecnicos ──
     if (tecnicosIds.length > 1) {
       const serviciosInsert = tecnicosIds
-        .filter(tId => tId !== tecnicoPrincipalId)
-        .map(tId => ({
+        .filter((tId) => tId !== tecnicoPrincipalId)
+        .map((tId) => ({
           tecnico_servicio: tId,
           reporte_servicio: reporteId,
         }));
       if (serviciosInsert.length > 0) {
-        const { error: serviciosError } = await supabase.from('servicios_tecnicos').insert(serviciosInsert);
+        const { error: serviciosError } = await supabase
+          .from('servicios_tecnicos')
+          .insert(serviciosInsert);
         if (serviciosError) {
           await deshacerCreacion(`servicios_tecnicos: ${serviciosError.message}`);
           return res.status(500).json({ error: 'Error al asignar los técnicos al reporte' });
@@ -728,12 +761,14 @@ router.post('/', verificarToken, verificarPermiso('view-registro-reportes'), asy
     // detalle_repuestos es la fuente de verdad. La FK repuestos_reporte se
     // mantiene solo como referencia al repuesto principal.
     if (repuestosDetalle.length > 0) {
-      const detalleInsert = repuestosDetalle.map(d => ({
+      const detalleInsert = repuestosDetalle.map((d) => ({
         repuesto_detalle: d.repuestoId,
         reporte_repuesto: reporteId,
         cantidad_repuesto: d.cantidad,
       }));
-      const { error: detalleError } = await supabase.from('detalle_repuestos').insert(detalleInsert);
+      const { error: detalleError } = await supabase
+        .from('detalle_repuestos')
+        .insert(detalleInsert);
       if (detalleError) {
         await deshacerCreacion(`detalle_repuestos: ${detalleError.message}`);
         return res.status(500).json({ error: 'Error al registrar el detalle de repuestos' });
@@ -791,10 +826,23 @@ router.put('/:id', verificarToken, async (req, res) => {
     }
 
     const {
-      clienteId, equipo, fechaReporte, fechaAtencion,
-      horaInicio, horaFinalizacion, descripcionFalla, trabajoRealizado,
-      etiquetaId, tecnicoId, estadoId, repuestoId, repuestos,
-      posibleCausa, anotaciones, reportadoPor, motivoModificacion,
+      clienteId,
+      equipo,
+      fechaReporte,
+      fechaAtencion,
+      horaInicio,
+      horaFinalizacion,
+      descripcionFalla,
+      trabajoRealizado,
+      etiquetaId,
+      tecnicoId,
+      estadoId,
+      repuestoId,
+      repuestos,
+      posibleCausa,
+      anotaciones,
+      reportadoPor,
+      motivoModificacion,
     } = req.body;
 
     // Mapeo de campos del body a columnas de BD
@@ -823,21 +871,53 @@ router.put('/:id', verificarToken, async (req, res) => {
     const valoresNuevos = {};
 
     const valoresBody = {
-      clienteId: clienteId !== undefined && clienteId !== null && clienteId !== '' ? Number(clienteId) : undefined,
-      equipo: (equipo === undefined || equipo === null) ? undefined : sanitizar(String(equipo), 200),
+      clienteId:
+        clienteId !== undefined && clienteId !== null && clienteId !== ''
+          ? Number(clienteId)
+          : undefined,
+      equipo: equipo === undefined || equipo === null ? undefined : sanitizar(String(equipo), 200),
       fechaReporte,
       fechaAtencion,
       horaInicio: aHoraMin(horaInicio),
       horaFinalizacion: aHoraMin(horaFinalizacion),
-      descripcionFalla: (descripcionFalla === undefined || descripcionFalla === null) ? undefined : sanitizar(String(descripcionFalla), 2000),
-      trabajoRealizado: (trabajoRealizado === undefined || trabajoRealizado === null) ? undefined : sanitizar(String(trabajoRealizado), 2000),
-      etiquetaId: etiquetaId !== undefined && etiquetaId !== null && etiquetaId !== '' ? Number(etiquetaId) : undefined,
-      tecnicoId: tecnicoId !== undefined && tecnicoId !== null && tecnicoId !== '' ? Number(tecnicoId) : undefined,
-      estadoId: estadoId !== undefined && estadoId !== null && estadoId !== '' ? Number(estadoId) : undefined,
-      repuestoId: repuestoId === null ? null : (repuestoId !== undefined && repuestoId !== '' ? Number(repuestoId) : undefined),
-      posibleCausa: (posibleCausa === undefined || posibleCausa === null) ? undefined : sanitizar(String(posibleCausa), 2000),
-      anotaciones: (anotaciones === undefined || anotaciones === null) ? undefined : sanitizar(String(anotaciones), 2000),
-      reportadoPor: (reportadoPor === undefined || reportadoPor === null) ? undefined : sanitizar(String(reportadoPor), 200),
+      descripcionFalla:
+        descripcionFalla === undefined || descripcionFalla === null
+          ? undefined
+          : sanitizar(String(descripcionFalla), 2000),
+      trabajoRealizado:
+        trabajoRealizado === undefined || trabajoRealizado === null
+          ? undefined
+          : sanitizar(String(trabajoRealizado), 2000),
+      etiquetaId:
+        etiquetaId !== undefined && etiquetaId !== null && etiquetaId !== ''
+          ? Number(etiquetaId)
+          : undefined,
+      tecnicoId:
+        tecnicoId !== undefined && tecnicoId !== null && tecnicoId !== ''
+          ? Number(tecnicoId)
+          : undefined,
+      estadoId:
+        estadoId !== undefined && estadoId !== null && estadoId !== ''
+          ? Number(estadoId)
+          : undefined,
+      repuestoId:
+        repuestoId === null
+          ? null
+          : repuestoId !== undefined && repuestoId !== ''
+            ? Number(repuestoId)
+            : undefined,
+      posibleCausa:
+        posibleCausa === undefined || posibleCausa === null
+          ? undefined
+          : sanitizar(String(posibleCausa), 2000),
+      anotaciones:
+        anotaciones === undefined || anotaciones === null
+          ? undefined
+          : sanitizar(String(anotaciones), 2000),
+      reportadoPor:
+        reportadoPor === undefined || reportadoPor === null
+          ? undefined
+          : sanitizar(String(reportadoPor), 200),
     };
 
     // ── Validar formato de fechas y horas (si se proporcionan) ──
@@ -867,7 +947,9 @@ router.put('/:id', verificarToken, async (req, res) => {
       return res.status(400).json({ error: 'La fecha de atención no puede ser posterior a hoy' });
     }
     if (fechaReporte && fechaAtencion && fechaAtencion < fechaReporte) {
-      return res.status(400).json({ error: 'La fecha de atención no puede ser anterior a la fecha del reporte' });
+      return res
+        .status(400)
+        .json({ error: 'La fecha de atención no puede ser anterior a la fecha del reporte' });
     }
 
     // ── Validar horas (fin > inicio, duración mínima 15 min) ──
@@ -879,20 +961,49 @@ router.put('/:id', verificarToken, async (req, res) => {
       const minInicio = hIniH * 60 + hIniM;
       const minFin = hFinH * 60 + hFinM;
       if (minFin <= minInicio) {
-        return res.status(400).json({ error: 'La hora de finalización debe ser posterior a la hora de inicio' });
+        return res
+          .status(400)
+          .json({ error: 'La hora de finalización debe ser posterior a la hora de inicio' });
       }
       if (minFin - minInicio < 15) {
-        return res.status(400).json({ error: 'La duración mínima del servicio debe ser de 15 minutos' });
+        return res
+          .status(400)
+          .json({ error: 'La duración mínima del servicio debe ser de 15 minutos' });
       }
     }
 
     // ── Validar existencia de FKs (si se proporcionan) ──
     const fksAValidar = [
-      { campo: 'clienteId', id: clienteId, tabla: 'clientes', mensaje: 'El cliente especificado no existe o está inactivo' },
-      { campo: 'etiquetaId', id: etiquetaId, tabla: 'etiquetas_reportes', mensaje: 'La etiqueta especificada no existe' },
-      { campo: 'estadoId', id: estadoId, tabla: 'estados_equipos', mensaje: 'El estado especificado no existe' },
-      { campo: 'tecnicoId', id: tecnicoId, tabla: 'usuarios', mensaje: 'El técnico especificado no existe o está inactivo' },
-      { campo: 'repuestoId', id: repuestoId, tabla: 'repuestos', mensaje: 'El repuesto especificado no existe o está inactivo' },
+      {
+        campo: 'clienteId',
+        id: clienteId,
+        tabla: 'clientes',
+        mensaje: 'El cliente especificado no existe o está inactivo',
+      },
+      {
+        campo: 'etiquetaId',
+        id: etiquetaId,
+        tabla: 'etiquetas_reportes',
+        mensaje: 'La etiqueta especificada no existe',
+      },
+      {
+        campo: 'estadoId',
+        id: estadoId,
+        tabla: 'estados_equipos',
+        mensaje: 'El estado especificado no existe',
+      },
+      {
+        campo: 'tecnicoId',
+        id: tecnicoId,
+        tabla: 'usuarios',
+        mensaje: 'El técnico especificado no existe o está inactivo',
+      },
+      {
+        campo: 'repuestoId',
+        id: repuestoId,
+        tabla: 'repuestos',
+        mensaje: 'El repuesto especificado no existe o está inactivo',
+      },
     ];
     const tablasConSoftDelete = new Set(['clientes', 'usuarios', 'repuestos']);
     for (const fk of fksAValidar) {
@@ -945,16 +1056,21 @@ router.put('/:id', verificarToken, async (req, res) => {
         .select('repuesto_detalle, cantidad_repuesto')
         .eq('reporte_repuesto', reporteId);
       const actualesNorm = (actuales || [])
-        .map(d => ({ id: d.repuesto_detalle, cantidad: d.cantidad_repuesto || 1 }))
+        .map((d) => ({ id: d.repuesto_detalle, cantidad: d.cantidad_repuesto || 1 }))
         .sort((a, b) => a.id - b.id);
       const nuevosNorm = [...repuestosNuevos].sort((a, b) => a.repuestoId - b.repuestoId);
       const detalleCambio =
         actualesNorm.length !== nuevosNorm.length ||
-        actualesNorm.some((a, i) => a.id !== nuevosNorm[i].repuestoId || a.cantidad !== nuevosNorm[i].cantidad);
+        actualesNorm.some(
+          (a, i) => a.id !== nuevosNorm[i].repuestoId || a.cantidad !== nuevosNorm[i].cantidad,
+        );
 
       if (detalleCambio) {
         valoresAnteriores.repuestos = actualesNorm;
-        valoresNuevos.repuestos = nuevosNorm.map(d => ({ id: d.repuestoId, cantidad: d.cantidad }));
+        valoresNuevos.repuestos = nuevosNorm.map((d) => ({
+          id: d.repuestoId,
+          cantidad: d.cantidad,
+        }));
         camposModificados.push('repuestos');
         // El repuesto principal (FK) sigue al primero del array
         valoresBody.repuestoId = nuevosNorm.length > 0 ? nuevosNorm[0].id : null;
@@ -973,7 +1089,8 @@ router.put('/:id', verificarToken, async (req, res) => {
       }
 
       // Comparar valores (manejar nulls y strings)
-      const actualStr = valorActual === null || valorActual === undefined ? '' : String(valorActual);
+      const actualStr =
+        valorActual === null || valorActual === undefined ? '' : String(valorActual);
       const nuevoStr = nuevoValor === null || nuevoValor === undefined ? '' : String(nuevoValor);
 
       if (actualStr !== nuevoStr) {
@@ -988,7 +1105,10 @@ router.put('/:id', verificarToken, async (req, res) => {
     const hayCambiosRepuestos = camposModificados.includes('repuestos');
 
     if (!hayCambiosCampos && !hayCambiosRepuestos) {
-      return res.json({ message: 'No se detectaron cambios', reporte: formatearReporte(reporteActual, await obtenerDetallesRepuestos([reporteId])) });
+      return res.json({
+        message: 'No se detectaron cambios',
+        reporte: formatearReporte(reporteActual, await obtenerDetallesRepuestos([reporteId])),
+      });
     }
 
     // El motivo de la modificación es obligatorio para editar
@@ -1021,7 +1141,7 @@ router.put('/:id', verificarToken, async (req, res) => {
         return res.status(500).json({ error: 'Error al actualizar los repuestos del reporte' });
       }
       if (repuestosNuevos.length > 0) {
-        const insert = repuestosNuevos.map(d => ({
+        const insert = repuestosNuevos.map((d) => ({
           repuesto_detalle: d.repuestoId,
           reporte_repuesto: reporteId,
           cantidad_repuesto: d.cantidad,

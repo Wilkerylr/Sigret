@@ -4,7 +4,18 @@
    ====================================== */
 
 import React, { useState, useRef, useEffect } from 'react';
-import { Edit3, Trash2, Plus, Search, RotateCcw, AlertTriangle, X, Circle, EyeOff, Eye } from 'lucide-react';
+import {
+  Edit3,
+  Trash2,
+  Plus,
+  Search,
+  RotateCcw,
+  AlertTriangle,
+  X,
+  Circle,
+  EyeOff,
+  Eye,
+} from 'lucide-react';
 import { useGestionClientes } from '../hooks/useGestionClientes';
 import { useAuthContext } from '@/context/AuthContext';
 import TablaGenerica from './TablaGenerica';
@@ -54,7 +65,9 @@ const TabClientes: React.FC = () => {
       titulo: 'Estado',
       minWidth: '100px',
       render: (v: boolean) => (
-        <span className={`gestion-tag ${v === false ? 'gestion-tag--peligro' : 'gestion-tag--exito'}`}>
+        <span
+          className={`gestion-tag ${v === false ? 'gestion-tag--peligro' : 'gestion-tag--exito'}`}
+        >
           <Circle size={10} style={{ marginRight: 4 }} />
           {v === false ? 'Inactivo' : 'Activo'}
         </span>
@@ -100,11 +113,7 @@ const TabClientes: React.FC = () => {
               Consulta y edita los datos de los clientes asociados a los reportes técnicos.
             </p>
           </div>
-          <button
-            type="button"
-            className="tab-btn-agregar"
-            onClick={iniciarCreacion}
-          >
+          <button type="button" className="tab-btn-agregar" onClick={iniciarCreacion}>
             <Plus size={16} />
             Agregar Cliente
           </button>
@@ -115,7 +124,9 @@ const TabClientes: React.FC = () => {
       <div className="tab-filtros">
         <div className="tab-filtros-grid">
           <div className="tab-filtro-grupo">
-            <label className="tab-filtro-label" htmlFor="cli-nombre">Nombre</label>
+            <label className="tab-filtro-label" htmlFor="cli-nombre">
+              Nombre
+            </label>
             <div className="tab-filtro-input-wrapper">
               <Search size={14} className="tab-filtro-icono" />
               <input
@@ -130,7 +141,9 @@ const TabClientes: React.FC = () => {
             </div>
           </div>
           <div className="tab-filtro-grupo">
-            <label className="tab-filtro-label" htmlFor="cli-rif">RIF</label>
+            <label className="tab-filtro-label" htmlFor="cli-rif">
+              RIF
+            </label>
             <input
               id="cli-rif"
               name="rif"
@@ -142,7 +155,9 @@ const TabClientes: React.FC = () => {
             />
           </div>
           <div className="tab-filtro-grupo">
-            <label className="tab-filtro-label" htmlFor="cli-telefono">Teléfono</label>
+            <label className="tab-filtro-label" htmlFor="cli-telefono">
+              Teléfono
+            </label>
             <input
               id="cli-telefono"
               name="telefono"
@@ -156,7 +171,9 @@ const TabClientes: React.FC = () => {
         </div>
         <div className="tab-filtros-grid" style={{ marginTop: '8px' }}>
           <div className="tab-filtro-grupo">
-            <label className="tab-filtro-label" htmlFor="cli-estado">Estado</label>
+            <label className="tab-filtro-label" htmlFor="cli-estado">
+              Estado
+            </label>
             <select
               id="cli-estado"
               name="estado"
@@ -170,7 +187,9 @@ const TabClientes: React.FC = () => {
             </select>
           </div>
           <div className="tab-filtro-grupo">
-            <label className="tab-filtro-label" htmlFor="cli-ordenar">Ordenar por</label>
+            <label className="tab-filtro-label" htmlFor="cli-ordenar">
+              Ordenar por
+            </label>
             <div style={{ display: 'flex', gap: '4px' }}>
               <select
                 id="cli-ordenar"
@@ -219,12 +238,12 @@ const TabClientes: React.FC = () => {
           {esAdmin && (
             <button
               type="button"
-            className="tab-btn-limpiar tab-btn-peligro"
-            onClick={solicitarLimpiezaInactivos}
-          >
-            <Trash2 size={14} />
-            Limpiar inactivos
-          </button>
+              className="tab-btn-limpiar tab-btn-peligro"
+              onClick={solicitarLimpiezaInactivos}
+            >
+              <Trash2 size={14} />
+              Limpiar inactivos
+            </button>
           )}
         </div>
       </div>
@@ -303,18 +322,30 @@ const TabClientes: React.FC = () => {
             >
               <X size={18} />
             </button>
-            <div className="modal-confirmacion-icono" style={{ background: resultadoLimpieza.eliminados > 0 ? '#dcfce7' : '#dbeafe' }}>
-              {resultadoLimpieza.eliminados > 0
-                ? <Trash2 size={32} color="#16a34a" />
-                : <AlertTriangle size={32} color="#3b82f6" />}
+            <div
+              className="modal-confirmacion-icono"
+              style={{ background: resultadoLimpieza.eliminados > 0 ? '#dcfce7' : '#dbeafe' }}
+            >
+              {resultadoLimpieza.eliminados > 0 ? (
+                <Trash2 size={32} color="#16a34a" />
+              ) : (
+                <AlertTriangle size={32} color="#3b82f6" />
+              )}
             </div>
             <h3 className="modal-confirmacion-titulo">
-              {resultadoLimpieza.eliminados > 0 ? 'Limpieza completada' : 'Sin clientes para eliminar'}
+              {resultadoLimpieza.eliminados > 0
+                ? 'Limpieza completada'
+                : 'Sin clientes para eliminar'}
             </h3>
             <p className="modal-confirmacion-mensaje">
-              {resultadoLimpieza.eliminados > 0
-                ? <>Se eliminaron <strong>{resultadoLimpieza.eliminados}</strong> cliente(s) inactivo(s) sin reportes: {resultadoLimpieza.nombres.join(', ')}.</>
-                : 'No hay clientes inactivos sin reportes para eliminar.'}
+              {resultadoLimpieza.eliminados > 0 ? (
+                <>
+                  Se eliminaron <strong>{resultadoLimpieza.eliminados}</strong> cliente(s)
+                  inactivo(s) sin reportes: {resultadoLimpieza.nombres.join(', ')}.
+                </>
+              ) : (
+                'No hay clientes inactivos sin reportes para eliminar.'
+              )}
             </p>
             <div className="modal-confirmacion-acciones">
               <button
@@ -375,7 +406,8 @@ const ModalEliminarCliente: React.FC<ModalEliminarClienteProps> = ({
 
         <h3 className="modal-eliminar-admin-titulo">Desactivar Cliente</h3>
         <p className="modal-eliminar-admin-mensaje">
-          Esta acción desactivará al cliente <strong>{nombreCliente}</strong> y dejará de aparecer en las sugerencias de reportes.
+          Esta acción desactivará al cliente <strong>{nombreCliente}</strong> y dejará de aparecer
+          en las sugerencias de reportes.
         </p>
 
         <div className="modal-eliminar-admin-campo">

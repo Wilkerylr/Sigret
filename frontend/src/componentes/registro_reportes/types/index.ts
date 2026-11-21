@@ -40,7 +40,9 @@ export interface CampoFormularioProps {
   label: string;
   name: FormField;
   value: string;
-  onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => void;
+  onChange: (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
+  ) => void;
   placeholder?: string;
   required?: boolean;
   type?: 'text' | 'number' | 'date' | 'time' | 'textarea' | 'select' | 'radio' | 'combobox';
@@ -56,7 +58,9 @@ export interface SelectConBotonesProps {
   opciones: Array<{ value: string; label: string }>;
   onAgregar: (value?: string) => void;
   onEliminar: (index: number) => void;
-  onChange?: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => void;
+  onChange?: (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
+  ) => void;
   items: string[] | Repuesto[];
   botonNuevo?: boolean;
   onNuevo?: (nombre: string) => Promise<{ value: string; label: string }>;

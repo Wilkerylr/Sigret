@@ -28,14 +28,12 @@ const cadenaConexion = process.env.SUPABASE_DB_URL || process.env.DATABASE_URL;
 
 if (!cadenaConexion) {
   logger.error(
-    '[BACKUP] Falta SUPABASE_DB_URL (o DATABASE_URL). Copia la cadena de conexión directa desde Supabase → Project Settings → Database.'
+    '[BACKUP] Falta SUPABASE_DB_URL (o DATABASE_URL). Copia la cadena de conexión directa desde Supabase → Project Settings → Database.',
   );
   process.exit(1);
 }
 
-const carpeta = path.resolve(
-  process.env.BACKUP_DIR || path.join(__dirname, '..', 'backups')
-);
+const carpeta = path.resolve(process.env.BACKUP_DIR || path.join(__dirname, '..', 'backups'));
 fs.mkdirSync(carpeta, { recursive: true });
 
 const marcaTiempo = new Date().toISOString().replace(/[:.]/g, '-');
@@ -54,13 +52,13 @@ const resultado = spawnSync(
     `--file=${destino}`,
     cadenaConexion,
   ],
-  { stdio: 'inherit' }
+  { stdio: 'inherit' },
 );
 
 if (resultado.error) {
   if (resultado.error.code === 'ENOENT') {
     logger.error(
-      `[BACKUP] No se encontró el binario "${binario}". Instala el cliente de PostgreSQL o define PG_DUMP con la ruta completa.`
+      `[BACKUP] No se encontró el binario "${binario}". Instala el cliente de PostgreSQL o define PG_DUMP con la ruta completa.`,
     );
   } else {
     logger.error('[BACKUP] Error al ejecutar pg_dump:', resultado.error);
@@ -74,6 +72,4 @@ if (resultado.status !== 0) {
 }
 
 const { size } = fs.statSync(destino);
-logger.info(
-  `[BACKUP] Backup completado (${(size / 1024 / 1024).toFixed(2)} MB): ${destino}`
-);
+logger.info(`[BACKUP] Backup completado (${(size / 1024 / 1024).toFixed(2)} MB): ${destino}`);

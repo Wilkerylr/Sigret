@@ -1,13 +1,7 @@
 import React from 'react';
 import { GrupoRadioProps } from '../types';
 
-const GrupoRadio: React.FC<GrupoRadioProps> = ({
-  label,
-  name,
-  valor,
-  onChange,
-  opciones,
-}) => {
+const GrupoRadio: React.FC<GrupoRadioProps> = ({ label, name, valor, onChange, opciones }) => {
   return (
     <div className="campo-grupo">
       <label htmlFor={name} className="requerido">
@@ -15,10 +9,7 @@ const GrupoRadio: React.FC<GrupoRadioProps> = ({
       </label>
       <div className="declaracion-radio-grupo">
         {opciones.map((opcion) => (
-          <label
-            key={opcion.value}
-            className={valor === opcion.value ? 'radio-seleccionado' : ''}
-          >
+          <label key={opcion.value} className={valor === opcion.value ? 'radio-seleccionado' : ''}>
             <input
               type="radio"
               name={name}

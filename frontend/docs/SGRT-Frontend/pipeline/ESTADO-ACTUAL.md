@@ -2,18 +2,18 @@
 
 ## Resumen de Correcciones Implementadas (P0-P2)
 
-| Prioridad | Acción | Estado |
-|-----------|--------|--------|
-| 🔴 P0 | Instalar Axios + React Query | ✅ Completado |
-| 🔴 P0 | Crear `api/client.ts` con interceptors | ✅ Completado |
-| 🔴 P0 | Crear `api/endpoints.ts` | ✅ Completado |
-| 🔴 P0 | Crear `api/types.ts` (ApiResponse, PaginatedResponse) | ✅ Completado |
-| 🔴 P0 | Marcar `App.tsx` como deprecado | ✅ Completado |
-| 🟡 P1 | Crear `services/reportes.service.ts` (piloto) | ✅ Completado |
-| 🟡 P1 | Crear `hooks/useReportes.ts` con React Query | ✅ Completado |
-| 🟡 P1 | Configurar QueryClientProvider en main.tsx | ✅ Completado |
-| 🟡 P1 | Crear `types/` global con 11 archivos de tipos | ✅ Completado |
-| 🟢 P2 | Crear `componentes/shared/` (ErrorBanner, EmptyState) | ✅ Completado |
+| Prioridad | Acción                                                | Estado        |
+| --------- | ----------------------------------------------------- | ------------- |
+| 🔴 P0     | Instalar Axios + React Query                          | ✅ Completado |
+| 🔴 P0     | Crear `api/client.ts` con interceptors                | ✅ Completado |
+| 🔴 P0     | Crear `api/endpoints.ts`                              | ✅ Completado |
+| 🔴 P0     | Crear `api/types.ts` (ApiResponse, PaginatedResponse) | ✅ Completado |
+| 🔴 P0     | Marcar `App.tsx` como deprecado                       | ✅ Completado |
+| 🟡 P1     | Crear `services/reportes.service.ts` (piloto)         | ✅ Completado |
+| 🟡 P1     | Crear `hooks/useReportes.ts` con React Query          | ✅ Completado |
+| 🟡 P1     | Configurar QueryClientProvider en main.tsx            | ✅ Completado |
+| 🟡 P1     | Crear `types/` global con 11 archivos de tipos        | ✅ Completado |
+| 🟢 P2     | Crear `componentes/shared/` (ErrorBanner, EmptyState) | ✅ Completado |
 
 ## Nueva Estructura de Archivos Creados
 

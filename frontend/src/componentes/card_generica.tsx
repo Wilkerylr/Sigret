@@ -1,16 +1,15 @@
-import "./card_generica.css";
+import './card_generica.css';
 
 interface CardGenericaProps {
-    title: string;
+  title: string;
 }
 
 function CardGenerica({ title }: CardGenericaProps) {
-
-    return (
-        <div className="card">
-            <h2>{title}</h2>
-        </div>
-    );
+  return (
+    <div className="card">
+      <h2>{title}</h2>
+    </div>
+  );
 }
 
 export default CardGenerica;

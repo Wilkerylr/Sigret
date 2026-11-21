@@ -15,12 +15,7 @@ interface CampoGenericoProps {
   onChange: (nombre: string, valor: any) => void;
 }
 
-const CampoGenerico: React.FC<CampoGenericoProps> = ({
-  config,
-  valor,
-  error,
-  onChange,
-}) => {
+const CampoGenerico: React.FC<CampoGenericoProps> = ({ config, valor, error, onChange }) => {
   const {
     nombre,
     etiqueta,
@@ -43,7 +38,7 @@ const CampoGenerico: React.FC<CampoGenericoProps> = ({
     .join(' ');
 
   const handleSimpleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
   ) => {
     onChange(nombre, e.target.value);
   };
@@ -331,14 +326,17 @@ const CampoListaItemsCantidad: React.FC<CampoListaItemsCantidadProps> = ({
   };
 
   const eliminarItem = (id: number) => {
-    onChange(nombre, lista.filter((it) => Number(it.id) !== id));
+    onChange(
+      nombre,
+      lista.filter((it) => Number(it.id) !== id),
+    );
   };
 
   const cambiarCantidad = (id: number, cant: string) => {
     const valorNum = Math.max(1, Number(cant) || 1);
     onChange(
       nombre,
-      lista.map((it) => (Number(it.id) === id ? { ...it, cantidad: valorNum } : it))
+      lista.map((it) => (Number(it.id) === id ? { ...it, cantidad: valorNum } : it)),
     );
   };
 
@@ -383,7 +381,8 @@ const CampoListaItemsCantidad: React.FC<CampoListaItemsCantidadProps> = ({
       {lista.length > 0 && (
         <div className="edicion-lista-items-tags">
           {lista.map((item) => {
-            const label = opciones.find((op) => op.value === String(item.id))?.label || String(item.id);
+            const label =
+              opciones.find((op) => op.value === String(item.id))?.label || String(item.id);
             return (
               <span key={item.id} className="edicion-tag edicion-tag--cantidad">
                 {label}

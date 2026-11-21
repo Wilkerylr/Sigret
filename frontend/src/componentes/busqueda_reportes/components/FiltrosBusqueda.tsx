@@ -158,18 +158,10 @@ const FiltrosBusqueda: React.FC<FiltrosBusquedaProps> = ({
       </div>
 
       <div className="busqueda-filtros-acciones">
-        <button
-          type="button"
-          className="busqueda-btn-limpiar"
-          onClick={onLimpiar}
-        >
+        <button type="button" className="busqueda-btn-limpiar" onClick={onLimpiar}>
           Limpiar filtros
         </button>
-        <button
-          type="button"
-          className="busqueda-btn-aplicar"
-          onClick={onAplicar}
-        >
+        <button type="button" className="busqueda-btn-aplicar" onClick={onAplicar}>
           Aplicar filtros
         </button>
       </div>

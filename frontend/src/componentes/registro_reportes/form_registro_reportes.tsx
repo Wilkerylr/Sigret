@@ -11,7 +11,7 @@ import {
   RepuestosEmpleados,
   EtiquetasTecnicos,
   DeclaracionRadio,
-  DatosControl
+  DatosControl,
 } from './sections';
 
 function FormRegistroReportes() {
@@ -62,7 +62,10 @@ function FormRegistroReportes() {
 
   if (isLoading) {
     return (
-      <div className="registro-reporte-contenedor" style={{ textAlign: 'center', padding: '4rem 1.5rem' }}>
+      <div
+        className="registro-reporte-contenedor"
+        style={{ textAlign: 'center', padding: '4rem 1.5rem' }}
+      >
         <p>Cargando datos del formulario...</p>
       </div>
     );
@@ -70,7 +73,10 @@ function FormRegistroReportes() {
 
   if (loadError) {
     return (
-      <div className="registro-reporte-contenedor" style={{ textAlign: 'center', padding: '4rem 1.5rem' }}>
+      <div
+        className="registro-reporte-contenedor"
+        style={{ textAlign: 'center', padding: '4rem 1.5rem' }}
+      >
         <p style={{ color: 'var(--color-error)' }}>Error al cargar datos: {String(loadError)}</p>
       </div>
     );
@@ -83,15 +89,30 @@ function FormRegistroReportes() {
   return (
     <div className="registro-reporte-contenedor">
       {mostrarAdvertencia && (
-        <div style={{ background: '#fff3cd', border: '1px solid #ffc107', borderRadius: '8px', padding: '0.75rem 1rem', marginBottom: '1rem', fontSize: '0.85rem' }}>
-          {sinClientes && <p>No hay clientes activos disponibles. Debe registrar clientes antes de crear reportes.</p>}
+        <div
+          style={{
+            background: '#fff3cd',
+            border: '1px solid #ffc107',
+            borderRadius: '8px',
+            padding: '0.75rem 1rem',
+            marginBottom: '1rem',
+            fontSize: '0.85rem',
+          }}
+        >
+          {sinClientes && (
+            <p>
+              No hay clientes activos disponibles. Debe registrar clientes antes de crear reportes.
+            </p>
+          )}
           {sinEstados && <p>No hay estados de equipo configurados.</p>}
         </div>
       )}
 
       {submitError && (
         <div className="rr-alerta rr-alerta--error" role="alert">
-          <span className="rr-alerta-icono" aria-hidden="true">⚠️</span>
+          <span className="rr-alerta-icono" aria-hidden="true">
+            ⚠️
+          </span>
           <div className="rr-alerta-contenido">
             <strong>No se pudo guardar el reporte</strong>
             <p>{submitError}</p>
@@ -101,7 +122,9 @@ function FormRegistroReportes() {
 
       {mensajeExito && (
         <div className="rr-alerta rr-alerta--exito" role="status">
-          <span className="rr-alerta-icono" aria-hidden="true">✅</span>
+          <span className="rr-alerta-icono" aria-hidden="true">
+            ✅
+          </span>
           <div className="rr-alerta-contenido">
             <strong>{mensajeExito}</strong>
           </div>
@@ -110,9 +133,7 @@ function FormRegistroReportes() {
 
       <form>
         <div className="registro-reporte-campos">
-          <h3 className="seccion-titulo">
-            Datos del Cliente
-          </h3>
+          <h3 className="seccion-titulo">Datos del Cliente</h3>
           <DatosCliente
             cliente={formData.cliente}
             equipo={formData.equipo}
@@ -122,9 +143,7 @@ function FormRegistroReportes() {
 
           <hr className="seccion-divisor" />
 
-          <h3 className="seccion-titulo">
-            Datos del Servicio
-          </h3>
+          <h3 className="seccion-titulo">Datos del Servicio</h3>
           <DatosServicio
             descripcionFalla={formData.descripcionFalla}
             trabajoRealizado={formData.trabajoRealizado}
@@ -136,9 +155,7 @@ function FormRegistroReportes() {
 
           <hr className="seccion-divisor" />
 
-          <h3 className="seccion-titulo">
-            Repuestos Empleados
-          </h3>
+          <h3 className="seccion-titulo">Repuestos Empleados</h3>
           <RepuestosEmpleados
             repuestoSeleccionado={formData.repuestoSeleccionado}
             cantidad={formData.cantidad}
@@ -153,9 +170,7 @@ function FormRegistroReportes() {
 
           <hr className="seccion-divisor" />
 
-          <h3 className="seccion-titulo">
-            Declaración
-          </h3>
+          <h3 className="seccion-titulo">Declaración</h3>
           <DeclaracionRadio
             declaracion={formData.declaracion}
             opcionesDeclaraciones={opciones.estados}
@@ -164,9 +179,7 @@ function FormRegistroReportes() {
 
           <hr className="seccion-divisor" />
 
-          <h3 className="seccion-titulo">
-            Etiquetas y Técnicos
-          </h3>
+          <h3 className="seccion-titulo">Etiquetas y Técnicos</h3>
           <EtiquetasTecnicos
             etiquetaSeleccionada={formData.etiquetaSeleccionada}
             etiquetas={formData.etiquetas}
@@ -184,9 +197,7 @@ function FormRegistroReportes() {
         </div>
 
         <div className="registro-reporte-control">
-          <h3 className="seccion-titulo">
-            Datos de Control
-          </h3>
+          <h3 className="seccion-titulo">Datos de Control</h3>
           <DatosControl
             numeroReporte={formData.numeroReporte}
             plantilla={formData.plantilla}

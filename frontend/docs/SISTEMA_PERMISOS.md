@@ -35,13 +35,13 @@ frontend/src/
 
 ## Permisos disponibles
 
-| Permiso | Vista |
-|---|---|
-| `view-estadisticas` | Inicio / Estadísticas |
-| `view-registro-reportes` | Registrar Reportes |
-| `view-busqueda-reportes` | Búsqueda de Reportes |
-| `view-gestion-registros` | Gestión de Registros |
-| `view-gestion-usuarios` | Gestión de Usuarios |
+| Permiso                  | Vista                 |
+| ------------------------ | --------------------- |
+| `view-estadisticas`      | Inicio / Estadísticas |
+| `view-registro-reportes` | Registrar Reportes    |
+| `view-busqueda-reportes` | Búsqueda de Reportes  |
+| `view-gestion-registros` | Gestión de Registros  |
+| `view-gestion-usuarios`  | Gestión de Usuarios   |
 
 ## Cómo agregar/quitar permisos a un usuario
 
@@ -66,14 +66,12 @@ No es necesario modificar el rol. Los permisos son independientes.
 
 1. Agregar el string al tipo `Permission` en `usuarios.ts`:
    ```ts
-   export type Permission =
-     | "view-estadisticas"
-     | "view-nuevo-modulo";  // ← nuevo permiso
+   export type Permission = 'view-estadisticas' | 'view-nuevo-modulo'; // ← nuevo permiso
    ```
 2. Asignarlo a los usuarios que correspondan en `permissions[]`
 3. Usarlo en rutas (`main.tsx`) o menús (`AppSidebar.tsx`):
    ```tsx
-   <ProtectedRoute requiredPermissions={["view-nuevo-modulo"]}>
+   <ProtectedRoute requiredPermissions={['view-nuevo-modulo']}>
      <NuevoModulo />
    </ProtectedRoute>
    ```
@@ -83,12 +81,12 @@ No es necesario modificar el rol. Los permisos son independientes.
 ### Verificar permiso en cualquier componente
 
 ```tsx
-import { useAuthContext } from "@/context/AuthContext";
+import { useAuthContext } from '@/context/AuthContext';
 
 function MiComponente() {
   const { hasPermission, userPermissions } = useAuthContext();
 
-  if (hasPermission("view-gestion-usuarios")) {
+  if (hasPermission('view-gestion-usuarios')) {
     return <AdminPanel />;
   }
 
@@ -99,10 +97,7 @@ function MiComponente() {
 ### Proteger rutas (en main.tsx)
 
 ```tsx
-<ProtectedRoute
-  allowedRoles={["admin"]}
-  requiredPermissions={["view-gestion-usuarios"]}
->
+<ProtectedRoute allowedRoles={['admin']} requiredPermissions={['view-gestion-usuarios']}>
   <GestionUsuariosPage />
 </ProtectedRoute>
 ```
@@ -112,10 +107,10 @@ function MiComponente() {
 ```ts
 const menuItems = [
   {
-    title: "Gestión de Usuarios",
-    path: "/home/gestion-usuarios",
-    allowedRoles: ["admin"],
-    requiredPermission: "view-gestion-usuarios",
+    title: 'Gestión de Usuarios',
+    path: '/home/gestion-usuarios',
+    allowedRoles: ['admin'],
+    requiredPermission: 'view-gestion-usuarios',
   },
 ];
 ```

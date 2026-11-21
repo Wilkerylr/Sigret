@@ -41,8 +41,8 @@ const TabHistorial: React.FC = () => {
           Historial de Cambios
         </h2>
         <p className="tab-historial-descripcion">
-          Auditoría de todas las modificaciones realizadas en los reportes técnicos.
-          Total de registros: {historialFiltrado.length}
+          Auditoría de todas las modificaciones realizadas en los reportes técnicos. Total de
+          registros: {historialFiltrado.length}
         </p>
       </div>
 
@@ -128,11 +128,7 @@ const TabHistorial: React.FC = () => {
         </div>
 
         <div className="tab-historial-filtros-acciones">
-          <button
-            type="button"
-            className="tab-historial-btn-limpiar"
-            onClick={limpiarFiltros}
-          >
+          <button type="button" className="tab-historial-btn-limpiar" onClick={limpiarFiltros}>
             <RotateCcw size={14} />
             Limpiar filtros
           </button>
@@ -170,9 +166,7 @@ const TabHistorial: React.FC = () => {
                     <FileText size={14} />
                     {entrada.numeroReporte || 'Sin reporte'}
                   </span>
-                  <span className="tab-historial-item-descripcion">
-                    {entrada.descripcion}
-                  </span>
+                  <span className="tab-historial-item-descripcion">{entrada.descripcion}</span>
                 </div>
 
                 <div className="tab-historial-item-meta">
@@ -188,9 +182,18 @@ const TabHistorial: React.FC = () => {
                 <button
                   type="button"
                   className={`tab-historial-item-expandir ${entradaExpandida === String(entrada.id) ? 'abierto' : ''}`}
-                  aria-label={entradaExpandida === String(entrada.id) ? 'Cerrar detalle' : 'Ver detalle'}
+                  aria-label={
+                    entradaExpandida === String(entrada.id) ? 'Cerrar detalle' : 'Ver detalle'
+                  }
                 >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  >
                     <path d="M6 9l6 6 6-6" />
                   </svg>
                 </button>
@@ -301,7 +304,9 @@ const TabHistorial: React.FC = () => {
                 onChange={(e) => cambiarItemsPorPagina(Number(e.target.value))}
               >
                 {[10, 15, 20, 30, 50].map((n) => (
-                  <option key={n} value={n}>{n}</option>
+                  <option key={n} value={n}>
+                    {n}
+                  </option>
                 ))}
               </select>
             </div>
@@ -329,7 +334,9 @@ const TabHistorial: React.FC = () => {
                 const items: React.ReactNode[] = [];
                 if (idx > 0 && p - arr[idx - 1] > 1) {
                   items.push(
-                    <span key={`dots-${p}`} className="tab-historial-paginacion-dots">...</span>
+                    <span key={`dots-${p}`} className="tab-historial-paginacion-dots">
+                      ...
+                    </span>,
                   );
                 }
                 items.push(
@@ -341,7 +348,7 @@ const TabHistorial: React.FC = () => {
                     aria-label={`Página ${p}`}
                   >
                     {p}
-                  </button>
+                  </button>,
                 );
                 return items;
               })}

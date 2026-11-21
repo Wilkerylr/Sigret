@@ -16,8 +16,18 @@ const { supabase } = require('../db/supabase');
 const { verificarToken, verificarPermiso } = require('../middlewares/auth');
 
 const MESES_ES = [
-  'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
-  'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre',
+  'Enero',
+  'Febrero',
+  'Marzo',
+  'Abril',
+  'Mayo',
+  'Junio',
+  'Julio',
+  'Agosto',
+  'Septiembre',
+  'Octubre',
+  'Noviembre',
+  'Diciembre',
 ];
 
 /**
@@ -31,7 +41,7 @@ function horasEntre(inicio, fin) {
   const totalFin = h2 * 60 + m2;
   if (totalFin <= totalInicio) {
     // Turno nocturno: ej. 23:00 → 01:00 (sumar 24h al fin)
-    return ((totalFin + 24 * 60) - totalInicio) / 60;
+    return (totalFin + 24 * 60 - totalInicio) / 60;
   }
   return (totalFin - totalInicio) / 60;
 }
@@ -123,7 +133,7 @@ async function obtenerTecnicosTop(limite) {
     (usuarios || []).map((u) => [
       u.id,
       `${u.nombre_usuario || ''} ${u.apellido_usuario || ''}`.trim() || 'Sin nombre',
-    ])
+    ]),
   );
 
   const stats = new Map();
@@ -168,10 +178,7 @@ router.get('/', verificarToken, verificarPermiso('view-estadisticas'), async (re
           .from('reportes')
           .select('id', { count: 'exact', head: true })
           .eq('soft_delete_reporte', false),
-        supabase
-          .from('reportes')
-          .select('cliente_reporte')
-          .eq('soft_delete_reporte', false),
+        supabase.from('reportes').select('cliente_reporte').eq('soft_delete_reporte', false),
       ]);
 
     if (errTotal || errClientes) {
@@ -201,11 +208,11 @@ router.get('/', verificarToken, verificarPermiso('view-estadisticas'), async (re
     }
 
     const clientesAtendidos = new Set(
-      (clientesData || []).map((c) => c.cliente_reporte).filter((c) => c != null)
+      (clientesData || []).map((c) => c.cliente_reporte).filter((c) => c != null),
     ).size;
 
     const tecnicosActivos = (tecnicosData || []).filter(
-      (u) => String(u.roles?.nombre_rol || '').toLowerCase() === 'tecnico'
+      (u) => String(u.roles?.nombre_rol || '').toLowerCase() === 'tecnico',
     ).length;
 
     const [porDia, porMes, tecnicosTop] = await Promise.all([
@@ -232,27 +239,37 @@ router.get('/', verificarToken, verificarPermiso('view-estadisticas'), async (re
 /**
  * GET /api/estadisticas/reportes-por-mes?anio=2026
  */
-router.get('/reportes-por-mes', verificarToken, verificarPermiso('view-estadisticas'), async (req, res) => {
-  try {
-    const porMes = await obtenerPorMes(req.query.anio);
-    res.json(porMes);
-  } catch (error) {
-    logger.error('[ESTADISTICAS] Error en reportes-por-mes:', error);
-    res.status(500).json({ error: 'Error interno del servidor' });
-  }
-});
+router.get(
+  '/reportes-por-mes',
+  verificarToken,
+  verificarPermiso('view-estadisticas'),
+  async (req, res) => {
+    try {
+      const porMes = await obtenerPorMes(req.query.anio);
+      res.json(porMes);
+    } catch (error) {
+      logger.error('[ESTADISTICAS] Error en reportes-por-mes:', error);
+      res.status(500).json({ error: 'Error interno del servidor' });
+    }
+  },
+);
 
 /**
  * GET /api/estadisticas/tecnicos-top?limite=5
  */
-router.get('/tecnicos-top', verificarToken, verificarPermiso('view-estadisticas'), async (req, res) => {
-  try {
-    const tecnicosTop = await obtenerTecnicosTop(req.query.limite);
-    res.json(tecnicosTop);
-  } catch (error) {
-    logger.error('[ESTADISTICAS] Error en tecnicos-top:', error);
-    res.status(500).json({ error: 'Error interno del servidor' });
-  }
-});
+router.get(
+  '/tecnicos-top',
+  verificarToken,
+  verificarPermiso('view-estadisticas'),
+  async (req, res) => {
+    try {
+      const tecnicosTop = await obtenerTecnicosTop(req.query.limite);
+      res.json(tecnicosTop);
+    } catch (error) {
+      logger.error('[ESTADISTICAS] Error en tecnicos-top:', error);
+      res.status(500).json({ error: 'Error interno del servidor' });
+    }
+  },
+);
 
 module.exports = router;

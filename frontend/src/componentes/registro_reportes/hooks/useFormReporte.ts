@@ -66,12 +66,13 @@ async function obtenerSiguienteNumeroReporte(): Promise<number> {
 
 function obtenerValoresPlantilla(
   nombrePlantilla: string,
-  plantillasData: PlantillaData[]
+  plantillasData: PlantillaData[],
 ): Record<string, string> | null {
   if (!nombrePlantilla || plantillasData.length === 0) return null;
 
   const plantilla = plantillasData.find(
-    (p) => String(p.id) === nombrePlantilla || p.nombre.toLowerCase() === nombrePlantilla.toLowerCase()
+    (p) =>
+      String(p.id) === nombrePlantilla || p.nombre.toLowerCase() === nombrePlantilla.toLowerCase(),
   );
 
   if (!plantilla) return null;
@@ -86,11 +87,12 @@ function obtenerValoresPlantilla(
 
 function obtenerEtiquetaPrefill(
   nombrePlantilla: string,
-  plantillasData: PlantillaData[]
+  plantillasData: PlantillaData[],
 ): string[] | null {
   if (!nombrePlantilla || plantillasData.length === 0) return null;
   const plantilla = plantillasData.find(
-    (p) => String(p.id) === nombrePlantilla || p.nombre.toLowerCase() === nombrePlantilla.toLowerCase()
+    (p) =>
+      String(p.id) === nombrePlantilla || p.nombre.toLowerCase() === nombrePlantilla.toLowerCase(),
   );
   if (plantilla?.etiqueta?.id) {
     return [String(plantilla.etiqueta.id)];
@@ -133,10 +135,12 @@ export const useFormReporte = (options?: UseFormReporteOptions) => {
     inicializarValoresPredeterminados();
   }, []);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
+  ) => {
     const { name, value } = e.target;
 
-    setFormData(prev => {
+    setFormData((prev) => {
       if (name === 'plantilla') {
         const valoresPlantilla = obtenerValoresPlantilla(value, plantillasData);
         const etiquetasPrefill = obtenerEtiquetaPrefill(value, plantillasData);
@@ -156,12 +160,14 @@ export const useFormReporte = (options?: UseFormReporteOptions) => {
     });
   };
 
-  const handleNumberChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+  const handleNumberChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
+  ) => {
     const { name, value } = e.target;
     if (value === '' || (parseInt(value) >= 0 && !isNaN(parseInt(value)))) {
-      setFormData(prev => ({
+      setFormData((prev) => ({
         ...prev,
-        [name]: value
+        [name]: value,
       }));
     }
   };
@@ -169,9 +175,9 @@ export const useFormReporte = (options?: UseFormReporteOptions) => {
   const handleNumericInput = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     if (value === '' || (/^\d*\.?\d*$/.test(value) && parseFloat(value) >= 0)) {
-      setFormData(prev => ({
+      setFormData((prev) => ({
         ...prev,
-        [name]: value
+        [name]: value,
       }));
     }
   };
@@ -180,56 +186,56 @@ export const useFormReporte = (options?: UseFormReporteOptions) => {
     if (formData.repuestoSeleccionado && formData.cantidad && parseInt(formData.cantidad) > 0) {
       const nuevoRepuesto: Repuesto = {
         repuesto: formData.repuestoSeleccionado,
-        cantidad: formData.cantidad
+        cantidad: formData.cantidad,
       };
-      setFormData(prev => ({
+      setFormData((prev) => ({
         ...prev,
         repuestos: [...prev.repuestos, nuevoRepuesto],
         repuestoSeleccionado: '',
-        cantidad: ''
+        cantidad: '',
       }));
     }
   };
 
   const eliminarRepuesto = (index: number) => {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      repuestos: prev.repuestos.filter((_, i) => i !== index)
+      repuestos: prev.repuestos.filter((_, i) => i !== index),
     }));
   };
 
   const agregarEtiqueta = (value?: string) => {
     const seleccionada = value ?? formData.etiquetaSeleccionada;
     if (seleccionada) {
-      setFormData(prev => ({
+      setFormData((prev) => ({
         ...prev,
         etiquetas: [...prev.etiquetas, seleccionada],
-        etiquetaSeleccionada: ''
+        etiquetaSeleccionada: '',
       }));
     }
   };
 
   const eliminarEtiqueta = (index: number) => {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      etiquetas: prev.etiquetas.filter((_, i) => i !== index)
+      etiquetas: prev.etiquetas.filter((_, i) => i !== index),
     }));
   };
 
   const agregarTecnico = () => {
     if (formData.tecnicoSeleccionado) {
-      setFormData(prev => ({
+      setFormData((prev) => ({
         ...prev,
         tecnicos: [...prev.tecnicos, formData.tecnicoSeleccionado],
-        tecnicoSeleccionado: ''
+        tecnicoSeleccionado: '',
       }));
     }
   };
 
   const eliminarTecnico = (index: number) => {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      tecnicos: prev.tecnicos.filter((_, i) => i !== index)
+      tecnicos: prev.tecnicos.filter((_, i) => i !== index),
     }));
   };
 
@@ -273,7 +279,7 @@ export const useFormReporte = (options?: UseFormReporteOptions) => {
         anotaciones: formData.anotaciones || undefined,
         reportadoPor: formData.reportadoPor || undefined,
         tecnicos: formData.tecnicos.map(Number),
-        repuestos: formData.repuestos.map(r => ({
+        repuestos: formData.repuestos.map((r) => ({
           repuestoId: Number(r.repuesto),
           cantidad: Number(r.cantidad),
         })),

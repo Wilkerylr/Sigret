@@ -57,10 +57,7 @@ const ModalConfirmacion: React.FC<ModalConfirmacionProps> = ({
 
   return (
     <div className="modal-overlay" onClick={onCancelar}>
-      <div
-        className="modal-contenido modal-confirmacion"
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className="modal-contenido modal-confirmacion" onClick={(e) => e.stopPropagation()}>
         <button
           className="modal-cerrar"
           onClick={onCancelar}

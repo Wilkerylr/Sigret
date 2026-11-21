@@ -27,7 +27,7 @@ const CampoFormulario: React.FC<CampoFormularioProps> = ({
             className="campo-input"
           />
         );
-      
+
       case 'select':
         return (
           <select
@@ -61,7 +61,7 @@ const CampoFormulario: React.FC<CampoFormularioProps> = ({
             className="campo-input"
           />
         );
-      
+
       case 'date':
         return (
           <input
@@ -75,7 +75,7 @@ const CampoFormulario: React.FC<CampoFormularioProps> = ({
             className="campo-input"
           />
         );
-      
+
       case 'time':
         return (
           <input
@@ -88,7 +88,7 @@ const CampoFormulario: React.FC<CampoFormularioProps> = ({
             className="campo-input"
           />
         );
-      
+
       default:
         return (
           <input

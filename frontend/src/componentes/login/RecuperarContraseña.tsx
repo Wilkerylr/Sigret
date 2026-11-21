@@ -1,8 +1,8 @@
-import React, { useState } from "react";
-import { KeyRound, Mail, Shield, Eye, EyeOff, ArrowLeft, Check, Lock } from "lucide-react";
-import { ENDPOINTS } from "@/api/endpoints";
-import apiClient from "@/api/client";
-import "./Login.css";
+import React, { useState } from 'react';
+import { KeyRound, Mail, Shield, Eye, EyeOff, ArrowLeft, Check, Lock } from 'lucide-react';
+import { ENDPOINTS } from '@/api/endpoints';
+import apiClient from '@/api/client';
+import './Login.css';
 
 interface PreguntaSeguridad {
   id: number;
@@ -13,17 +13,17 @@ interface RecuperarContraseñaProps {
   onVolver: () => void;
 }
 
-type Paso = "email" | "preguntas" | "nueva_contraseña" | "exito";
+type Paso = 'email' | 'preguntas' | 'nueva_contraseña' | 'exito';
 
 const RecuperarContraseña: React.FC<RecuperarContraseñaProps> = ({ onVolver }) => {
-  const [paso, setPaso] = useState<Paso>("email");
-  const [email, setEmail] = useState("");
+  const [paso, setPaso] = useState<Paso>('email');
+  const [email, setEmail] = useState('');
   const [preguntas, setPreguntas] = useState<PreguntaSeguridad[]>([]);
   const [respuestas, setRespuestas] = useState<Record<number, string>>({});
-  const [nuevaContraseña, setNuevaContraseña] = useState("");
-  const [confirmarContraseña, setConfirmarContraseña] = useState("");
+  const [nuevaContraseña, setNuevaContraseña] = useState('');
+  const [confirmarContraseña, setConfirmarContraseña] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [tokenTemporal, setTokenTemporal] = useState("");
+  const [tokenTemporal, setTokenTemporal] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -40,16 +40,16 @@ const RecuperarContraseña: React.FC<RecuperarContraseñaProps> = ({ onVolver })
 
       if (response.data.tiene_preguntas) {
         setPreguntas(response.data.preguntas);
-        setPaso("preguntas");
+        setPaso('preguntas');
       }
     } catch (err: unknown) {
       const error = err as { response?: { status?: number; data?: { error?: string } } };
       if (error.response?.status === 400) {
-        setError("No tienes preguntas de seguridad registradas. Contacta al administrador.");
+        setError('No tienes preguntas de seguridad registradas. Contacta al administrador.');
       } else if (error.response?.status === 404) {
-        setError("No se encontró una cuenta con ese correo electrónico.");
+        setError('No se encontró una cuenta con ese correo electrónico.');
       } else {
-        setError(error.response?.data?.error || "Error al verificar el email.");
+        setError(error.response?.data?.error || 'Error al verificar el email.');
       }
     } finally {
       setIsLoading(false);
@@ -73,10 +73,10 @@ const RecuperarContraseña: React.FC<RecuperarContraseñaProps> = ({ onVolver })
       });
 
       setTokenTemporal(response.data.token_temporal);
-      setPaso("nueva_contraseña");
+      setPaso('nueva_contraseña');
     } catch (err: unknown) {
       const error = err as { response?: { data?: { error?: string } } };
-      setError(error.response?.data?.error || "Las respuestas son incorrectas. Intenta de nuevo.");
+      setError(error.response?.data?.error || 'Las respuestas son incorrectas. Intenta de nuevo.');
     } finally {
       setIsLoading(false);
     }
@@ -87,12 +87,12 @@ const RecuperarContraseña: React.FC<RecuperarContraseñaProps> = ({ onVolver })
     setError(null);
 
     if (nuevaContraseña.length < 6) {
-      setError("La contraseña debe tener al menos 6 caracteres.");
+      setError('La contraseña debe tener al menos 6 caracteres.');
       return;
     }
 
     if (nuevaContraseña !== confirmarContraseña) {
-      setError("Las contraseñas no coinciden.");
+      setError('Las contraseñas no coinciden.');
       return;
     }
 
@@ -102,20 +102,20 @@ const RecuperarContraseña: React.FC<RecuperarContraseñaProps> = ({ onVolver })
       await apiClient.post(
         ENDPOINTS.AUTH.RECUPERAR_CONTRASEÑA,
         { nueva_contraseña: nuevaContraseña },
-        { headers: { Authorization: `Bearer ${tokenTemporal}` } }
+        { headers: { Authorization: `Bearer ${tokenTemporal}` } },
       );
 
-      setPaso("exito");
+      setPaso('exito');
     } catch (err: unknown) {
       const error = err as { response?: { data?: { error?: string } } };
-      setError(error.response?.data?.error || "Error al actualizar la contraseña.");
+      setError(error.response?.data?.error || 'Error al actualizar la contraseña.');
     } finally {
       setIsLoading(false);
     }
   };
 
   // Renderizar según el paso actual
-  if (paso === "exito") {
+  if (paso === 'exito') {
     return (
       <div className="login-card">
         <div className="login-card-header">
@@ -123,7 +123,10 @@ const RecuperarContraseña: React.FC<RecuperarContraseñaProps> = ({ onVolver })
             <Check size={48} />
           </div>
           <h2>Contraseña Actualizada</h2>
-          <p>Tu contraseña ha sido actualizada exitosamente. Ya puedes iniciar sesión con tu nueva contraseña.</p>
+          <p>
+            Tu contraseña ha sido actualizada exitosamente. Ya puedes iniciar sesión con tu nueva
+            contraseña.
+          </p>
         </div>
         <button type="button" className="login-button" onClick={onVolver}>
           <ArrowLeft size={18} aria-hidden="true" />
@@ -141,13 +144,15 @@ const RecuperarContraseña: React.FC<RecuperarContraseñaProps> = ({ onVolver })
         </div>
         <h2>Recuperar Contraseña</h2>
         <p>
-          {paso === "email" && "Ingresa tu correo electrónico para comenzar el proceso de recuperación."}
-          {paso === "preguntas" && "Responde tus preguntas de seguridad para verificar tu identidad."}
-          {paso === "nueva_contraseña" && "Establece tu nueva contraseña."}
+          {paso === 'email' &&
+            'Ingresa tu correo electrónico para comenzar el proceso de recuperación.'}
+          {paso === 'preguntas' &&
+            'Responde tus preguntas de seguridad para verificar tu identidad.'}
+          {paso === 'nueva_contraseña' && 'Establece tu nueva contraseña.'}
         </p>
       </div>
 
-      {paso === "email" && (
+      {paso === 'email' && (
         <form onSubmit={handleEmailSubmit} noValidate>
           <div className="input-group">
             <label htmlFor="recuperar-email">
@@ -186,7 +191,7 @@ const RecuperarContraseña: React.FC<RecuperarContraseñaProps> = ({ onVolver })
         </form>
       )}
 
-      {paso === "preguntas" && (
+      {paso === 'preguntas' && (
         <form onSubmit={handleRespuestasSubmit} noValidate>
           {preguntas.map((pregunta) => (
             <div key={pregunta.id} className="input-group">
@@ -199,7 +204,7 @@ const RecuperarContraseña: React.FC<RecuperarContraseñaProps> = ({ onVolver })
                   type="text"
                   id={`pregunta-${pregunta.id}`}
                   placeholder="Tu respuesta"
-                  value={respuestas[pregunta.id] || ""}
+                  value={respuestas[pregunta.id] || ''}
                   onChange={(e) =>
                     setRespuestas((prev) => ({ ...prev, [pregunta.id]: e.target.value }))
                   }
@@ -229,7 +234,7 @@ const RecuperarContraseña: React.FC<RecuperarContraseñaProps> = ({ onVolver })
         </form>
       )}
 
-      {paso === "nueva_contraseña" && (
+      {paso === 'nueva_contraseña' && (
         <form onSubmit={handleNuevaContraseñaSubmit} noValidate>
           <div className="input-group">
             <label htmlFor="nueva-contraseña">
@@ -238,7 +243,7 @@ const RecuperarContraseña: React.FC<RecuperarContraseñaProps> = ({ onVolver })
             </label>
             <div className="input-wrapper">
               <input
-                type={showPassword ? "text" : "password"}
+                type={showPassword ? 'text' : 'password'}
                 id="nueva-contraseña"
                 placeholder="Mínimo 6 caracteres"
                 value={nuevaContraseña}
@@ -251,7 +256,7 @@ const RecuperarContraseña: React.FC<RecuperarContraseñaProps> = ({ onVolver })
                 type="button"
                 className="password-toggle"
                 onClick={() => setShowPassword((prev) => !prev)}
-                aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
+                aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
                 tabIndex={-1}
               >
                 {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -266,7 +271,7 @@ const RecuperarContraseña: React.FC<RecuperarContraseñaProps> = ({ onVolver })
             </label>
             <div className="input-wrapper">
               <input
-                type={showPassword ? "text" : "password"}
+                type={showPassword ? 'text' : 'password'}
                 id="confirmar-contraseña"
                 placeholder="Repite tu contraseña"
                 value={confirmarContraseña}
@@ -297,12 +302,7 @@ const RecuperarContraseña: React.FC<RecuperarContraseñaProps> = ({ onVolver })
         </form>
       )}
 
-      <button
-        type="button"
-        className="login-back-button"
-        onClick={onVolver}
-        disabled={isLoading}
-      >
+      <button type="button" className="login-back-button" onClick={onVolver} disabled={isLoading}>
         <ArrowLeft size={16} aria-hidden="true" />
         Volver al inicio de sesión
       </button>

@@ -1,23 +1,23 @@
 import { logError } from '@/lib/logger';
-import React, { useState, useEffect } from "react";
-import { Lock, Shield, Eye, EyeOff, Check, ArrowRight } from "lucide-react";
-import { useNavigate } from "react-router-dom";
-import { useAuthContext } from "@/context/AuthContext";
-import { ENDPOINTS } from "@/api/endpoints";
-import apiClient from "@/api/client";
-import "./PrimerLogin.css";
+import React, { useState, useEffect } from 'react';
+import { Lock, Shield, Eye, EyeOff, Check, ArrowRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { useAuthContext } from '@/context/AuthContext';
+import { ENDPOINTS } from '@/api/endpoints';
+import apiClient from '@/api/client';
+import './PrimerLogin.css';
 
 interface PreguntaSeguridad {
   id: number;
   texto_pregunta: string;
 }
 
-type Paso = "contraseña" | "preguntas" | "exito";
+type Paso = 'contraseña' | 'preguntas' | 'exito';
 
 const PrimerLogin: React.FC = () => {
-  const [paso, setPaso] = useState<Paso>("contraseña");
-  const [nuevaContraseña, setNuevaContraseña] = useState("");
-  const [confirmarContraseña, setConfirmarContraseña] = useState("");
+  const [paso, setPaso] = useState<Paso>('contraseña');
+  const [nuevaContraseña, setNuevaContraseña] = useState('');
+  const [confirmarContraseña, setConfirmarContraseña] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [preguntas, setPreguntas] = useState<PreguntaSeguridad[]>([]);
   const [respuestas, setRespuestas] = useState<Record<number, string>>({});
@@ -29,8 +29,8 @@ const PrimerLogin: React.FC = () => {
   // Si el primer login ya fue completado, no mostrar el formulario.
   // Se exceptúa el paso de éxito para no cortar la confirmación al usuario.
   useEffect(() => {
-    if (!primerLogin && paso !== "exito") {
-      navigate("/home", { replace: true });
+    if (!primerLogin && paso !== 'exito') {
+      navigate('/home', { replace: true });
     }
   }, [primerLogin, paso, navigate]);
 
@@ -43,7 +43,7 @@ const PrimerLogin: React.FC = () => {
           setPreguntas(response.data);
         }
       } catch (err) {
-        logError("Error al cargar preguntas:", err);
+        logError('Error al cargar preguntas:', err);
       }
     };
     cargarPreguntas();
@@ -55,12 +55,12 @@ const PrimerLogin: React.FC = () => {
     setError(null);
 
     if (nuevaContraseña.length < 6) {
-      setError("La contraseña debe tener al menos 6 caracteres.");
+      setError('La contraseña debe tener al menos 6 caracteres.');
       return;
     }
 
     if (nuevaContraseña !== confirmarContraseña) {
-      setError("Las contraseñas no coinciden.");
+      setError('Las contraseñas no coinciden.');
       return;
     }
 
@@ -72,13 +72,13 @@ const PrimerLogin: React.FC = () => {
       });
 
       if (response.status === 200) {
-        setPaso("preguntas");
+        setPaso('preguntas');
       } else {
-        setError("Error al actualizar la contraseña.");
+        setError('Error al actualizar la contraseña.');
       }
     } catch (err: unknown) {
       const error = err as { response?: { data?: { error?: string } } };
-      setError(error.response?.data?.error || "Error al actualizar la contraseña.");
+      setError(error.response?.data?.error || 'Error al actualizar la contraseña.');
     } finally {
       setIsLoading(false);
     }
@@ -91,14 +91,14 @@ const PrimerLogin: React.FC = () => {
 
     // Validar que todas las preguntas tengan respuesta
     const respuestasArray = Object.entries(respuestas)
-      .filter(([, respuesta]) => respuesta.trim() !== "")
+      .filter(([, respuesta]) => respuesta.trim() !== '')
       .map(([preguntaId, respuesta]) => ({
         preguntaId: Number(preguntaId),
         respuesta,
       }));
 
     if (respuestasArray.length < 3) {
-      setError("Debes responder al menos 3 preguntas de seguridad.");
+      setError('Debes responder al menos 3 preguntas de seguridad.');
       return;
     }
 
@@ -111,20 +111,20 @@ const PrimerLogin: React.FC = () => {
 
       if (response.status === 200) {
         setPrimerLogin(false);
-        setPaso("exito");
+        setPaso('exito');
       } else {
-        setError("Error al registrar las preguntas de seguridad.");
+        setError('Error al registrar las preguntas de seguridad.');
       }
     } catch (err: unknown) {
       const error = err as { response?: { data?: { error?: string } } };
-      setError(error.response?.data?.error || "Error al registrar las preguntas de seguridad.");
+      setError(error.response?.data?.error || 'Error al registrar las preguntas de seguridad.');
     } finally {
       setIsLoading(false);
     }
   };
 
   // Paso 3: Éxito
-  if (paso === "exito") {
+  if (paso === 'exito') {
     return (
       <div className="primer-login-container">
         <div className="primer-login-card">
@@ -138,11 +138,7 @@ const PrimerLogin: React.FC = () => {
               Ya puedes usar el sistema normalmente.
             </p>
           </div>
-          <button
-            type="button"
-            className="primer-login-button"
-            onClick={() => navigate("/home")}
-          >
+          <button type="button" className="primer-login-button" onClick={() => navigate('/home')}>
             <ArrowRight size={18} aria-hidden="true" />
             Ir al Inicio
           </button>
@@ -156,15 +152,15 @@ const PrimerLogin: React.FC = () => {
       <div className="primer-login-card">
         <div className="primer-login-header">
           <div className="primer-login-icono">
-            {paso === "contraseña" ? <Lock size={32} /> : <Shield size={32} />}
+            {paso === 'contraseña' ? <Lock size={32} /> : <Shield size={32} />}
           </div>
           <h1>Configuración Inicial</h1>
           <p>
             {user?.username && <strong>Bienvenido, {user.username}!</strong>}
             <br />
-            {paso === "contraseña"
-              ? "Para comenzar, establece tu nueva contraseña personal."
-              : "Ahora, registra tus preguntas de seguridad para proteger tu cuenta."}
+            {paso === 'contraseña'
+              ? 'Para comenzar, establece tu nueva contraseña personal.'
+              : 'Ahora, registra tus preguntas de seguridad para proteger tu cuenta.'}
           </p>
         </div>
 
@@ -174,13 +170,13 @@ const PrimerLogin: React.FC = () => {
             <span className="step-number">1</span>
             <span className="step-label">Contraseña</span>
           </div>
-          <div className={`step ${paso === "preguntas" ? "active" : ""}`}>
+          <div className={`step ${paso === 'preguntas' ? 'active' : ''}`}>
             <span className="step-number">2</span>
             <span className="step-label">Preguntas</span>
           </div>
         </div>
 
-        {paso === "contraseña" && (
+        {paso === 'contraseña' && (
           <form onSubmit={handleContraseñaSubmit} noValidate>
             <div className="input-group">
               <label htmlFor="nueva-contraseña">
@@ -189,7 +185,7 @@ const PrimerLogin: React.FC = () => {
               </label>
               <div className="input-wrapper">
                 <input
-                  type={showPassword ? "text" : "password"}
+                  type={showPassword ? 'text' : 'password'}
                   id="nueva-contraseña"
                   placeholder="Mínimo 6 caracteres"
                   value={nuevaContraseña}
@@ -202,7 +198,7 @@ const PrimerLogin: React.FC = () => {
                   type="button"
                   className="password-toggle"
                   onClick={() => setShowPassword((prev) => !prev)}
-                  aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
+                  aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
                   tabIndex={-1}
                 >
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -217,7 +213,7 @@ const PrimerLogin: React.FC = () => {
               </label>
               <div className="input-wrapper">
                 <input
-                  type={showPassword ? "text" : "password"}
+                  type={showPassword ? 'text' : 'password'}
                   id="confirmar-contraseña"
                   placeholder="Repite tu contraseña"
                   value={confirmarContraseña}
@@ -248,7 +244,7 @@ const PrimerLogin: React.FC = () => {
           </form>
         )}
 
-        {paso === "preguntas" && (
+        {paso === 'preguntas' && (
           <form onSubmit={handlePreguntasSubmit} noValidate>
             <div className="preguntas-info">
               <Shield size={16} />
@@ -257,15 +253,13 @@ const PrimerLogin: React.FC = () => {
 
             {preguntas.slice(0, 5).map((pregunta) => (
               <div key={pregunta.id} className="input-group">
-                <label htmlFor={`pregunta-${pregunta.id}`}>
-                  {pregunta.texto_pregunta}
-                </label>
+                <label htmlFor={`pregunta-${pregunta.id}`}>{pregunta.texto_pregunta}</label>
                 <div className="input-wrapper">
                   <input
                     type="text"
                     id={`pregunta-${pregunta.id}`}
                     placeholder="Tu respuesta"
-                    value={respuestas[pregunta.id] || ""}
+                    value={respuestas[pregunta.id] || ''}
                     onChange={(e) =>
                       setRespuestas((prev) => ({ ...prev, [pregunta.id]: e.target.value }))
                     }

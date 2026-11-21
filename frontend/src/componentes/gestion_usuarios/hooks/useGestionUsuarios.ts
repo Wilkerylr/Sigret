@@ -27,9 +27,20 @@ export const OPCIONES_ROLES = [
 ];
 
 export const PERMISOS_POR_ROL: Record<string, string[]> = {
-  '1': ['view-estadisticas', 'view-registro-reportes', 'view-busqueda-reportes', 'view-gestion-registros', 'view-gestion-usuarios'],
+  '1': [
+    'view-estadisticas',
+    'view-registro-reportes',
+    'view-busqueda-reportes',
+    'view-gestion-registros',
+    'view-gestion-usuarios',
+  ],
   '2': ['view-estadisticas', 'view-busqueda-reportes'],
-  '3': ['view-estadisticas', 'view-registro-reportes', 'view-busqueda-reportes', 'view-gestion-registros'],
+  '3': [
+    'view-estadisticas',
+    'view-registro-reportes',
+    'view-busqueda-reportes',
+    'view-gestion-registros',
+  ],
 };
 
 const FILTROS_INICIALES: FiltrosUsuarios = {
@@ -71,7 +82,7 @@ function apiToForm(data: UsuarioApiResponse): UsuarioFormData {
     email_usuario: data.email,
     contraseña: '',
     rol_usuario: String(data.rol?.id || 2),
-    permisos: (data.permisos || []).map(p => p.nombre),
+    permisos: (data.permisos || []).map((p) => p.nombre),
   };
 }
 
@@ -98,15 +109,15 @@ export function useGestionUsuarios() {
 
   useEffect(() => {
     cargarUsuarios();
-     
   }, []);
 
-  const actualizarFiltro = useCallback((
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
-  ) => {
-    const { name, value } = e.target;
-    setFiltros(prev => ({ ...prev, [name]: value }));
-  }, []);
+  const actualizarFiltro = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+      const { name, value } = e.target;
+      setFiltros((prev) => ({ ...prev, [name]: value }));
+    },
+    [],
+  );
 
   const limpiarFiltros = useCallback(() => {
     setFiltros({ ...FILTROS_INICIALES });
@@ -116,17 +127,15 @@ export function useGestionUsuarios() {
     let resultado = [...usuarios];
     if (filtros.username.trim()) {
       const term = filtros.username.toLowerCase().trim();
-      resultado = resultado.filter(u =>
-        u.nombre_usuario.toLowerCase().includes(term)
-      );
+      resultado = resultado.filter((u) => u.nombre_usuario.toLowerCase().includes(term));
     }
     if (filtros.role) {
-      resultado = resultado.filter(u => u.rol_usuario === filtros.role);
+      resultado = resultado.filter((u) => u.rol_usuario === filtros.role);
     }
     if (filtros.nombreCompleto.trim()) {
       const term = filtros.nombreCompleto.toLowerCase().trim();
-      resultado = resultado.filter(u =>
-        `${u.nombre_usuario} ${u.apellido_usuario}`.toLowerCase().includes(term)
+      resultado = resultado.filter((u) =>
+        `${u.nombre_usuario} ${u.apellido_usuario}`.toLowerCase().includes(term),
       );
     }
     return resultado;
@@ -150,67 +159,73 @@ export function useGestionUsuarios() {
     setModoCrear(true);
   }, []);
 
-  const guardarEdicion = useCallback(async (datos: Record<string, any>): Promise<boolean> => {
-    setCargando(true);
-    try {
-      const nombre = (datos.nombre_usuario || '').trim();
-      const apellido = (datos.apellido_usuario || '').trim() || nombre;
+  const guardarEdicion = useCallback(
+    async (datos: Record<string, any>): Promise<boolean> => {
+      setCargando(true);
+      try {
+        const nombre = (datos.nombre_usuario || '').trim();
+        const apellido = (datos.apellido_usuario || '').trim() || nombre;
 
-      // Extraer solo los IDs (nombres) de los permisos, descartando el objeto { id, cantidad }
-      const permisosIds = (datos.permisos || [])
-        .map((p: any) => (p && p.id ? p.id : p))
-        .filter(Boolean);
+        // Extraer solo los IDs (nombres) de los permisos, descartando el objeto { id, cantidad }
+        const permisosIds = (datos.permisos || [])
+          .map((p: any) => (p && p.id ? p.id : p))
+          .filter(Boolean);
 
-      const payload = {
-        nombre_usuario: nombre,
-        apellido_usuario: apellido,
-        email_usuario: datos.email_usuario || `${nombre.toLowerCase()}@email.com`,
-        contraseña: datos.contraseña || '',
-        rol_usuario: Number(datos.rol_usuario),
-        permisos: permisosIds,
-      };
+        const payload = {
+          nombre_usuario: nombre,
+          apellido_usuario: apellido,
+          email_usuario: datos.email_usuario || `${nombre.toLowerCase()}@email.com`,
+          contraseña: datos.contraseña || '',
+          rol_usuario: Number(datos.rol_usuario),
+          permisos: permisosIds,
+        };
 
-      // ─── Log de depuración: ver qué se envía al backend ───
-      console.log('[USUARIOS] Guardando usuario:', {
-        id: datos.id,
-        modo: modoCrear ? 'crear' : 'editar',
-        nombre,
-        rol: payload.rol_usuario,
-        permisosEnviados: payload.permisos,
-      });
-
-      if (modoCrear) {
-        await apiClient.post(ENDPOINTS.USUARIOS.REGISTER, payload);
-      } else {
-        const { data } = await apiClient.put(ENDPOINTS.USUARIOS.BY_ID(datos.id as string), {
-          nombre_usuario: payload.nombre_usuario,
-          apellido_usuario: payload.apellido_usuario,
-          email: payload.email_usuario,
-          rol_usuario: payload.rol_usuario,
-          permisos: payload.permisos,
-        });
-
-        // ─── Log de depuración: ver qué respondió el backend ───
-        console.log('[USUARIOS] Respuesta del backend:', {
+        // ─── Log de depuración: ver qué se envía al backend ───
+        console.log('[USUARIOS] Guardando usuario:', {
           id: datos.id,
-          permisosDevueltos: data?.usuario?.permisos,
-          mensaje: data?.message,
+          modo: modoCrear ? 'crear' : 'editar',
+          nombre,
+          rol: payload.rol_usuario,
+          permisosEnviados: payload.permisos,
         });
-      }
 
-      await cargarUsuarios();
-      setUsuarioEditando(null);
-      setModoCrear(false);
-      queryClient.invalidateQueries({ queryKey: ['opciones'] });
-      queryClient.invalidateQueries({ queryKey: ['estadisticas'] });
-      return true;
-    } catch (error: unknown) {
-      logError('[GESTION USUARIOS] Error al guardar:', mensajeDeError(error, 'Error desconocido'));
-      return false;
-    } finally {
-      setCargando(false);
-    }
-  }, [modoCrear]);
+        if (modoCrear) {
+          await apiClient.post(ENDPOINTS.USUARIOS.REGISTER, payload);
+        } else {
+          const { data } = await apiClient.put(ENDPOINTS.USUARIOS.BY_ID(datos.id as string), {
+            nombre_usuario: payload.nombre_usuario,
+            apellido_usuario: payload.apellido_usuario,
+            email: payload.email_usuario,
+            rol_usuario: payload.rol_usuario,
+            permisos: payload.permisos,
+          });
+
+          // ─── Log de depuración: ver qué respondió el backend ───
+          console.log('[USUARIOS] Respuesta del backend:', {
+            id: datos.id,
+            permisosDevueltos: data?.usuario?.permisos,
+            mensaje: data?.message,
+          });
+        }
+
+        await cargarUsuarios();
+        setUsuarioEditando(null);
+        setModoCrear(false);
+        queryClient.invalidateQueries({ queryKey: ['opciones'] });
+        queryClient.invalidateQueries({ queryKey: ['estadisticas'] });
+        return true;
+      } catch (error: unknown) {
+        logError(
+          '[GESTION USUARIOS] Error al guardar:',
+          mensajeDeError(error, 'Error desconocido'),
+        );
+        return false;
+      } finally {
+        setCargando(false);
+      }
+    },
+    [modoCrear],
+  );
 
   const eliminarUsuario = useCallback(async (usuario: UsuarioFormData): Promise<boolean> => {
     setCargando(true);

@@ -1,43 +1,41 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { AuthProvider } from "./context/AuthContext";
-import queryClient from "./lib/queryClient";
-import { ProtectedRoute } from "./componentes/ProtectedRoute";
-import "./componentes/Global.css"
-import EstadisticasPage from "./pages/Estadisticas_page.tsx"
-import BusquedaReportesPage from './pages/Busqueda_reportes_page.tsx'
-import LoginPage from './pages/Login_page.tsx'
-import PrimerLoginPage from './pages/PrimerLogin_page.tsx'
-import Layout from "./componentes/layout/mainlayout.tsx";
-import RegistroReportesPage from "./pages/Registro_reportes.tsx";
-import GestionRegistrosPage from "./pages/Gestion_registros.tsx";
-import GestionUsuariosPage from "./pages/Gestion_usuarios.tsx";
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { QueryClientProvider } from '@tanstack/react-query';
+import { AuthProvider } from './context/AuthContext';
+import queryClient from './lib/queryClient';
+import { ProtectedRoute } from './componentes/ProtectedRoute';
+import './componentes/Global.css';
+import EstadisticasPage from './pages/Estadisticas_page.tsx';
+import BusquedaReportesPage from './pages/Busqueda_reportes_page.tsx';
+import LoginPage from './pages/Login_page.tsx';
+import PrimerLoginPage from './pages/PrimerLogin_page.tsx';
+import Layout from './componentes/layout/mainlayout.tsx';
+import RegistroReportesPage from './pages/Registro_reportes.tsx';
+import GestionRegistrosPage from './pages/Gestion_registros.tsx';
+import GestionUsuariosPage from './pages/Gestion_usuarios.tsx';
 
 // Define las rutas de la aplicación
 const router = createBrowserRouter([
   {
-    path: "/",
+    path: '/',
     element: <LoginPage />,
   },
   {
-    path: "/primer-login",
+    path: '/primer-login',
     element: (
-      <ProtectedRoute
-        allowedRoles={["admin", "tecnico", "administrativo"]}
-      >
+      <ProtectedRoute allowedRoles={['admin', 'tecnico', 'administrativo']}>
         <PrimerLoginPage />
       </ProtectedRoute>
     ),
   },
   {
-    path: "/home",
+    path: '/home',
     element: (
       <ProtectedRoute
-          allowedRoles={["admin", "tecnico", "administrativo"]}
-          requiredPermissions={["view-estadisticas"]}
-        >
+        allowedRoles={['admin', 'tecnico', 'administrativo']}
+        requiredPermissions={['view-estadisticas']}
+      >
         <Layout />
       </ProtectedRoute>
     ),
@@ -46,61 +44,58 @@ const router = createBrowserRouter([
         index: true,
         element: (
           <ProtectedRoute
-              allowedRoles={["admin", "tecnico", "administrativo"]}
-              requiredPermissions={["view-estadisticas"]}
-            >
+            allowedRoles={['admin', 'tecnico', 'administrativo']}
+            requiredPermissions={['view-estadisticas']}
+          >
             <EstadisticasPage />
           </ProtectedRoute>
         ),
       },
       {
-        path: "busqueda-reportes",
+        path: 'busqueda-reportes',
         element: (
           <ProtectedRoute
-              allowedRoles={["admin", "tecnico", "administrativo"]}
-              requiredPermissions={["view-busqueda-reportes"]}
-            >
+            allowedRoles={['admin', 'tecnico', 'administrativo']}
+            requiredPermissions={['view-busqueda-reportes']}
+          >
             <BusquedaReportesPage />
           </ProtectedRoute>
         ),
       },
       {
-        path: "registro-reportes",
+        path: 'registro-reportes',
         element: (
           <ProtectedRoute
-              allowedRoles={["admin", "administrativo"]}
-              requiredPermissions={["view-registro-reportes"]}
-            >
+            allowedRoles={['admin', 'administrativo']}
+            requiredPermissions={['view-registro-reportes']}
+          >
             <RegistroReportesPage />
           </ProtectedRoute>
         ),
       },
       {
-        path: "gestion-registros",
+        path: 'gestion-registros',
         element: (
           <ProtectedRoute
-              allowedRoles={["admin", "administrativo"]}
-              requiredPermissions={["view-gestion-registros"]}
-            >
+            allowedRoles={['admin', 'administrativo']}
+            requiredPermissions={['view-gestion-registros']}
+          >
             <GestionRegistrosPage />
           </ProtectedRoute>
         ),
       },
       {
-        path: "gestion-usuarios",
+        path: 'gestion-usuarios',
         element: (
-          <ProtectedRoute
-              allowedRoles={["admin"]}
-              requiredPermissions={["view-gestion-usuarios"]}
-            >
+          <ProtectedRoute allowedRoles={['admin']} requiredPermissions={['view-gestion-usuarios']}>
             <GestionUsuariosPage />
           </ProtectedRoute>
         ),
       },
       {
-        path: "*",
-        element: <LoginPage />
-      }
+        path: '*',
+        element: <LoginPage />,
+      },
     ],
   },
 ]);
@@ -115,9 +110,9 @@ function App() {
   );
 }
 
-const root = ReactDOM.createRoot(document.getElementById("root")!);
+const root = ReactDOM.createRoot(document.getElementById('root')!);
 root.render(
   <React.StrictMode>
     <App />
-  </React.StrictMode>
+  </React.StrictMode>,
 );

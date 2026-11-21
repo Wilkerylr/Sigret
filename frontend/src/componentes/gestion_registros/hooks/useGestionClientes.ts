@@ -32,7 +32,10 @@ export function useGestionClientes() {
   const [mostrarInactivos, setMostrarInactivos] = useState(false);
   const [mostrarModalInactivos, setMostrarModalInactivos] = useState(false);
   const [cargandoLimpieza, setCargandoLimpieza] = useState(false);
-  const [resultadoLimpieza, setResultadoLimpieza] = useState<{ eliminados: number; nombres: string[] } | null>(null);
+  const [resultadoLimpieza, setResultadoLimpieza] = useState<{
+    eliminados: number;
+    nombres: string[];
+  } | null>(null);
 
   const cargarClientes = async () => {
     try {
@@ -49,22 +52,22 @@ export function useGestionClientes() {
   // Cargar clientes al montar
   useEffect(() => {
     cargarClientes();
-     
   }, []);
 
-  const actualizarFiltro = useCallback((
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
-  ) => {
-    const { name, value } = e.target;
-    setFiltros(prev => ({ ...prev, [name]: value }));
-  }, []);
+  const actualizarFiltro = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+      const { name, value } = e.target;
+      setFiltros((prev) => ({ ...prev, [name]: value }));
+    },
+    [],
+  );
 
   const setFiltro = useCallback((name: string, value: string) => {
-    setFiltros(prev => ({ ...prev, [name]: value }));
+    setFiltros((prev) => ({ ...prev, [name]: value }));
   }, []);
 
   const toggleOrden = useCallback(() => {
-    setFiltros(prev => ({
+    setFiltros((prev) => ({
       ...prev,
       ordenDireccion: prev.ordenDireccion === 'asc' ? 'desc' : 'asc',
     }));
@@ -79,28 +82,28 @@ export function useGestionClientes() {
 
     // Excluir inactivos por defecto (a menos que se pida mostrarlos)
     if (!mostrarInactivos) {
-      resultado = resultado.filter(c => c.activo);
+      resultado = resultado.filter((c) => c.activo);
     }
 
     // Filtro por estado (solo aplica cuando se muestran inactivos)
     if (filtros.estado === 'activos') {
-      resultado = resultado.filter(c => c.activo);
+      resultado = resultado.filter((c) => c.activo);
     } else if (filtros.estado === 'inactivos') {
-      resultado = resultado.filter(c => !c.activo);
+      resultado = resultado.filter((c) => !c.activo);
     }
 
     // Filtros de texto
     if (filtros.nombre.trim()) {
       const term = filtros.nombre.toLowerCase().trim();
-      resultado = resultado.filter(c => c.nombre.toLowerCase().includes(term));
+      resultado = resultado.filter((c) => c.nombre.toLowerCase().includes(term));
     }
     if (filtros.rif.trim()) {
       const term = filtros.rif.toLowerCase().trim();
-      resultado = resultado.filter(c => c.rif?.toLowerCase().includes(term));
+      resultado = resultado.filter((c) => c.rif?.toLowerCase().includes(term));
     }
     if (filtros.telefono.trim()) {
       const term = filtros.telefono.toLowerCase().trim();
-      resultado = resultado.filter(c => c.telefono?.toLowerCase().includes(term));
+      resultado = resultado.filter((c) => c.telefono?.toLowerCase().includes(term));
     }
 
     // Orden
@@ -120,7 +123,15 @@ export function useGestionClientes() {
   }, []);
 
   const iniciarCreacion = useCallback(() => {
-    setClienteEditando({ id: 0, nombre: '', rif: '', telefono: '', direccion: '', email: '', activo: true });
+    setClienteEditando({
+      id: 0,
+      nombre: '',
+      rif: '',
+      telefono: '',
+      direccion: '',
+      email: '',
+      activo: true,
+    });
     setModoCrear(true);
   }, []);
 
@@ -134,7 +145,7 @@ export function useGestionClientes() {
       // Validación local de unicidad antes de enviar al backend
       const clienteIdActual = modoCrear ? null : Number(datos.id);
       const duplicadoNombre = clientes.some(
-        c => c.id !== clienteIdActual && c.nombre.toLowerCase() === nombreLimpio.toLowerCase()
+        (c) => c.id !== clienteIdActual && c.nombre.toLowerCase() === nombreLimpio.toLowerCase(),
       );
       if (duplicadoNombre) {
         logError('[CLIENTES] Nombre duplicado:', nombreLimpio);
@@ -142,7 +153,7 @@ export function useGestionClientes() {
       }
       if (rif) {
         const duplicadoRif = clientes.some(
-          c => c.id !== clienteIdActual && c.rif?.toUpperCase() === rif
+          (c) => c.id !== clienteIdActual && c.rif?.toUpperCase() === rif,
         );
         if (duplicadoRif) {
           logError('[CLIENTES] RIF duplicado:', rif);
@@ -215,7 +226,7 @@ export function useGestionClientes() {
   }, []);
 
   const toggleMostrarInactivos = useCallback(() => {
-    setMostrarInactivos(prev => !prev);
+    setMostrarInactivos((prev) => !prev);
   }, []);
 
   const solicitarLimpiezaInactivos = useCallback(() => {

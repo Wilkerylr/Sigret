@@ -24,8 +24,7 @@ const util = require('node:util');
 const esProduccion = process.env.NODE_ENV === 'production';
 const esTest = process.env.NODE_ENV === 'test';
 
-const nivel =
-  process.env.LOG_LEVEL || (esTest ? 'silent' : esProduccion ? 'info' : 'debug');
+const nivel = process.env.LOG_LEVEL || (esTest ? 'silent' : esProduccion ? 'info' : 'debug');
 
 const opciones = {
   level: nivel,
@@ -104,9 +103,7 @@ function normalizar(argumentos) {
   }
 
   const mensaje =
-    paraMensaje.length > 0
-      ? util.format(...paraMensaje)
-      : errorCapturado?.message || '';
+    paraMensaje.length > 0 ? util.format(...paraMensaje) : errorCapturado?.message || '';
 
   return { mensaje, metadatos };
 }

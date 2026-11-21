@@ -22,16 +22,8 @@ const FormularioEdicion: React.FC<FormularioEdicionProps> = ({
   textoGuardar,
   textocancelar,
 }) => {
-  const {
-    datos,
-    errores,
-    sucio,
-    guardando,
-    esValido,
-    handleChange,
-    handleSubmit,
-    reiniciar,
-  } = useFormularioDinamico(entidad, configuracion, onGuardar);
+  const { datos, errores, sucio, guardando, esValido, handleChange, handleSubmit, reiniciar } =
+    useFormularioDinamico(entidad, configuracion, onGuardar);
 
   const [mensajeError, setMensajeError] = useState<string | null>(null);
   const [exito, setExito] = useState(false);
@@ -89,14 +81,10 @@ const FormularioEdicion: React.FC<FormularioEdicionProps> = ({
 
       {/* Mensajes */}
       {mensajeError && (
-        <div className="edicion-mensaje edicion-mensaje--error">
-          ❌ {mensajeError}
-        </div>
+        <div className="edicion-mensaje edicion-mensaje--error">❌ {mensajeError}</div>
       )}
       {exito && (
-        <div className="edicion-mensaje edicion-mensaje--exito">
-          ✅ Guardado exitosamente
-        </div>
+        <div className="edicion-mensaje edicion-mensaje--exito">✅ Guardado exitosamente</div>
       )}
 
       {/* Botones de acción */}
@@ -115,7 +103,9 @@ const FormularioEdicion: React.FC<FormularioEdicionProps> = ({
           onClick={alGuardar}
           disabled={!esValido || guardando || exito}
         >
-          {guardando ? 'Guardando...' : textoGuardar || (modo === 'crear' ? 'Crear' : 'Guardar cambios')}
+          {guardando
+            ? 'Guardando...'
+            : textoGuardar || (modo === 'crear' ? 'Crear' : 'Guardar cambios')}
         </button>
       </div>
     </div>
@@ -124,12 +114,13 @@ const FormularioEdicion: React.FC<FormularioEdicionProps> = ({
   // Si es modal, envolver en overlay
   if (modal) {
     return (
-      <div className="edicion-overlay" onClick={(e) => {
-        if (e.target === e.currentTarget) onCancelar();
-      }}>
-        <div className="edicion-modal">
-          {contenido}
-        </div>
+      <div
+        className="edicion-overlay"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) onCancelar();
+        }}
+      >
+        <div className="edicion-modal">{contenido}</div>
       </div>
     );
   }

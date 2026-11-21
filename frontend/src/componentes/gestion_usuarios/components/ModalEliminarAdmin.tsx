@@ -49,7 +49,8 @@ const ModalEliminarAdmin: React.FC<ModalEliminarAdminProps> = ({
 
         <h3 className="modal-eliminar-admin-titulo">Eliminar Usuario Administrador</h3>
         <p className="modal-eliminar-admin-mensaje">
-          Esta acción eliminará al usuario administrador <strong>{nombreUsuario}</strong> y no se puede deshacer.
+          Esta acción eliminará al usuario administrador <strong>{nombreUsuario}</strong> y no se
+          puede deshacer.
         </p>
 
         <div className="modal-eliminar-admin-campo">

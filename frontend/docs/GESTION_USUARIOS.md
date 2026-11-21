@@ -39,6 +39,7 @@ frontend/src/pages/Gestion_usuarios.tsx  ← Página wrapper para el router
 **Props:** Ninguna (usa el hook `useGestionUsuarios` internamente).
 
 **Estructura visual:**
+
 1. **Header** - Título, descripción y botón "Agregar Usuario"
 2. **Filtros** - Componente `FiltrosUsuarios` para búsqueda
 3. **Tabla** - Componente `TablaGenerica` (reutilizable) con datos de usuarios
@@ -51,13 +52,15 @@ frontend/src/pages/Gestion_usuarios.tsx  ← Página wrapper para el router
 **Responsabilidad:** Renderizar y gestionar los filtros de búsqueda.
 
 **Props:**
-| Prop | Tipo | Descripción |
-|------|------|-------------|
-| `filtros` | `FiltrosUsuarios` | Estado actual de los filtros |
-| `onActualizarFiltro` | `(e) => void` | Callback al cambiar un filtro |
-| `onLimpiarFiltros` | `() => void` | Callback para limpiar todos los filtros |
+
+| Prop                 | Tipo              | Descripción                             |
+| -------------------- | ----------------- | --------------------------------------- |
+| `filtros`            | `FiltrosUsuarios` | Estado actual de los filtros            |
+| `onActualizarFiltro` | `(e) => void`     | Callback al cambiar un filtro           |
+| `onLimpiarFiltros`   | `() => void`      | Callback para limpiar todos los filtros |
 
 **Campos de filtro:**
+
 - **Usuario** - Input de texto con icono de búsqueda
 - **Nombre** - Input de texto
 - **Rol** - Select con opciones: Todos, Administrador, Técnico, Administrativo
@@ -69,6 +72,7 @@ frontend/src/pages/Gestion_usuarios.tsx  ← Página wrapper para el router
 **Props:** Ninguna (usa constantes del hook internamente).
 
 **Contenido:**
+
 - Administrador: badge rojo + lista de 5 permisos
 - Técnico: badge azul + lista de 2 permisos
 - Administrativo: badge verde + lista de 4 permisos
@@ -83,40 +87,40 @@ frontend/src/pages/Gestion_usuarios.tsx  ← Página wrapper para el router
 
 ### Estado interno
 
-| Variable | Tipo | Descripción |
-|----------|------|-------------|
-| `usuarios` | `UsuarioData[]` | Lista completa de usuarios |
-| `filtros` | `FiltrosUsuarios` | Estado de los filtros activos |
-| `usuarioEditando` | `UsuarioData \| null` | Usuario siendo editado/creado |
-| `modoCrear` | `boolean` | `true` si está en modo creación |
-| `cargando` | `boolean` | Indicador de carga |
+| Variable          | Tipo                  | Descripción                     |
+| ----------------- | --------------------- | ------------------------------- |
+| `usuarios`        | `UsuarioData[]`       | Lista completa de usuarios      |
+| `filtros`         | `FiltrosUsuarios`     | Estado de los filtros activos   |
+| `usuarioEditando` | `UsuarioData \| null` | Usuario siendo editado/creado   |
+| `modoCrear`       | `boolean`             | `true` si está en modo creación |
+| `cargando`        | `boolean`             | Indicador de carga              |
 
 ### Retorno del hook
 
-| Propiedad | Tipo | Descripción |
-|-----------|------|-------------|
-| `usuarios` | `UsuarioData[]` | Usuarios filtrados |
-| `todosUsuarios` | `UsuarioData[]` | Todos los usuarios sin filtrar |
-| `filtros` | `FiltrosUsuarios` | Estado actual de filtros |
-| `usuarioEditando` | `UsuarioData \| null` | Usuario en edición |
-| `cargando` | `boolean` | Estado de carga |
-| `modoCrear` | `boolean` | Modo creación activo |
-| `actualizarFiltro` | `(e) => void` | Actualiza un filtro por nombre |
-| `limpiarFiltros` | `() => void` | Reinicia todos los filtros |
-| `iniciarEdicion` | `(usuario) => void` | Prepara un usuario para editar |
-| `iniciarCreacion` | `() => void` | Prepara el formulario para crear |
-| `guardarEdicion` | `(datos) => Promise<boolean>` | Guarda (crea o actualiza) |
-| `eliminarUsuario` | `(usuario) => Promise<boolean>` | Elimina un usuario |
-| `cancelarEdicion` | `() => void` | Cancela la edición/creación |
+| Propiedad          | Tipo                            | Descripción                      |
+| ------------------ | ------------------------------- | -------------------------------- |
+| `usuarios`         | `UsuarioData[]`                 | Usuarios filtrados               |
+| `todosUsuarios`    | `UsuarioData[]`                 | Todos los usuarios sin filtrar   |
+| `filtros`          | `FiltrosUsuarios`               | Estado actual de filtros         |
+| `usuarioEditando`  | `UsuarioData \| null`           | Usuario en edición               |
+| `cargando`         | `boolean`                       | Estado de carga                  |
+| `modoCrear`        | `boolean`                       | Modo creación activo             |
+| `actualizarFiltro` | `(e) => void`                   | Actualiza un filtro por nombre   |
+| `limpiarFiltros`   | `() => void`                    | Reinicia todos los filtros       |
+| `iniciarEdicion`   | `(usuario) => void`             | Prepara un usuario para editar   |
+| `iniciarCreacion`  | `() => void`                    | Prepara el formulario para crear |
+| `guardarEdicion`   | `(datos) => Promise<boolean>`   | Guarda (crea o actualiza)        |
+| `eliminarUsuario`  | `(usuario) => Promise<boolean>` | Elimina un usuario               |
+| `cancelarEdicion`  | `() => void`                    | Cancela la edición/creación      |
 
 ### Constantes exportadas
 
-| Constante | Tipo | Descripción |
-|-----------|------|-------------|
-| `PERMISOS_POR_ROL` | `Record<UserRole, Permission[]>` | Mapa de permisos base por rol |
-| `ETIQUETAS_PERMISOS` | `Record<Permission, string>` | Etiquetas legibles para cada permiso |
-| `OPCIONES_ROLES` | `Array<{value, label}>` | Opciones para select de roles |
-| `OPCIONES_PERMISOS` | `Array<{value, label}>` | Opciones para select de permisos |
+| Constante            | Tipo                             | Descripción                          |
+| -------------------- | -------------------------------- | ------------------------------------ |
+| `PERMISOS_POR_ROL`   | `Record<UserRole, Permission[]>` | Mapa de permisos base por rol        |
+| `ETIQUETAS_PERMISOS` | `Record<Permission, string>`     | Etiquetas legibles para cada permiso |
+| `OPCIONES_ROLES`     | `Array<{value, label}>`          | Opciones para select de roles        |
+| `OPCIONES_PERMISOS`  | `Array<{value, label}>`          | Opciones para select de permisos     |
 
 ---
 
@@ -140,11 +144,11 @@ const permisosFinales = Array.from(new Set([...permisosBase, ...permisosAdiciona
 
 ### Permisos base por rol
 
-| Rol | Permisos base |
-|-----|---------------|
-| **Administrador** | Ver Estadísticas, Registrar Reportes, Buscar Reportes, Gestionar Registros, Gestionar Usuarios |
-| **Técnico** | Ver Estadísticas, Buscar Reportes |
-| **Administrativo** | Ver Estadísticas, Registrar Reportes, Buscar Reportes, Gestionar Registros |
+| Rol                | Permisos base                                                                                  |
+| ------------------ | ---------------------------------------------------------------------------------------------- |
+| **Administrador**  | Ver Estadísticas, Registrar Reportes, Buscar Reportes, Gestionar Registros, Gestionar Usuarios |
+| **Técnico**        | Ver Estadísticas, Buscar Reportes                                                              |
+| **Administrativo** | Ver Estadísticas, Registrar Reportes, Buscar Reportes, Gestionar Registros                     |
 
 ---
 
@@ -182,17 +186,17 @@ Los tipos `UserRole`, `Permission` y `UsuarioData` se importan desde `@/data/usu
 
 ### `CONFIG_USUARIO_CREAR` (Crear usuario)
 
-| Sección | Campos |
-|---------|--------|
-| Datos de Acceso | username (requerido), password (requerido, ≥ 6 caracteres) |
-| Datos Personales (Opcional) | nombreCompleto, email (validación de formato) |
-| Rol y Permisos Adicionales | role (requerido, select), permissions (opcional, lista-items) |
+| Sección                     | Campos                                                        |
+| --------------------------- | ------------------------------------------------------------- |
+| Datos de Acceso             | username (requerido), password (requerido, ≥ 6 caracteres)    |
+| Datos Personales (Opcional) | nombreCompleto, email (validación de formato)                 |
+| Rol y Permisos Adicionales  | role (requerido, select), permissions (opcional, lista-items) |
 
 ### `CONFIG_USUARIO_EDITAR` (Editar usuario - SIN contraseña)
 
-| Sección | Campos |
-|---------|--------|
-| Datos del Usuario | username (deshabilitado), nombreCompleto, email |
+| Sección                    | Campos                                                        |
+| -------------------------- | ------------------------------------------------------------- |
+| Datos del Usuario          | username (deshabilitado), nombreCompleto, email               |
 | Rol y Permisos Adicionales | role (requerido, select), permissions (opcional, lista-items) |
 
 ---
@@ -209,33 +213,37 @@ Los tipos `UserRole`, `Permission` y `UsuarioData` se importan desde `@/data/usu
 ## 🔌 Integración con el Sistema
 
 ### Ruta
+
 ```
 /home/gestion-usuarios
 ```
 
 ### Permiso requerido
+
 ```typescript
-requiredPermission: "view-gestion-usuarios"
+requiredPermission: 'view-gestion-usuarios';
 ```
 
 ### Roles permitidos
+
 ```typescript
-allowedRoles: ["admin"]
+allowedRoles: ['admin'];
 ```
 
 ### Sidebar
+
 El menú "Gestión de Usuarios" se muestra solo para usuarios admin con el permiso `view-gestion-usuarios`.
 
 ---
 
 ## 📦 Dependencias del Módulo
 
-| Dependencia | Propósito |
-|-------------|-----------|
-| `@/data/usuarios` | Tipos `UsuarioData`, `UserRole`, `Permission` y datos `USUARIOS_REGISTRADOS` |
-| `@/componentes/gestion_registros` | Componentes `TablaGenerica` y `ModalConfirmacion` |
+| Dependencia                        | Propósito                                                                                        |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `@/data/usuarios`                  | Tipos `UsuarioData`, `UserRole`, `Permission` y datos `USUARIOS_REGISTRADOS`                     |
+| `@/componentes/gestion_registros`  | Componentes `TablaGenerica` y `ModalConfirmacion`                                                |
 | `@/componentes/formulario_edicion` | Componente `FormularioEdicion` y configuraciones `CONFIG_USUARIO_CREAR`, `CONFIG_USUARIO_EDITAR` |
-| `lucide-react` | Iconos (Plus, Edit3, Trash2, Search, RotateCcw, Info) |
+| `lucide-react`                     | Iconos (Plus, Edit3, Trash2, Search, RotateCcw, Info)                                            |
 
 ---
 
@@ -243,10 +251,10 @@ El menú "Gestión de Usuarios" se muestra solo para usuarios admin con el permi
 
 Los usuarios actualmente se cargan desde `USUARIOS_REGISTRADOS` en `@/data/usuarios.ts`:
 
-| Usuario | Rol | Permisos |
-|---------|-----|----------|
-| `admin` | Administrador | Todos |
-| `tecnico` | Técnico | Ver Estadísticas, Buscar Reportes |
+| Usuario          | Rol            | Permisos                                                                   |
+| ---------------- | -------------- | -------------------------------------------------------------------------- |
+| `admin`          | Administrador  | Todos                                                                      |
+| `tecnico`        | Técnico        | Ver Estadísticas, Buscar Reportes                                          |
 | `administrativo` | Administrativo | Ver Estadísticas, Registrar Reportes, Buscar Reportes, Gestionar Registros |
 
 > **Nota:** En producción, estos datos deben reemplazarse por llamadas a una API REST.

@@ -1,20 +1,20 @@
 /**
  * Rutas para el módulo de Usuarios
  * CRUD de usuarios del sistema con Supabase
- * 
+ *
  * Endpoints:
  *   POST   /api/usuarios/register  → Registrar un nuevo usuario
  *   GET    /api/usuarios           → Obtener todos los usuarios activos
  *   GET    /api/usuarios/:id       → Obtener un usuario por ID
  *   PUT    /api/usuarios/:id       → Actualizar un usuario
  *   DELETE /api/usuarios/:id       → Soft delete (marca is_delete = true)
- * 
+ *
  * Esquema de base de datos (PostgreSQL en Supabase):
  *   - Usuarios (id, nombre_usuario, apellido_usuario, rol_usuario, email_usuario, contraseña_usuario, is_delete)
  *   - Roles (id, nombre_rol)
  *   - Permisos_adicionales (id, nombre_permiso, valor_permiso)
  *   - Permisos_Usuarios (id, permiso_usuario, usuario_permiso) [tabla intermedia]
- * 
+ *
  * Mejores prácticas aplicadas (basadas en Supabase Postgres Best Practices):
  *   1. Consultas con filtros en columnas indexadas (WHERE en id, email_usuario)
  *   2. Uso de transacciones atómicas para operaciones multi-tabla
@@ -48,7 +48,7 @@ const SALT_ROUNDS = 10;
 /**
  * Mapeo de IDs de roles según la tabla Roles.
  * Deben coincidir con los registros insertados en la BD.
- * 
+ *
  *   id = 1 → 'admin'
  *   id = 2 → 'tecnico'
  *   id = 3 → 'administrativo'
@@ -61,25 +61,27 @@ const ROLES_VALIDOS = [1, 2, 3];
 
 /**
  * Obtiene los permisos asignados a un usuario desde la tabla intermedia Permisos_Usuarios.
- * 
+ *
  * @param {number} usuarioId - ID del usuario
  * @returns {Promise<Array>} Lista de permisos { id, nombre_permiso, valor_permiso }
- * 
+ *
  * Mejores prácticas:
  *   - La columna usuario_permiso en Permisos_Usuarios es FK → debería tener índice
  *   - Se usa .eq() que en Supabase genera consultas con filtro indexado
  */
 async function obtenerPermisosUsuario(usuarioId) {
-const { data, error } = await supabase
+  const { data, error } = await supabase
     .from('permisos_usuarios')
-    .select(`
+    .select(
+      `
       permiso_usuario,
       permisos_adicionales!inner (
         id,
         nombre_permiso,
         valor_permiso
       )
-    `)
+    `,
+    )
     .eq('usuario_permiso', usuarioId);
 
   if (error) {
@@ -88,13 +90,13 @@ const { data, error } = await supabase
   }
 
   // Extraer los datos del join
-  return data.map(item => item.permisos_adicionales).filter(Boolean);
+  return data.map((item) => item.permisos_adicionales).filter(Boolean);
 }
 
 /**
  * Resuelve un array de permisos (nombres strings o IDs numéricos) a IDs de permisos_adicionales.
  * Si el permiso no existe, lo crea automáticamente.
- * 
+ *
  * @param {Array<string|number>} permisos - Lista de permisos (strings como 'view-estadisticas' o IDs numéricos)
  * @returns {Promise<number[]>} Lista de IDs resueltos
  */
@@ -104,7 +106,8 @@ async function resolverPermisos(permisos) {
   const ids = [];
   for (const permiso of permisos) {
     let permisoId = null;
-    const esNumero = typeof permiso === 'number' || (typeof permiso === 'string' && /^\d+$/.test(permiso));
+    const esNumero =
+      typeof permiso === 'number' || (typeof permiso === 'string' && /^\d+$/.test(permiso));
 
     if (esNumero) {
       permisoId = Number(permiso);
@@ -147,7 +150,7 @@ async function resolverPermisos(permisos) {
 /**
  * Construye el objeto de respuesta de un usuario excluyendo datos sensibles
  * (como la contraseña) y formateando los campos para el frontend.
- * 
+ *
  * @param {Object} usuario - Fila de la tabla Usuarios
  * @param {Array} permisos - Lista de permisos del usuario
  * @returns {Object} Usuario formateado para la respuesta HTTP
@@ -162,7 +165,7 @@ function formatearUsuario(usuario, permisos = []) {
       id: usuario.rol_usuario,
       nombre: usuario.nombre_rol || null,
     },
-    permisos: permisos.map(p => ({
+    permisos: permisos.map((p) => ({
       id: p.id,
       nombre: p.nombre_permiso,
       valor: p.valor_permiso,
@@ -178,9 +181,9 @@ function formatearUsuario(usuario, permisos = []) {
 
 /**
  * POST /api/usuarios/register
- * 
+ *
  * Registra un nuevo usuario en el sistema.
- * 
+ *
  * --- Request Body (JSON) ---
  * {
  *   "nombre_usuario":  "Juan",            // Obligatorio - Nombre
@@ -190,7 +193,7 @@ function formatearUsuario(usuario, permisos = []) {
  *   "rol_usuario":     2,                 // Obligatorio - 1=admin, 2=tecnico, 3=admin
  *   "permisos":        [1, 3, 5]          // Opcional - IDs de permisos adicionales
  * }
- * 
+ *
  * --- Códigos de Respuesta ---
  *   201 - Usuario creado exitosamente
  *   400 - Error de validación (campos faltantes o inválidos)
@@ -202,14 +205,22 @@ router.post('/register', verificarToken, requiereAdmin, async (req, res) => {
     // ==========================================
     // PASO 1: Validar campos obligatorios
     // ==========================================
-    const { nombre_usuario, apellido_usuario, email_usuario, contraseña, rol_usuario, permisos } = req.body;
+    const { nombre_usuario, apellido_usuario, email_usuario, contraseña, rol_usuario, permisos } =
+      req.body;
 
     const errores = [];
 
-    if (!nombre_usuario || typeof nombre_usuario !== 'string' || nombre_usuario.trim().length === 0) {
+    if (
+      !nombre_usuario ||
+      typeof nombre_usuario !== 'string' ||
+      nombre_usuario.trim().length === 0
+    ) {
       errores.push('El campo "nombre_usuario" es obligatorio y debe ser un texto válido');
     }
-    if (apellido_usuario && (typeof apellido_usuario !== 'string' || apellido_usuario.trim().length === 0)) {
+    if (
+      apellido_usuario &&
+      (typeof apellido_usuario !== 'string' || apellido_usuario.trim().length === 0)
+    ) {
       errores.push('El campo "apellido_usuario" debe ser un texto válido');
     }
     if (email_usuario && (typeof email_usuario !== 'string' || !email_usuario.includes('@'))) {
@@ -219,7 +230,9 @@ router.post('/register', verificarToken, requiereAdmin, async (req, res) => {
       errores.push('El campo "contraseña" es obligatorio y debe tener al menos 6 caracteres');
     }
     if (!rol_usuario || !ROLES_VALIDOS.includes(Number(rol_usuario))) {
-      errores.push(`El campo "rol_usuario" es obligatorio. IDs válidos: ${ROLES_VALIDOS.join(', ')}`);
+      errores.push(
+        `El campo "rol_usuario" es obligatorio. IDs válidos: ${ROLES_VALIDOS.join(', ')}`,
+      );
     }
 
     if (errores.length > 0) {
@@ -267,7 +280,8 @@ router.post('/register', verificarToken, requiereAdmin, async (req, res) => {
         contraseña_usuario: contraseñaHasheada,
         rol_usuario: Number(rol_usuario),
       })
-      .select(`
+      .select(
+        `
         id,
         nombre_usuario,
         apellido_usuario,
@@ -277,7 +291,8 @@ router.post('/register', verificarToken, requiereAdmin, async (req, res) => {
           id,
           nombre_rol
         )
-      `)
+      `,
+      )
       .single();
 
     if (insertError) {
@@ -292,7 +307,7 @@ router.post('/register', verificarToken, requiereAdmin, async (req, res) => {
       const permisosResueltos = await resolverPermisos(permisos);
 
       if (permisosResueltos.length > 0) {
-        const permisosAInsertar = permisosResueltos.map(permisoId => ({
+        const permisosAInsertar = permisosResueltos.map((permisoId) => ({
           permiso_usuario: permisoId,
           usuario_permiso: nuevoUsuario.id,
         }));
@@ -333,10 +348,10 @@ router.post('/register', verificarToken, requiereAdmin, async (req, res) => {
 
 /**
  * GET /api/usuarios
- * 
+ *
  * Obtiene todos los usuarios activos (is_delete = false).
  * Incluye su rol y permisos asociados.
- * 
+ *
  * --- Códigos de Respuesta ---
  *   200 - Lista de usuarios (puede ser vacía)
  *   500 - Error interno del servidor
@@ -346,7 +361,8 @@ router.get('/', verificarToken, async (req, res) => {
     // Consultar usuarios activos con su rol
     const { data: usuarios, error } = await supabase
       .from('usuarios')
-      .select(`
+      .select(
+        `
         id,
         nombre_usuario,
         apellido_usuario,
@@ -357,7 +373,8 @@ router.get('/', verificarToken, async (req, res) => {
           id,
           nombre_rol
         )
-      `)
+      `,
+      )
       .eq('is_delete', false)
       .order('id', { ascending: true });
 
@@ -372,9 +389,9 @@ router.get('/', verificarToken, async (req, res) => {
         const permisos = await obtenerPermisosUsuario(usuario.id);
         return formatearUsuario(
           { ...usuario, nombre_rol: usuario.roles?.nombre_rol || null },
-          permisos
+          permisos,
         );
-      })
+      }),
     );
 
     res.json(usuariosConPermisos);
@@ -386,7 +403,7 @@ router.get('/', verificarToken, async (req, res) => {
 
 /**
  * GET /api/permisos-adicionales
- * 
+ *
  * Obtiene la lista de permisos adicionales desde la base de datos.
  * DEBE ir antes de /:id para evitar que Express lo interprete como un ID
  */
@@ -411,7 +428,7 @@ router.get('/permisos-adicionales', verificarToken, cacheMiddleware(3600), async
 
 /**
  * GET /api/roles
- * 
+ *
  * Obtiene la lista de roles desde la base de datos.
  * DEBE ir antes de /:id para evitar que Express lo interprete como un ID
  */
@@ -436,13 +453,13 @@ router.get('/roles', verificarToken, cacheMiddleware(3600), async (req, res) => 
 
 /**
  * GET /api/usuarios/:id
- * 
+ *
  * Obtiene un usuario específico por su ID.
  * Incluye rol y permisos.
- * 
+ *
  * --- Parámetros de ruta ---
  *   id (number) - ID del usuario
- * 
+ *
  * --- Códigos de Respuesta ---
  *   200 - Usuario encontrado
  *   400 - ID inválido
@@ -460,7 +477,8 @@ router.get('/:id', verificarToken, async (req, res) => {
     // Consultar usuario por ID con su rol
     const { data: usuario, error } = await supabase
       .from('usuarios')
-      .select(`
+      .select(
+        `
         id,
         nombre_usuario,
         apellido_usuario,
@@ -471,7 +489,8 @@ router.get('/:id', verificarToken, async (req, res) => {
           id,
           nombre_rol
         )
-      `)
+      `,
+      )
       .eq('id', usuarioId)
       .single();
 
@@ -492,10 +511,9 @@ router.get('/:id', verificarToken, async (req, res) => {
     // Obtener permisos
     const permisos = await obtenerPermisosUsuario(usuario.id);
 
-    res.json(formatearUsuario(
-      { ...usuario, nombre_rol: usuario.roles?.nombre_rol || null },
-      permisos
-    ));
+    res.json(
+      formatearUsuario({ ...usuario, nombre_rol: usuario.roles?.nombre_rol || null }, permisos),
+    );
   } catch (error) {
     logger.error('[USUARIOS] Error inesperado en GET /:id:', error);
     res.status(500).json({ error: 'Error interno del servidor' });
@@ -504,12 +522,12 @@ router.get('/:id', verificarToken, async (req, res) => {
 
 /**
  * PUT /api/usuarios/:id
- * 
+ *
  * Actualiza los datos de un usuario existente.
- * 
+ *
  * --- Parámetros de ruta ---
  *   id (number) - ID del usuario
- * 
+ *
  * --- Request Body (JSON, todos opcionales) ---
  * {
  *   "nombre_usuario":  "Juan Carlos",     // Nuevo nombre
@@ -518,7 +536,7 @@ router.get('/:id', verificarToken, async (req, res) => {
  *   "rol_usuario":     2,                 // Nuevo rol
  *   "permisos":        [1, 3, 5]         // Nuevos permisos (reemplaza los anteriores)
  * }
- * 
+ *
  * --- Códigos de Respuesta ---
  *   200 - Usuario actualizado
  *   400 - ID inválido, email inválido, rol inválido o no puede quedar el sistema sin admins
@@ -563,12 +581,21 @@ router.put('/:id', verificarToken, requiereAdmin, async (req, res) => {
     }
 
     // Prevenir que un admin se cambie su propio rol
-    if (usuarioId === req.usuario.id && rol_usuario !== undefined && rol_usuario !== null && Number(rol_usuario) !== 1) {
+    if (
+      usuarioId === req.usuario.id &&
+      rol_usuario !== undefined &&
+      rol_usuario !== null &&
+      Number(rol_usuario) !== 1
+    ) {
       return res.status(400).json({ error: 'No puedes cambiar tu propio rol de administrador' });
     }
 
     // Validar que el rol proporcionado sea válido
-    if (rol_usuario !== undefined && rol_usuario !== null && !ROLES_VALIDOS.includes(Number(rol_usuario))) {
+    if (
+      rol_usuario !== undefined &&
+      rol_usuario !== null &&
+      !ROLES_VALIDOS.includes(Number(rol_usuario))
+    ) {
       return res.status(400).json({
         error: `El campo "rol_usuario" es inválido. IDs válidos: ${ROLES_VALIDOS.join(', ')}`,
       });
@@ -590,7 +617,9 @@ router.put('/:id', verificarToken, requiereAdmin, async (req, res) => {
         .neq('id', usuarioId);
 
       if (!count || count === 0) {
-        return res.status(400).json({ error: 'Debe existir al menos un administrador activo en el sistema' });
+        return res
+          .status(400)
+          .json({ error: 'Debe existir al menos un administrador activo en el sistema' });
       }
     }
 
@@ -650,7 +679,7 @@ router.put('/:id', verificarToken, requiereAdmin, async (req, res) => {
         .from('permisos_usuarios')
         .select('permiso_usuario')
         .eq('usuario_permiso', usuarioId);
-      const idsActuales = (permisosActuales || []).map(p => p.permiso_usuario);
+      const idsActuales = (permisosActuales || []).map((p) => p.permiso_usuario);
 
       // Resolver nuevos permisos ANTES de borrar (las fallas ocurren temprano)
       const permisosResueltos = await resolverPermisos(permisos);
@@ -669,7 +698,10 @@ router.put('/:id', verificarToken, requiereAdmin, async (req, res) => {
         .eq('usuario_permiso', usuarioId);
 
       if (deletePermisosError) {
-        logger.error('[USUARIOS] Error al eliminar permisos anteriores:', deletePermisosError.message);
+        logger.error(
+          '[USUARIOS] Error al eliminar permisos anteriores:',
+          deletePermisosError.message,
+        );
         return res.status(500).json({ error: 'Error al actualizar los permisos del usuario' });
       }
 
@@ -677,12 +709,13 @@ router.put('/:id', verificarToken, requiereAdmin, async (req, res) => {
       console.log('[USUARIOS-BACKEND] Después de DELETE permisos_usuarios:', {
         usuarioId,
         deleteError: deletePermisosError?.message || null,
-        permisosAInsertar: permisosResueltos.length > 0 ? permisosResueltos : 'ninguno (array vacío)',
+        permisosAInsertar:
+          permisosResueltos.length > 0 ? permisosResueltos : 'ninguno (array vacío)',
       });
 
       // Insertar nuevos permisos; si falla, restaurar los anteriores
       if (permisosResueltos.length > 0) {
-        const nuevosPermisos = permisosResueltos.map(permisoId => ({
+        const nuevosPermisos = permisosResueltos.map((permisoId) => ({
           permiso_usuario: permisoId,
           usuario_permiso: usuarioId,
         }));
@@ -707,14 +740,16 @@ router.put('/:id', verificarToken, requiereAdmin, async (req, res) => {
         if (insertPermisosError) {
           if (idsActuales.length > 0) {
             await supabase.from('permisos_usuarios').insert(
-              idsActuales.map(permisoId => ({
+              idsActuales.map((permisoId) => ({
                 permiso_usuario: permisoId,
                 usuario_permiso: usuarioId,
-              }))
+              })),
             );
           }
           logger.error('[USUARIOS] Error al asignar nuevos permisos:', insertPermisosError.message);
-          return res.status(500).json({ error: 'Error al asignar los nuevos permisos del usuario' });
+          return res
+            .status(500)
+            .json({ error: 'Error al asignar los nuevos permisos del usuario' });
         }
       }
     }
@@ -724,7 +759,8 @@ router.put('/:id', verificarToken, requiereAdmin, async (req, res) => {
     // ==========================================
     const { data: usuarioFinal } = await supabase
       .from('usuarios')
-      .select(`
+      .select(
+        `
         id,
         nombre_usuario,
         apellido_usuario,
@@ -735,7 +771,8 @@ router.put('/:id', verificarToken, requiereAdmin, async (req, res) => {
           id,
           nombre_rol
         )
-      `)
+      `,
+      )
       .eq('id', usuarioId)
       .single();
 
@@ -745,7 +782,7 @@ router.put('/:id', verificarToken, requiereAdmin, async (req, res) => {
       message: 'Usuario actualizado exitosamente',
       usuario: formatearUsuario(
         { ...usuarioFinal, nombre_rol: usuarioFinal?.roles?.nombre_rol || null },
-        permisosActualizados
+        permisosActualizados,
       ),
     });
   } catch (error) {
@@ -756,14 +793,14 @@ router.put('/:id', verificarToken, requiereAdmin, async (req, res) => {
 
 /**
  * DELETE /api/usuarios/:id
- * 
+ *
  * Elimina un usuario (soft delete: marca is_delete = true).
  * No se borra físicamente para mantener la integridad referencial
  * con otras tablas (Reportes, Modificaciones_Reportes, Servicios_Tecnicos, etc.).
- * 
+ *
  * --- Parámetros de ruta ---
  *   id (number) - ID del usuario
- * 
+ *
  * --- Códigos de Respuesta ---
  *   200 - Usuario marcado como eliminado
  *   400 - ID inválido, no puedes eliminar tu propia cuenta, o no puede quedar el sistema sin admins
@@ -810,7 +847,9 @@ router.delete('/:id', verificarToken, requiereAdmin, async (req, res) => {
         .neq('id', usuarioId);
 
       if (!count || count === 0) {
-        return res.status(400).json({ error: 'No se puede eliminar: debe existir al menos un administrador activo' });
+        return res
+          .status(400)
+          .json({ error: 'No se puede eliminar: debe existir al menos un administrador activo' });
       }
     }
 
@@ -819,7 +858,7 @@ router.delete('/:id', verificarToken, requiereAdmin, async (req, res) => {
       .from('usuarios')
       .update({ is_delete: true })
       .eq('id', usuarioId)
-      .eq('is_delete', false)  // Solo si no está ya eliminado
+      .eq('is_delete', false) // Solo si no está ya eliminado
       .select('id')
       .single();
 

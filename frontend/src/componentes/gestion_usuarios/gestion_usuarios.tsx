@@ -8,7 +8,11 @@ import React, { useState } from 'react';
 import { Plus, Edit3, Trash2 } from 'lucide-react';
 import { useGestionUsuarios, PERMISOS_SISTEMA } from './hooks/useGestionUsuarios';
 import { TablaGenerica, ModalConfirmacion } from '@/componentes/gestion_registros';
-import { FormularioEdicion, crearConfigUsuarioCrear, crearConfigUsuarioEditar } from '@/componentes/formulario_edicion';
+import {
+  FormularioEdicion,
+  crearConfigUsuarioCrear,
+  crearConfigUsuarioEditar,
+} from '@/componentes/formulario_edicion';
 import FiltrosUsuarios from './components/FiltrosUsuarios';
 import LeyendaRoles from './components/LeyendaRoles';
 import ModalEliminarAdmin from './components/ModalEliminarAdmin';
@@ -27,9 +31,7 @@ const ROLES_CLASS: Record<string, string> = {
   '3': 'administrativo',
 };
 
-const PERMISOS_LABEL_MAP = Object.fromEntries(
-  PERMISOS_SISTEMA.map(p => [p.value, p.label])
-);
+const PERMISOS_LABEL_MAP = Object.fromEntries(PERMISOS_SISTEMA.map((p) => [p.value, p.label]));
 
 const GestionUsuarios: React.FC = () => {
   const {
@@ -96,7 +98,7 @@ const GestionUsuarios: React.FC = () => {
         }
         return (
           <div className="permisos-tags">
-            {v.map(perm => {
+            {v.map((perm) => {
               const nombrePermiso = perm && typeof perm === 'object' ? perm.id : perm;
               return (
                 <span key={nombrePermiso} className="permiso-tag">
@@ -150,7 +152,11 @@ const GestionUsuarios: React.FC = () => {
       </div>
 
       <LeyendaRoles />
-      <FiltrosUsuarios filtros={filtros} onActualizarFiltro={actualizarFiltro} onLimpiarFiltros={limpiarFiltros} />
+      <FiltrosUsuarios
+        filtros={filtros}
+        onActualizarFiltro={actualizarFiltro}
+        onLimpiarFiltros={limpiarFiltros}
+      />
 
       <TablaGenerica
         datos={usuarios}

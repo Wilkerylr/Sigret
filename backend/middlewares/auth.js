@@ -67,7 +67,9 @@ function requiereAdminOAdministrativo(req, res, next) {
   }
   const rolId = Number(req.usuario.rol_id);
   if (!Number.isInteger(rolId) || ![1, 3].includes(rolId)) {
-    return res.status(403).json({ error: 'Se requieren permisos de administrador o administrativo' });
+    return res
+      .status(403)
+      .json({ error: 'Se requieren permisos de administrador o administrativo' });
   }
   next();
 }
@@ -125,4 +127,11 @@ function verificarPermiso(nombrePermiso) {
   };
 }
 
-module.exports = { verificarToken, requiereAdmin, requiereAdminOAdministrativo, verificarPermiso, permisosEfectivos, PERMISOS_POR_ROL };
+module.exports = {
+  verificarToken,
+  requiereAdmin,
+  requiereAdminOAdministrativo,
+  verificarPermiso,
+  permisosEfectivos,
+  PERMISOS_POR_ROL,
+};

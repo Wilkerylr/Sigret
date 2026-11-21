@@ -19,7 +19,6 @@ const router = express.Router();
 const { supabase } = require('../db/supabase');
 const { verificarToken, requiereAdminOAdministrativo } = require('../middlewares/auth');
 
-
 // ==========================================
 // FUNCIONES AUXILIARES
 // ==========================================
@@ -260,10 +259,7 @@ router.delete('/:id', verificarToken, requiereAdminOAdministrativo, async (req, 
       });
     }
 
-    const { error } = await supabase
-      .from('etiquetas_reportes')
-      .delete()
-      .eq('id', etiquetaId);
+    const { error } = await supabase.from('etiquetas_reportes').delete().eq('id', etiquetaId);
 
     if (error) {
       logger.error('[ETIQUETAS] Error al eliminar:', error.message);

@@ -4,13 +4,7 @@
    ====================================== */
 
 import React, { useState } from 'react';
-import {
-  FileText,
-  Users,
-  File,
-  Clock,
-  Tags,
-} from 'lucide-react';
+import { FileText, Users, File, Clock, Tags } from 'lucide-react';
 import TabReportes from './components/TabReportes';
 import TabClientes from './components/TabClientes';
 import TabPlantillas from './components/TabPlantillas';

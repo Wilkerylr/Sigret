@@ -79,18 +79,14 @@ const SelectorEtiquetas: React.FC<SelectorEtiquetasProps> = ({
               key={etiqueta.id}
               type="button"
               className={`selector-etiqueta-opcion ${seleccionada ? 'seleccionada' : ''}`}
-              style={{
-                '--etiqueta-color': etiqueta.color || '#6b7280',
-                background: seleccionada
-                  ? `${etiqueta.color || '#6b7280'}20`
-                  : 'transparent',
-                borderColor: seleccionada
-                  ? etiqueta.color || '#6b7280'
-                  : '#d1d5db',
-                color: seleccionada
-                  ? etiqueta.color || '#374151'
-                  : '#374151',
-              } as React.CSSProperties}
+              style={
+                {
+                  '--etiqueta-color': etiqueta.color || '#6b7280',
+                  background: seleccionada ? `${etiqueta.color || '#6b7280'}20` : 'transparent',
+                  borderColor: seleccionada ? etiqueta.color || '#6b7280' : '#d1d5db',
+                  color: seleccionada ? etiqueta.color || '#374151' : '#374151',
+                } as React.CSSProperties
+              }
               onClick={() => toggleEtiqueta(etiqueta.nombre)}
             >
               <span

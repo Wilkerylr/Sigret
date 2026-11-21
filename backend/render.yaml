@@ -12,12 +12,12 @@ services:
       # IMPORTANTE: valor FIJO (no usar generateValue). Generar una vez con: openssl rand -hex 32
       # Si cambia entre deploys, todas las sesiones JWT activas se invalidan.
       - key: JWT_SECRET
-        sync: false  # Fijar manualmente en el dashboard de Render con un valor permanente
+        sync: false # Fijar manualmente en el dashboard de Render con un valor permanente
       - key: CORS_ORIGIN
-        sync: false  # URL del frontend en Netlify (ej: https://tu-sitio.netlify.app)
+        sync: false # URL del frontend en Netlify (ej: https://tu-sitio.netlify.app)
       - key: NEXT_PUBLIC_SUPABASE_URL
-        sync: false  # Copiar del .env.example completado
+        sync: false # Copiar del .env.example completado
       - key: NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
-        sync: false  # Copiar del .env.example completado
+        sync: false # Copiar del .env.example completado
       - key: SUPABASE_SERVICE_ROLE_KEY
-        sync: false  # Copiar del .env.example completado (clave secreta, solo backend)
+        sync: false # Copiar del .env.example completado (clave secreta, solo backend)

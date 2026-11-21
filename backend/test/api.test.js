@@ -113,87 +113,105 @@ test(
 
 // ─── CRUD de reportes ───────────────────────────────────────────────────
 
-test('CRUD de reportes y cantidad de repuestos', { skip: !CON_BD && 'Requiere Supabase configurado' }, async (t) => {
-  const { supabase } = require('../db/supabase');
+test(
+  'CRUD de reportes y cantidad de repuestos',
+  { skip: !CON_BD && 'Requiere Supabase configurado' },
+  async (t) => {
+    const { supabase } = require('../db/supabase');
 
-  const [{ data: cliente }, { data: etiqueta }, { data: estado }, { data: tecnico }, { data: repuesto }, { data: ultimo }] =
-    await Promise.all([
+    const [
+      { data: cliente },
+      { data: etiqueta },
+      { data: estado },
+      { data: tecnico },
+      { data: repuesto },
+      { data: ultimo },
+    ] = await Promise.all([
       supabase.from('clientes').select('id').eq('is_delete', false).limit(1).maybeSingle(),
       supabase.from('etiquetas_reportes').select('id').limit(1).maybeSingle(),
       supabase.from('estados_equipos').select('id').limit(1).maybeSingle(),
       supabase.from('usuarios').select('id').eq('is_delete', false).limit(1).maybeSingle(),
       supabase.from('repuestos').select('id').eq('is_delete', false).limit(1).maybeSingle(),
-      supabase.from('reportes').select('numero_reporte').order('numero_reporte', { ascending: false }).limit(1).maybeSingle(),
+      supabase
+        .from('reportes')
+        .select('numero_reporte')
+        .order('numero_reporte', { ascending: false })
+        .limit(1)
+        .maybeSingle(),
     ]);
 
-  if (!cliente || !etiqueta || !estado || !tecnico || !repuesto) {
-    return t.skip('Faltan datos de referencia (cliente, etiqueta, estado, técnico o repuesto)');
-  }
-
-  const hoy = new Date().toISOString().slice(0, 10);
-  const numeroReporte = (ultimo?.numero_reporte || 0) + 1;
-  const cuerpo = {
-    numeroReporte,
-    clienteId: cliente.id,
-    equipo: 'Equipo de prueba automatizada',
-    fechaReporte: hoy,
-    fechaAtencion: hoy,
-    horaInicio: '08:00',
-    horaFinalizacion: '09:00',
-    descripcionFalla: 'Falla de prueba automatizada',
-    trabajoRealizado: 'Trabajo de prueba automatizada',
-    etiquetaId: etiqueta.id,
-    estadoId: estado.id,
-    tecnicoId: tecnico.id,
-    repuestoId: repuesto.id,
-    repuestos: [{ repuestoId: repuesto.id, cantidad: 3 }],
-    posibleCausa: 'Prueba',
-    anotaciones: 'Creado por la suite de pruebas',
-    reportadoPor: 'Test automatizado',
-  };
-
-  let reporteId = null;
-  try {
-    // Crear
-    const creado = await req('/reportes', { token: tokenAdmin(), method: 'POST', body: cuerpo });
-    assert.equal(creado.status, 201, JSON.stringify(creado.data));
-    reporteId = creado.data.reporte.id;
-
-    // La cantidad enviada debe persistir (bug de repuestos)
-    assert.equal(creado.data.reporte.repuestos[0].cantidad, 3);
-
-    // Leer
-    const leido = await req(`/reportes/${reporteId}`, { token: tokenAdmin() });
-    assert.equal(leido.status, 200);
-    assert.equal(leido.data.repuestos[0].cantidad, 3);
-
-    // Actualizar (incluye cambio de cantidad de repuestos)
-    const actualizado = await req(`/reportes/${reporteId}`, {
-      token: tokenAdmin(),
-      method: 'PUT',
-      body: {
-        ...cuerpo,
-        equipo: 'Equipo de prueba automatizada (editado)',
-        repuestos: [{ repuestoId: repuesto.id, cantidad: 5 }],
-        motivoModificacion: 'Prueba automatizada de edición de API',
-      },
-    });
-    assert.equal(actualizado.status, 200, JSON.stringify(actualizado.data));
-    assert.equal(actualizado.data.reporte.equipo, 'Equipo de prueba automatizada (editado)');
-    assert.equal(actualizado.data.reporte.repuestos[0].cantidad, 5);
-
-    // La cantidad editada debe persistir al volver a leer
-    const releido = await req(`/reportes/${reporteId}`, { token: tokenAdmin() });
-    assert.equal(releido.status, 200);
-    assert.equal(releido.data.repuestos[0].cantidad, 5);
-
-    // Eliminar (soft delete)
-    const eliminado = await req(`/reportes/${reporteId}`, { token: tokenAdmin(), method: 'DELETE' });
-    assert.equal(eliminado.status, 200);
-    reporteId = null;
-  } finally {
-    if (reporteId) {
-      await req(`/reportes/${reporteId}`, { token: tokenAdmin(), method: 'DELETE' });
+    if (!cliente || !etiqueta || !estado || !tecnico || !repuesto) {
+      return t.skip('Faltan datos de referencia (cliente, etiqueta, estado, técnico o repuesto)');
     }
-  }
-});
+
+    const hoy = new Date().toISOString().slice(0, 10);
+    const numeroReporte = (ultimo?.numero_reporte || 0) + 1;
+    const cuerpo = {
+      numeroReporte,
+      clienteId: cliente.id,
+      equipo: 'Equipo de prueba automatizada',
+      fechaReporte: hoy,
+      fechaAtencion: hoy,
+      horaInicio: '08:00',
+      horaFinalizacion: '09:00',
+      descripcionFalla: 'Falla de prueba automatizada',
+      trabajoRealizado: 'Trabajo de prueba automatizada',
+      etiquetaId: etiqueta.id,
+      estadoId: estado.id,
+      tecnicoId: tecnico.id,
+      repuestoId: repuesto.id,
+      repuestos: [{ repuestoId: repuesto.id, cantidad: 3 }],
+      posibleCausa: 'Prueba',
+      anotaciones: 'Creado por la suite de pruebas',
+      reportadoPor: 'Test automatizado',
+    };
+
+    let reporteId = null;
+    try {
+      // Crear
+      const creado = await req('/reportes', { token: tokenAdmin(), method: 'POST', body: cuerpo });
+      assert.equal(creado.status, 201, JSON.stringify(creado.data));
+      reporteId = creado.data.reporte.id;
+
+      // La cantidad enviada debe persistir (bug de repuestos)
+      assert.equal(creado.data.reporte.repuestos[0].cantidad, 3);
+
+      // Leer
+      const leido = await req(`/reportes/${reporteId}`, { token: tokenAdmin() });
+      assert.equal(leido.status, 200);
+      assert.equal(leido.data.repuestos[0].cantidad, 3);
+
+      // Actualizar (incluye cambio de cantidad de repuestos)
+      const actualizado = await req(`/reportes/${reporteId}`, {
+        token: tokenAdmin(),
+        method: 'PUT',
+        body: {
+          ...cuerpo,
+          equipo: 'Equipo de prueba automatizada (editado)',
+          repuestos: [{ repuestoId: repuesto.id, cantidad: 5 }],
+          motivoModificacion: 'Prueba automatizada de edición de API',
+        },
+      });
+      assert.equal(actualizado.status, 200, JSON.stringify(actualizado.data));
+      assert.equal(actualizado.data.reporte.equipo, 'Equipo de prueba automatizada (editado)');
+      assert.equal(actualizado.data.reporte.repuestos[0].cantidad, 5);
+
+      // La cantidad editada debe persistir al volver a leer
+      const releido = await req(`/reportes/${reporteId}`, { token: tokenAdmin() });
+      assert.equal(releido.status, 200);
+      assert.equal(releido.data.repuestos[0].cantidad, 5);
+
+      // Eliminar (soft delete)
+      const eliminado = await req(`/reportes/${reporteId}`, {
+        token: tokenAdmin(),
+        method: 'DELETE',
+      });
+      assert.equal(eliminado.status, 200);
+      reporteId = null;
+    } finally {
+      if (reporteId) {
+        await req(`/reportes/${reporteId}`, { token: tokenAdmin(), method: 'DELETE' });
+      }
+    }
+  },
+);

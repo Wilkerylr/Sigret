@@ -2,100 +2,99 @@
    Global.css — Design Tokens y configuración global
    ====================================== */
 
-@import "tailwindcss";
+@import 'tailwindcss';
 
 :root {
-    /* === Colores base === */
-    --color-fondo-oscuro: #021F54;
-    --color-texto-claro: #FFFFFF;
-    --color-fondo-claro: #D4E3FC;
-    --color-texto-oscuro: #000000;
+  /* === Colores base === */
+  --color-fondo-oscuro: #021f54;
+  --color-texto-claro: #ffffff;
+  --color-fondo-claro: #d4e3fc;
+  --color-texto-oscuro: #000000;
 
-    /* === Colores legacy (a migrar) === */
-    --color-principal-transparente: rgba(95, 149, 210, 0.353);
-    --color-principal: #7faadcac;
-    --color-secundario: #6c79d1;
-    --color-texto:#000000;
-    --color-borde: #000000;
+  /* === Colores legacy (a migrar) === */
+  --color-principal-transparente: rgba(95, 149, 210, 0.353);
+  --color-principal: #7faadcac;
+  --color-secundario: #6c79d1;
+  --color-texto: #000000;
+  --color-borde: #000000;
 
-    /* === Radios y espaciados === */
-    --border-radius1: 20px;
-    --border-radius2: 10px;
-    --spacing-md: 1rem;          /* 16px */
-    --font-weight-bold: 700;
-    --font-size-lg: 1.125rem;   /* 18px */
+  /* === Radios y espaciados === */
+  --border-radius1: 20px;
+  --border-radius2: 10px;
+  --spacing-md: 1rem; /* 16px */
+  --font-weight-bold: 700;
+  --font-size-lg: 1.125rem; /* 18px */
 
-    /* === Colores para formularios y tarjetas === */
-    --color-fondo-card: #ffffff;
-    --color-borde-claro: #e5e7eb;
-    --color-input-fondo: #f9fafb;
-    --color-input-borde: #d1d5db;
-    --color-input-focus-sombra: rgba(2, 31, 84, 0.12);
-    --color-texto-secundario: #374151;
-    --color-texto-terciario: #6b7280;
-    --color-fondo-tabla-head: #f3f4f6;
-    --color-boton-secundario-fondo: #e5e7eb;
-    --color-boton-secundario-texto: #374151;
-    --color-boton-hover: #034088;
+  /* === Colores para formularios y tarjetas === */
+  --color-fondo-card: #ffffff;
+  --color-borde-claro: #e5e7eb;
+  --color-input-fondo: #f9fafb;
+  --color-input-borde: #d1d5db;
+  --color-input-focus-sombra: rgba(2, 31, 84, 0.12);
+  --color-texto-secundario: #374151;
+  --color-texto-terciario: #6b7280;
+  --color-fondo-tabla-head: #f3f4f6;
+  --color-boton-secundario-fondo: #e5e7eb;
+  --color-boton-secundario-texto: #374151;
+  --color-boton-hover: #034088;
 
-    /* === Colores de error y validación === */
-    --color-error: #e74c3c;
-    --color-error-fondo: #fee2e2;
-    --color-error-fondo-hover: #fecaca;
-    --color-error-texto: #991b1b;
-    --color-error-borde: #fca5a5;
-    --color-error-sombra: rgba(231, 76, 60, 0.2);
+  /* === Colores de error y validación === */
+  --color-error: #e74c3c;
+  --color-error-fondo: #fee2e2;
+  --color-error-fondo-hover: #fecaca;
+  --color-error-texto: #991b1b;
+  --color-error-borde: #fca5a5;
+  --color-error-sombra: rgba(231, 76, 60, 0.2);
 
-    /* === Colores para gráficos (Recharts / shadcn chart) === */
-    --chart-1: #021F54;
-    --chart-2: #5F95D2;
-    --color-desktop: #021F54;
-    --color-mobile: #5F95D2;
+  /* === Colores para gráficos (Recharts / shadcn chart) === */
+  --chart-1: #021f54;
+  --chart-2: #5f95d2;
+  --color-desktop: #021f54;
+  --color-mobile: #5f95d2;
 
-    /* === Sidebar === */
-    --color-sidebar-logout-fondo: rgba(220, 38, 38, 0.15);
-    --color-sidebar-logout-texto: #ef4444;
+  /* === Sidebar === */
+  --color-sidebar-logout-fondo: rgba(220, 38, 38, 0.15);
+  --color-sidebar-logout-texto: #ef4444;
 
-    /* === Colores para tags/campos === */
-    --color-tag-campo-fondo: #e0e7ff;
-    --color-tag-campo-texto: #4338ca;
+  /* === Colores para tags/campos === */
+  --color-tag-campo-fondo: #e0e7ff;
+  --color-tag-campo-texto: #4338ca;
 
-    /* === Colores para historial de cambios (valor antiguo/nuevo) === */
-    --color-historial-antiguo-fondo: #fef2f2;
-    --color-historial-antiguo-borde: #fecaca;
-    --color-historial-antiguo-texto: #991b1b;
-    --color-historial-nuevo-fondo: #f0fdf4;
-    --color-historial-nuevo-borde: #bbf7d0;
-    --color-historial-nuevo-texto: #166534;
+  /* === Colores para historial de cambios (valor antiguo/nuevo) === */
+  --color-historial-antiguo-fondo: #fef2f2;
+  --color-historial-antiguo-borde: #fecaca;
+  --color-historial-antiguo-texto: #991b1b;
+  --color-historial-nuevo-fondo: #f0fdf4;
+  --color-historial-nuevo-borde: #bbf7d0;
+  --color-historial-nuevo-texto: #166534;
 
-    /* === Sombras === */
-    --color-sombra-card: rgba(0, 0, 0, 0.08);
-    --color-sombra-hover: rgba(0, 0, 0, 0.15);
-    --color-sombra-boton: rgba(0, 0, 0, 0.2);
-    --color-sombra-sutil: rgba(0, 0, 0, 0.04);
-    --color-sombra-modal: rgba(0, 0, 0, 0.2);
-    --color-overlay: rgba(0, 0, 0, 0.5);
+  /* === Sombras === */
+  --color-sombra-card: rgba(0, 0, 0, 0.08);
+  --color-sombra-hover: rgba(0, 0, 0, 0.15);
+  --color-sombra-boton: rgba(0, 0, 0, 0.2);
+  --color-sombra-sutil: rgba(0, 0, 0, 0.04);
+  --color-sombra-modal: rgba(0, 0, 0, 0.2);
+  --color-overlay: rgba(0, 0, 0, 0.5);
 
-    /* === Sidebar layout === */
-    --sidebar-width: 16rem;
-    --sidebar: var(--color-fondo-oscuro);
-    --sidebar-foreground: var(--color-texto-claro);
-    --sidebar-primary: var(--color-fondo-oscuro);
-    --sidebar-primary-foreground: var(--color-texto-claro);
-    --sidebar-accent: var(--color-fondo-claro);
-    --sidebar-accent-foreground: var(--color-texto-oscuro);
-    --sidebar-border: var(--color-fondo-claro);
-    --sidebar-ring: var(--color-fondo-claro);
+  /* === Sidebar layout === */
+  --sidebar-width: 16rem;
+  --sidebar: var(--color-fondo-oscuro);
+  --sidebar-foreground: var(--color-texto-claro);
+  --sidebar-primary: var(--color-fondo-oscuro);
+  --sidebar-primary-foreground: var(--color-texto-claro);
+  --sidebar-accent: var(--color-fondo-claro);
+  --sidebar-accent-foreground: var(--color-texto-oscuro);
+  --sidebar-border: var(--color-fondo-claro);
+  --sidebar-ring: var(--color-fondo-claro);
 }
 
 .dark {
-    --sidebar: hsl(240 5.9% 10%);
-    --sidebar-foreground: hsl(240 4.8% 95.9%);
-    --sidebar-primary: hsl(224.3 76.3% 48%);
-    --sidebar-primary-foreground: hsl(0 0% 100%);
-    --sidebar-accent: hsl(240 3.7% 15.9%);
-    --sidebar-accent-foreground: hsl(240 4.8% 95.9%);
-    --sidebar-border: hsl(240 3.7% 15.9%);
-    --sidebar-ring: hsl(217.2 91.2% 59.8%);
-
+  --sidebar: hsl(240 5.9% 10%);
+  --sidebar-foreground: hsl(240 4.8% 95.9%);
+  --sidebar-primary: hsl(224.3 76.3% 48%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(240 3.7% 15.9%);
+  --sidebar-accent-foreground: hsl(240 4.8% 95.9%);
+  --sidebar-border: hsl(240 3.7% 15.9%);
+  --sidebar-ring: hsl(217.2 91.2% 59.8%);
 }

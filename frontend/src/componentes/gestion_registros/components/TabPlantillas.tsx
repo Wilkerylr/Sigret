@@ -37,7 +37,7 @@ const TabPlantillas: React.FC = () => {
 
   const configuracionPlantilla = useMemo(
     () => crearConfigPlantilla(opcionesFormulario),
-    [opcionesFormulario]
+    [opcionesFormulario],
   );
 
   // Precargar estadoId/etiquetaId desde los objetos anidados que devuelve el backend
@@ -47,7 +47,8 @@ const TabPlantillas: React.FC = () => {
       ...plantillaEditando,
       id: String(plantillaEditando.id),
       estadoId: plantillaEditando.estado?.id != null ? String(plantillaEditando.estado.id) : '',
-      etiquetaId: plantillaEditando.etiqueta?.id != null ? String(plantillaEditando.etiqueta.id) : '',
+      etiquetaId:
+        plantillaEditando.etiqueta?.id != null ? String(plantillaEditando.etiqueta.id) : '',
     };
   }, [plantillaEditando]);
 
@@ -73,7 +74,9 @@ const TabPlantillas: React.FC = () => {
         if (!v) return '—';
         const nombre = v.nombre || v;
         return (
-          <span className={`gestion-tag ${nombre === 'operativo' ? 'gestion-tag--exito' : 'gestion-tag--peligro'}`}>
+          <span
+            className={`gestion-tag ${nombre === 'operativo' ? 'gestion-tag--exito' : 'gestion-tag--peligro'}`}
+          >
             {nombre}
           </span>
         );
@@ -116,11 +119,7 @@ const TabPlantillas: React.FC = () => {
               Administra las plantillas predefinidas para la creación de reportes técnicos.
             </p>
           </div>
-          <button
-            type="button"
-            className="tab-btn-agregar"
-            onClick={iniciarCreacion}
-          >
+          <button type="button" className="tab-btn-agregar" onClick={iniciarCreacion}>
             <Plus size={16} />
             Agregar Plantilla
           </button>
@@ -131,7 +130,9 @@ const TabPlantillas: React.FC = () => {
       <div className="tab-filtros">
         <div className="tab-filtros-grid">
           <div className="tab-filtro-grupo">
-            <label className="tab-filtro-label" htmlFor="plt-nombre">Nombre</label>
+            <label className="tab-filtro-label" htmlFor="plt-nombre">
+              Nombre
+            </label>
             <div className="tab-filtro-input-wrapper">
               <Search size={14} className="tab-filtro-icono" />
               <input
@@ -146,7 +147,9 @@ const TabPlantillas: React.FC = () => {
             </div>
           </div>
           <div className="tab-filtro-grupo">
-            <label className="tab-filtro-label" htmlFor="plt-descripcion">Descripción</label>
+            <label className="tab-filtro-label" htmlFor="plt-descripcion">
+              Descripción
+            </label>
             <input
               id="plt-descripcion"
               name="descripcion"
@@ -178,7 +181,9 @@ const TabPlantillas: React.FC = () => {
       {/* Modal de edición/creación */}
       {entidadPlantilla && (
         <FormularioEdicion
-          titulo={modoCrear ? 'Nueva Plantilla' : `Editar Plantilla ${plantillaEditando?.nombre || ''}`}
+          titulo={
+            modoCrear ? 'Nueva Plantilla' : `Editar Plantilla ${plantillaEditando?.nombre || ''}`
+          }
           entidad={entidadPlantilla}
           configuracion={configuracionPlantilla}
           onGuardar={guardarEdicion}

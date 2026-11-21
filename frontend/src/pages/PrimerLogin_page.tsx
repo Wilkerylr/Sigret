@@ -1,5 +1,5 @@
-import React from "react";
-import PrimerLogin from "../componentes/primer_login/PrimerLogin";
+import React from 'react';
+import PrimerLogin from '../componentes/primer_login/PrimerLogin';
 
 const PrimerLoginPage: React.FC = () => {
   return (

@@ -22,8 +22,9 @@ const SelectConBotones: React.FC<SelectConBotonesProps> = ({
   const [opcionesExtra, setOpcionesExtra] = useState<Array<{ value: string; label: string }>>([]);
   const esRepuestos = tipo === 'conCantidad';
 
-  const todasLasOpciones = [...opciones, ...opcionesExtra]
-    .filter((opcion, index, arr) => arr.findIndex(o => o.value === opcion.value) === index);
+  const todasLasOpciones = [...opciones, ...opcionesExtra].filter(
+    (opcion, index, arr) => arr.findIndex((o) => o.value === opcion.value) === index,
+  );
 
   const handleNuevoConfirm = async (nombre: string) => {
     let nuevaOpcion: { value: string; label: string };
@@ -42,7 +43,7 @@ const SelectConBotones: React.FC<SelectConBotonesProps> = ({
     }
 
     // Agregar la nueva opción a las opciones extra
-    setOpcionesExtra(prev => [...prev, nuevaOpcion]);
+    setOpcionesExtra((prev) => [...prev, nuevaOpcion]);
 
     // Seleccionar la nueva opción en el dropdown
     if (onChange) {
@@ -66,7 +67,7 @@ const SelectConBotones: React.FC<SelectConBotonesProps> = ({
       <label htmlFor="select-item" className={requerido ? 'requerido' : ''}>
         {label}
       </label>
-      
+
       <select
         id="select-item"
         name={name}
@@ -85,7 +86,7 @@ const SelectConBotones: React.FC<SelectConBotonesProps> = ({
           </option>
         ))}
       </select>
-      
+
       {esRepuestos ? (
         <div className="grupo-repuestos-linea">
           {inputCantidad && (
@@ -107,7 +108,7 @@ const SelectConBotones: React.FC<SelectConBotonesProps> = ({
           >
             Agregar
           </button>
-          
+
           {botonNuevo && (
             <button
               type="button"
@@ -118,7 +119,6 @@ const SelectConBotones: React.FC<SelectConBotonesProps> = ({
               Nuevo
             </button>
           )}
-          
         </div>
       ) : (
         <div className="grupo-etiquetas-linea">
@@ -130,7 +130,7 @@ const SelectConBotones: React.FC<SelectConBotonesProps> = ({
           >
             Agregar
           </button>
-          
+
           {botonNuevo && (
             <button
               type="button"
@@ -143,7 +143,7 @@ const SelectConBotones: React.FC<SelectConBotonesProps> = ({
           )}
         </div>
       )}
-      
+
       {items.length > 0 ? (
         <div className="tabla-items">
           <table className={esRepuestos ? 'tabla-repuestos' : 'tabla-etiquetas'}>
@@ -169,12 +169,15 @@ const SelectConBotones: React.FC<SelectConBotonesProps> = ({
                   {esRepuestos ? (
                     <>
                       <td>
-                        {todasLasOpciones.find(op => op.value === (item as any).repuesto)?.label || (item as any).repuesto}
+                        {todasLasOpciones.find((op) => op.value === (item as any).repuesto)
+                          ?.label || (item as any).repuesto}
                       </td>
                       <td>{(item as any).cantidad}</td>
                     </>
                   ) : (
-                    <td>{todasLasOpciones.find(op => op.value === item)?.label || item as string}</td>
+                    <td>
+                      {todasLasOpciones.find((op) => op.value === item)?.label || (item as string)}
+                    </td>
                   )}
                   <td>
                     <button
@@ -192,9 +195,7 @@ const SelectConBotones: React.FC<SelectConBotonesProps> = ({
           </table>
         </div>
       ) : (
-        <div className="tabla-items-vacia">
-          No hay {label.toLowerCase()} agregados
-        </div>
+        <div className="tabla-items-vacia">No hay {label.toLowerCase()} agregados</div>
       )}
 
       <ModalAgregarItem

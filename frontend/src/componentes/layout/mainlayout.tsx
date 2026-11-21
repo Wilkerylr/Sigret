@@ -1,19 +1,19 @@
-import { Outlet, useLocation } from "react-router-dom";
-import { AppSidebar } from "../AppSidebar";
-import { SidebarProvider, SidebarTrigger } from "../ui/sidebar";
-import "./mainlayout.css";
+import { Outlet, useLocation } from 'react-router-dom';
+import { AppSidebar } from '../AppSidebar';
+import { SidebarProvider, SidebarTrigger } from '../ui/sidebar';
+import './mainlayout.css';
 
 const pageTitles: Record<string, string> = {
-  "/home": "Inicio",
-  "/home/registro-reportes": "Registrar Reportes",
-  "/home/busqueda-reportes": "Búsqueda de Reportes",
-  "/home/gestion-registros": "Gestión de Registros",
-  "/home/gestion-usuarios": "Gestión de Usuarios",
+  '/home': 'Inicio',
+  '/home/registro-reportes': 'Registrar Reportes',
+  '/home/busqueda-reportes': 'Búsqueda de Reportes',
+  '/home/gestion-registros': 'Gestión de Registros',
+  '/home/gestion-usuarios': 'Gestión de Usuarios',
 };
 
 export default function Layout() {
   const location = useLocation();
-  const currentTitle = pageTitles[location.pathname] || "Sigret";
+  const currentTitle = pageTitles[location.pathname] || 'Sigret';
 
   return (
     <SidebarProvider>

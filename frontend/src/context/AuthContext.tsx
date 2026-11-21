@@ -1,20 +1,13 @@
 import { logError } from '@/lib/logger';
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 
 /**
  * Roles y permisos: definición única en src/types.
  * Se re-exportan para no romper imports existentes.
  */
-import type { Permission, UserRole } from "@/types";
+import type { Permission, UserRole } from '@/types';
 
-export type { Permission, UserRole } from "@/types";
+export type { Permission, UserRole } from '@/types';
 
 export interface User {
   id: number;
@@ -45,42 +38,42 @@ export interface LoginResult {
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
-const TOKEN_KEY = "sigret_token";
-const USER_KEY = "sigret_user";
-const PRIMER_LOGIN_KEY = "sigret_primer_login";
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3001/api";
+const TOKEN_KEY = 'sigret_token';
+const USER_KEY = 'sigret_user';
+const PRIMER_LOGIN_KEY = 'sigret_primer_login';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001/api';
 
 /** Margen antes de la expiración para renovar el token de forma proactiva. */
 const MARGEN_REFRESCO_MS = 2 * 60 * 1000;
 
 const DB_ROLE_TO_FRONTEND: Record<string, UserRole> = {
-  admin: "admin",
-  tecnico: "tecnico",
-  administrativo: "administrativo",
+  admin: 'admin',
+  tecnico: 'tecnico',
+  administrativo: 'administrativo',
 };
 
 const VALID_PERMISSIONS: Permission[] = [
-  "view-estadisticas",
-  "view-registro-reportes",
-  "view-busqueda-reportes",
-  "view-gestion-registros",
-  "view-gestion-usuarios",
+  'view-estadisticas',
+  'view-registro-reportes',
+  'view-busqueda-reportes',
+  'view-gestion-registros',
+  'view-gestion-usuarios',
 ];
 
 const PERMISOS_POR_ROL: Record<UserRole, Permission[]> = {
   admin: [
-    "view-estadisticas",
-    "view-registro-reportes",
-    "view-busqueda-reportes",
-    "view-gestion-registros",
-    "view-gestion-usuarios",
+    'view-estadisticas',
+    'view-registro-reportes',
+    'view-busqueda-reportes',
+    'view-gestion-registros',
+    'view-gestion-usuarios',
   ],
-  tecnico: ["view-estadisticas", "view-busqueda-reportes"],
+  tecnico: ['view-estadisticas', 'view-busqueda-reportes'],
   administrativo: [
-    "view-estadisticas",
-    "view-registro-reportes",
-    "view-busqueda-reportes",
-    "view-gestion-registros",
+    'view-estadisticas',
+    'view-registro-reportes',
+    'view-busqueda-reportes',
+    'view-gestion-registros',
   ],
 };
 
@@ -109,12 +102,12 @@ function getStoredUser(): User | null {
  */
 function getTokenExpiry(token: string): number | null {
   try {
-    const payload = token.split(".")[1];
+    const payload = token.split('.')[1];
     if (!payload) return null;
-    const base64 = payload.replace(/-/g, "+").replace(/_/g, "/");
-    const padding = "=".repeat((4 - (base64.length % 4)) % 4);
+    const base64 = payload.replace(/-/g, '+').replace(/_/g, '/');
+    const padding = '='.repeat((4 - (base64.length % 4)) % 4);
     const json = JSON.parse(atob(base64 + padding));
-    return typeof json.exp === "number" ? json.exp * 1000 : null;
+    return typeof json.exp === 'number' ? json.exp * 1000 : null;
   } catch {
     return null;
   }
@@ -122,7 +115,7 @@ function getTokenExpiry(token: string): number | null {
 
 function mapearPermisos(
   permisosBackend: Array<{ nombre: string }>,
-  userRole: UserRole
+  userRole: UserRole,
 ): Permission[] {
   const permisosFrontend = permisosBackend
     .map((p) => {
@@ -132,9 +125,9 @@ function mapearPermisos(
       }
       // Compatibilidad con permisos antiguos
       const permMap: Record<string, Permission> = {
-        ver_usuarios: "view-gestion-usuarios",
-        crear_usuarios: "view-gestion-usuarios",
-        editar_usuarios: "view-gestion-usuarios",
+        ver_usuarios: 'view-gestion-usuarios',
+        crear_usuarios: 'view-gestion-usuarios',
+        editar_usuarios: 'view-gestion-usuarios',
       };
       return permMap[nombre] || null;
     })
@@ -151,14 +144,14 @@ function mapearPermisos(
 }
 
 function construirUsuario(usuarioBackend: UsuarioBackend): User {
-  const rolNombre = (usuarioBackend.rol?.nombre || "tecnico").toLowerCase();
-  const userRole: UserRole = DB_ROLE_TO_FRONTEND[rolNombre] || "tecnico";
+  const rolNombre = (usuarioBackend.rol?.nombre || 'tecnico').toLowerCase();
+  const userRole: UserRole = DB_ROLE_TO_FRONTEND[rolNombre] || 'tecnico';
 
   return {
     id: usuarioBackend.id,
     username: usuarioBackend.nombre_usuario,
     nombre_completo: `${usuarioBackend.nombre_usuario} ${
-      usuarioBackend.apellido_usuario || ""
+      usuarioBackend.apellido_usuario || ''
     }`.trim(),
     email: usuarioBackend.email,
     role: userRole,
@@ -168,20 +161,17 @@ function construirUsuario(usuarioBackend: UsuarioBackend): User {
 
 /** Redirige al login mostrando el aviso de sesión expirada. */
 function redirigirSesionExpirada() {
-  if (
-    window.location.pathname === "/" &&
-    window.location.search.includes("sesion=expirada")
-  ) {
+  if (window.location.pathname === '/' && window.location.search.includes('sesion=expirada')) {
     return;
   }
-  window.location.href = "/?sesion=expirada";
+  window.location.href = '/?sesion=expirada';
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(getStoredUser);
   const [isLoading, setIsLoading] = useState(false);
   const [primerLogin, setPrimerLoginState] = useState(
-    () => sessionStorage.getItem(PRIMER_LOGIN_KEY) === "true"
+    () => sessionStorage.getItem(PRIMER_LOGIN_KEY) === 'true',
   );
   const [tokenExpiraEn, setTokenExpiraEn] = useState<number | null>(() => {
     const token = sessionStorage.getItem(TOKEN_KEY);
@@ -191,21 +181,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const setPrimerLogin = useCallback((value: boolean) => {
     setPrimerLoginState(value);
     if (value) {
-      sessionStorage.setItem(PRIMER_LOGIN_KEY, "true");
+      sessionStorage.setItem(PRIMER_LOGIN_KEY, 'true');
     } else {
       sessionStorage.removeItem(PRIMER_LOGIN_KEY);
     }
   }, []);
 
-  const login = async (
-    email: string,
-    password: string
-  ): Promise<LoginResult> => {
+  const login = async (email: string, password: string): Promise<LoginResult> => {
     setIsLoading(true);
     try {
       const response = await fetch(`${API_URL}/auth/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           email_usuario: email,
           contraseña: password,
@@ -231,7 +218,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setPrimerLogin(esPrimerLogin);
       return { success: true, primerLogin: esPrimerLogin };
     } catch (error) {
-      logError("[AUTH] Error en login:", error);
+      logError('[AUTH] Error en login:', error);
       return { success: false, primerLogin: false };
     } finally {
       setIsLoading(false);
@@ -257,7 +244,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     try {
       const response = await fetch(`${API_URL}/auth/refresh`, {
-        method: "POST",
+        method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -278,7 +265,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setTokenExpiraEn(getTokenExpiry(data.token));
       return true;
     } catch (error) {
-      logError("[AUTH] Error al refrescar el token:", error);
+      logError('[AUTH] Error al refrescar el token:', error);
       return false;
     }
   }, [logout]);
@@ -318,7 +305,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(userData);
       sessionStorage.setItem(USER_KEY, JSON.stringify(userData));
     } catch (error) {
-      logError("[AUTH] Error al refrescar permisos:", error);
+      logError('[AUTH] Error al refrescar permisos:', error);
     }
   };
 
@@ -361,7 +348,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 export function useAuthContext() {
   const context = useContext(AuthContext);
   if (!context) {
-    throw new Error("useAuthContext debe usarse dentro de un AuthProvider");
+    throw new Error('useAuthContext debe usarse dentro de un AuthProvider');
   }
   return context;
 }

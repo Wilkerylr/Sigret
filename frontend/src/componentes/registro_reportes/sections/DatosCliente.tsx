@@ -7,7 +7,9 @@ interface DatosClienteProps {
   cliente: string;
   equipo: string;
   opcionesClientes: Opcion[];
-  onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => void;
+  onChange: (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
+  ) => void;
   onClienteChange?: (value: string) => void;
 }
 

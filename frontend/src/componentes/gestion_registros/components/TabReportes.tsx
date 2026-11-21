@@ -23,10 +23,7 @@ const TabReportes: React.FC = () => {
 
   return (
     <div className="tab-reportes">
-      <BusquedaReportes
-        datosIniciales={reportes}
-        modoEmbebido={true}
-      />
+      <BusquedaReportes datosIniciales={reportes} modoEmbebido={true} />
     </div>
   );
 };

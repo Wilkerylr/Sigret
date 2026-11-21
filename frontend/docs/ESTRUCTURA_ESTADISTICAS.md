@@ -33,7 +33,9 @@ src/
 ## 🧩 Componentes Instalados
 
 ### `ui/card.tsx`
+
 Componente base de shadcn/ui que provee una tarjeta con diseño consistente. Exporta:
+
 - `Card` - Contenedor principal
 - `CardHeader` - Encabezado de la tarjeta
 - `CardTitle` - Título
@@ -42,7 +44,9 @@ Componente base de shadcn/ui que provee una tarjeta con diseño consistente. Exp
 - `CardFooter` - Pie
 
 ### `ui/chart.tsx`
+
 Componente base de shadcn/ui que envuelve la librería **Recharts**. Exporta:
+
 - `ChartContainer` - Contenedor que conecta los datos con Recharts
 - `ChartTooltip` y `ChartTooltipContent` - Tooltip interactivo
 - `ChartLegend` y `ChartLegendContent` - Leyenda del gráfico
@@ -58,15 +62,17 @@ Componente base de shadcn/ui que envuelve la librería **Recharts**. Exporta:
 **Tipo:** Gráfico de barras (BarChart)
 
 **Datos:** Muestra reportes por mes (simulados actualmente).
+
 ```typescript
 const datosReportes = [
-  { mes: "Enero", reportes: 45 },
-  { mes: "Febrero", reportes: 38 },
+  { mes: 'Enero', reportes: 45 },
+  { mes: 'Febrero', reportes: 38 },
   // ...
-]
+];
 ```
 
 **Configuración visual:**
+
 - Usa `var(--color-fondo-oscuro)` como color de las barras (herencia de Global.css)
 - Tooltip interactivo al pasar el mouse
 - Ejes X (meses) y Y (cantidad) sin líneas decorativas
@@ -77,6 +83,7 @@ const datosReportes = [
 ## 🔧 Cómo agregar un nuevo gráfico
 
 1. Crear el componente en `componentes/estadisticas/components/`:
+
 ```typescript
 // Ej: componentes/estadisticas/components/GraficoTecnicos.tsx
 import React from "react"
@@ -101,16 +108,18 @@ export default GraficoTecnicos
 ```
 
 2. Exportarlo en `components/index.ts`:
+
 ```typescript
-export { default as GraficoReportes } from "./GraficoReportes"
-export { default as GraficoTecnicos } from "./GraficoTecnicos"  // ← nuevo
+export { default as GraficoReportes } from './GraficoReportes';
+export { default as GraficoTecnicos } from './GraficoTecnicos'; // ← nuevo
 ```
 
 3. Agregarlo a la página `Estadisticas_page.tsx`:
+
 ```tsx
-import { GraficoReportes, GraficoTecnicos } from "@/componentes/estadisticas/components"
+import { GraficoReportes, GraficoTecnicos } from '@/componentes/estadisticas/components';
 // ...
-<GraficoTecnicos />
+<GraficoTecnicos />;
 ```
 
 ---
@@ -121,11 +130,13 @@ import { GraficoReportes, GraficoTecnicos } from "@/componentes/estadisticas/com
 - **shadcn/ui** - Componentes base (`card.tsx` y `chart.tsx`)
 
 Para verificar que recharts está instalado:
+
 ```bash
 npm list recharts --prefix frontend
 ```
 
 Si no está, instalarlo:
+
 ```bash
 npm install recharts --prefix frontend
 ```
@@ -139,23 +150,24 @@ Los colores de los gráficos se definen en la configuración `ChartConfig`:
 ```typescript
 const chartConfig: ChartConfig = {
   reportes: {
-    label: "Reportes",
-    color: "var(--color-fondo-oscuro)",  // Usa variable global
+    label: 'Reportes',
+    color: 'var(--color-fondo-oscuro)', // Usa variable global
   },
-}
+};
 ```
 
 Si se usan colores por tema (light/dark), se puede usar `theme` en lugar de `color`:
+
 ```typescript
 const chartConfig: ChartConfig = {
   reportes: {
-    label: "Reportes",
+    label: 'Reportes',
     theme: {
-      light: "#021F54",  // Color en modo claro
-      dark: "#D4E3FC",   // Color en modo oscuro
+      light: '#021F54', // Color en modo claro
+      dark: '#D4E3FC', // Color en modo oscuro
     },
   },
-}
+};
 ```
 
 ---
@@ -163,6 +175,7 @@ const chartConfig: ChartConfig = {
 ## 📐 Layout de la Página
 
 La página `Estadisticas_page.tsx` usa un grid responsive:
+
 ```tsx
 <div className="grid gap-6 md:grid-cols-2">
   {/* md:grid-cols-2 = 2 columnas en pantallas medianas+ */}

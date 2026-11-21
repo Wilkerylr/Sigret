@@ -45,9 +45,7 @@ const BusquedaReportes: React.FC<BusquedaReportesProps> = ({
     setFiltrosVisibles((prev) => !prev);
   };
 
-  const handleFiltroChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
-  ) => {
+  const handleFiltroChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFiltros((prev) => ({ ...prev, [name]: value }));
   };
@@ -58,39 +56,40 @@ const BusquedaReportes: React.FC<BusquedaReportesProps> = ({
     // Búsqueda por texto libre (busca en todas las propiedades)
     if (terminoBusqueda.trim()) {
       const term = terminoBusqueda.toLowerCase().trim();
-      filtrados = filtrados.filter((r) =>
-        r.numeroReporte.toLowerCase().includes(term) ||
-        r.cliente.toLowerCase().includes(term) ||
-        r.equipo.toLowerCase().includes(term) ||
-        r.descripcionFalla.toLowerCase().includes(term) ||
-        r.trabajoRealizado.toLowerCase().includes(term) ||
-        r.etiquetas.some((e) => e.toLowerCase().includes(term)) ||
-        r.tecnicos.some((t) => t.toLowerCase().includes(term)) ||
-        r.repuestos.some((rp) => rp.nombre.toLowerCase().includes(term)) ||
-        r.plantilla.toLowerCase().includes(term) ||
-        r.declaracion.toLowerCase().includes(term)
+      filtrados = filtrados.filter(
+        (r) =>
+          r.numeroReporte.toLowerCase().includes(term) ||
+          r.cliente.toLowerCase().includes(term) ||
+          r.equipo.toLowerCase().includes(term) ||
+          r.descripcionFalla.toLowerCase().includes(term) ||
+          r.trabajoRealizado.toLowerCase().includes(term) ||
+          r.etiquetas.some((e) => e.toLowerCase().includes(term)) ||
+          r.tecnicos.some((t) => t.toLowerCase().includes(term)) ||
+          r.repuestos.some((rp) => rp.nombre.toLowerCase().includes(term)) ||
+          r.plantilla.toLowerCase().includes(term) ||
+          r.declaracion.toLowerCase().includes(term),
       );
     }
 
     // Filtros avanzados
     if (filtros.numeroReporte) {
       filtrados = filtrados.filter((r) =>
-        r.numeroReporte.toLowerCase().includes(filtros.numeroReporte.toLowerCase())
+        r.numeroReporte.toLowerCase().includes(filtros.numeroReporte.toLowerCase()),
       );
     }
     if (filtros.etiqueta) {
       filtrados = filtrados.filter((r) =>
-        r.etiquetas.some((e) => e.toLowerCase() === filtros.etiqueta.toLowerCase())
+        r.etiquetas.some((e) => e.toLowerCase() === filtros.etiqueta.toLowerCase()),
       );
     }
     if (filtros.repuesto) {
       filtrados = filtrados.filter((r) =>
-        r.repuestos.some((rp) => rp.nombre.toLowerCase() === filtros.repuesto.toLowerCase())
+        r.repuestos.some((rp) => rp.nombre.toLowerCase() === filtros.repuesto.toLowerCase()),
       );
     }
     if (filtros.tecnico) {
       filtrados = filtrados.filter((r) =>
-        r.tecnicos.some((t) => t.toLowerCase() === filtros.tecnico.toLowerCase())
+        r.tecnicos.some((t) => t.toLowerCase() === filtros.tecnico.toLowerCase()),
       );
     }
     if (filtros.fechaDesde) {
@@ -156,11 +155,7 @@ const BusquedaReportes: React.FC<BusquedaReportesProps> = ({
             onKeyDown={handleKeyDown}
           />
         </div>
-        <button
-          type="button"
-          className="busqueda-btn-buscar"
-          onClick={realizarBusqueda}
-        >
+        <button type="button" className="busqueda-btn-buscar" onClick={realizarBusqueda}>
           <Search size={18} />
           Buscar
         </button>

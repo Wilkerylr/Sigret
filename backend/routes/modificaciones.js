@@ -54,9 +54,7 @@ function formatearModificacion(mod) {
     reporteId: reporte?.id || mod.reporte_modificado,
     numeroReporte,
     accion: inferirAccion(mod.descripcion_modificacion),
-    usuario: usuario
-      ? `${usuario.nombre_usuario} ${usuario.apellido_usuario}`
-      : 'Sistema',
+    usuario: usuario ? `${usuario.nombre_usuario} ${usuario.apellido_usuario}` : 'Sistema',
     fecha: mod.fecha_modificacion,
     descripcion: mod.descripcion_modificacion,
   };
@@ -96,11 +94,7 @@ function inferirAccion(descripcion) {
  */
 router.get('/', verificarToken, verificarPermiso('view-gestion-registros'), async (req, res) => {
   try {
-    const {
-      numero, accion, usuario,
-      desde, hasta,
-      pagina = 1, items = 15,
-    } = req.query;
+    const { numero, accion, usuario, desde, hasta, pagina = 1, items = 15 } = req.query;
 
     const paginaNum = Math.max(1, Number(pagina));
     const itemsNum = Math.min(50, Math.max(1, Number(items)));
@@ -141,7 +135,7 @@ router.get('/', verificarToken, verificarPermiso('view-gestion-registros'), asyn
         .select('id')
         .or(
           `nombre_usuario.ilike.${escapeFiltroPostgrest(patronUsuario)},` +
-          `apellido_usuario.ilike.${escapeFiltroPostgrest(patronUsuario)}`
+            `apellido_usuario.ilike.${escapeFiltroPostgrest(patronUsuario)}`,
         );
       const idsUsuarios = (usuariosCoincidentes || []).map((x) => x.id);
       if (idsUsuarios.length === 0) {
@@ -171,11 +165,11 @@ router.get('/', verificarToken, verificarPermiso('view-gestion-registros'), asyn
     const accionFiltro = accion && accion.trim() ? accion.trim() : null;
     if (accionFiltro === 'creacion') {
       query = query.or(
-        'descripcion_modificacion.ilike.%creó%,descripcion_modificacion.ilike.%creado%,descripcion_modificacion.ilike.%creación%'
+        'descripcion_modificacion.ilike.%creó%,descripcion_modificacion.ilike.%creado%,descripcion_modificacion.ilike.%creación%',
       );
     } else if (accionFiltro === 'eliminacion') {
       query = query.or(
-        'descripcion_modificacion.ilike.%elimin%,descripcion_modificacion.ilike.%borrado%'
+        'descripcion_modificacion.ilike.%elimin%,descripcion_modificacion.ilike.%borrado%',
       );
     } else if (accionFiltro === 'edicion') {
       // Edición = no es creación ni eliminación
@@ -225,31 +219,36 @@ router.get('/', verificarToken, verificarPermiso('view-gestion-registros'), asyn
  *
  * Obtiene todas las modificaciones de un reporte específico.
  */
-router.get('/reporte/:id', verificarToken, verificarPermiso('view-gestion-registros'), async (req, res) => {
-  try {
-    const reporteId = Number(req.params.id);
+router.get(
+  '/reporte/:id',
+  verificarToken,
+  verificarPermiso('view-gestion-registros'),
+  async (req, res) => {
+    try {
+      const reporteId = Number(req.params.id);
 
-    if (isNaN(reporteId)) {
-      return res.status(400).json({ error: 'El ID del reporte debe ser un número válido' });
+      if (isNaN(reporteId)) {
+        return res.status(400).json({ error: 'El ID del reporte debe ser un número válido' });
+      }
+
+      const { data, error } = await supabase
+        .from('modificaciones_reportes')
+        .select(SELECT_CON_JOINS)
+        .eq('reporte_modificado', reporteId)
+        .order('fecha_modificacion', { ascending: false })
+        .order('id', { ascending: false });
+
+      if (error) {
+        logger.error('[MODIFICACIONES] Error al obtener historial del reporte:', error.message);
+        return res.status(500).json({ error: 'Error al obtener el historial del reporte' });
+      }
+
+      res.json((data || []).map(formatearModificacion));
+    } catch (error) {
+      logger.error('[MODIFICACIONES] Error inesperado en GET /reporte/:id:', error);
+      res.status(500).json({ error: 'Error interno del servidor' });
     }
-
-    const { data, error } = await supabase
-      .from('modificaciones_reportes')
-      .select(SELECT_CON_JOINS)
-      .eq('reporte_modificado', reporteId)
-      .order('fecha_modificacion', { ascending: false })
-      .order('id', { ascending: false });
-
-    if (error) {
-      logger.error('[MODIFICACIONES] Error al obtener historial del reporte:', error.message);
-      return res.status(500).json({ error: 'Error al obtener el historial del reporte' });
-    }
-
-    res.json((data || []).map(formatearModificacion));
-  } catch (error) {
-    logger.error('[MODIFICACIONES] Error inesperado en GET /reporte/:id:', error);
-    res.status(500).json({ error: 'Error interno del servidor' });
-  }
-});
+  },
+);
 
 module.exports = router;

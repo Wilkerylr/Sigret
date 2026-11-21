@@ -1,21 +1,21 @@
 import { logError } from '@/lib/logger';
-import React, { useCallback, useEffect, useState } from "react";
-import BusquedaReportes from "../componentes/busqueda_reportes/Busqueda_reportes";
-import apiClient from "@/api/client";
-import { ENDPOINTS } from "@/api/endpoints";
-import type { ReporteApi, ReporteResumen } from "@/types";
-import { mapearReporteApi } from "@/utils/reporteMapper";
-import { mensajeDeError } from "@/utils/errorMessage";
-import "../componentes/Global.css";
+import React, { useCallback, useEffect, useState } from 'react';
+import BusquedaReportes from '../componentes/busqueda_reportes/Busqueda_reportes';
+import apiClient from '@/api/client';
+import { ENDPOINTS } from '@/api/endpoints';
+import type { ReporteApi, ReporteResumen } from '@/types';
+import { mapearReporteApi } from '@/utils/reporteMapper';
+import { mensajeDeError } from '@/utils/errorMessage';
+import '../componentes/Global.css';
 
 const BusquedaReportesPage: React.FC = () => {
   const [reportes, setReportes] = useState<ReporteResumen[]>([]);
   const [cargando, setCargando] = useState(true);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
 
   const cargarTodos = useCallback(async () => {
     setCargando(true);
-    setError("");
+    setError('');
     try {
       const todos: ReporteApi[] = [];
       let pagina = 1;
@@ -35,8 +35,8 @@ const BusquedaReportesPage: React.FC = () => {
 
       setReportes(todos.map(mapearReporteApi));
     } catch (e: unknown) {
-      logError("[BUSQUEDA] Error al cargar reportes:", e);
-      setError(mensajeDeError(e, "Error al cargar los reportes"));
+      logError('[BUSQUEDA] Error al cargar reportes:', e);
+      setError(mensajeDeError(e, 'Error al cargar los reportes'));
     } finally {
       setCargando(false);
     }
@@ -64,9 +64,7 @@ const BusquedaReportesPage: React.FC = () => {
 
   return (
     <div>
-      <BusquedaReportes
-        datosIniciales={reportes}
-      />
+      <BusquedaReportes datosIniciales={reportes} />
     </div>
   );
 };

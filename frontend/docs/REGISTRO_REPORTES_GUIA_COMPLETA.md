@@ -59,13 +59,13 @@ form_registro_reportes.tsx  ← Componente principal (orquesta todo)
 
 ### Principio clave: "Cada archivo hace una sola cosa"
 
-| Archivo | Responsabilidad |
-|---------|----------------|
-| `form_registro_reportes.tsx` | Unir todas las piezas y renderizar el formulario completo |
-| `hooks/useFormReporte.ts` | Manejar todo el estado del formulario (lo que el usuario escribe) |
-| `constants/opciones.ts` | Proveer las listas de opciones para selects y radios |
-| `utils/validaciones.ts` | Validar que los datos ingresados sean correctos |
-| `types/index.ts` | Definir las formas de los datos (interfaces TypeScript) |
+| Archivo                      | Responsabilidad                                                   |
+| ---------------------------- | ----------------------------------------------------------------- |
+| `form_registro_reportes.tsx` | Unir todas las piezas y renderizar el formulario completo         |
+| `hooks/useFormReporte.ts`    | Manejar todo el estado del formulario (lo que el usuario escribe) |
+| `constants/opciones.ts`      | Proveer las listas de opciones para selects y radios              |
+| `utils/validaciones.ts`      | Validar que los datos ingresados sean correctos                   |
+| `types/index.ts`             | Definir las formas de los datos (interfaces TypeScript)           |
 
 ---
 
@@ -118,31 +118,31 @@ Esto significa que todos los colores, sombras y bordes del formulario hacen refe
 
 ### 🎨 Variables globales que usa el formulario
 
-| Variable | Valor | ¿Para qué se usa en el formulario? |
-|----------|-------|------------------------------------|
-| `--color-fondo-oscuro` | `#021F54` | Fondo de botones principales, color de textos importantes |
-| `--color-texto-claro` | `#FFFFFF` | Texto de botones sobre fondo oscuro |
-| `--color-fondo-card` | `#ffffff` | Fondo de las tarjetas (columnas del formulario) |
-| `--color-borde-claro` | `#e5e7eb` | Bordes de tarjetas, tablas y grupos |
-| `--color-input-fondo` | `#f9fafb` | Fondo de inputs, selects y textareas |
-| `--color-input-borde` | `#d1d5db` | Borde de inputs y selects |
-| `--color-input-focus-sombra` | `rgba(2, 31, 84, 0.12)` | Sombra de enfoque al hacer clic en inputs |
-| `--color-texto-secundario` | `#374151` | Texto de etiquetas de radio, botón cancelar |
-| `--color-fondo-tabla-head` | `#f3f4f6` | Fondo de cabeceras de tabla |
-| `--color-boton-hover` | `#034088` | Color al pasar el mouse sobre botones principales |
-| `--color-boton-secundario-fondo` | `#e5e7eb` | Fondo de botones "New" |
-| `--color-boton-secundario-texto` | `#374151` | Texto de botones "New" |
-| `--color-error` | `#e74c3c` | Asterisco de campos requeridos, bordes inválidos |
-| `--color-error-fondo` | `#fee2e2` | Fondo del botón eliminar (✕) |
-| `--color-error-fondo-hover` | `#fecaca` | Fondo del botón eliminar al pasar el mouse |
-| `--color-error-texto` | `#991b1b` | Color del icono ✕ |
-| `--color-error-borde` | `#fca5a5` | Borde del botón ✕ |
-| `--color-error-sombra` | `rgba(231, 76, 60, 0.2)` | Sombra de inputs inválidos al enfocar |
-| `--color-sombra-card` | `rgba(0, 0, 0, 0.08)` | Sombra de tarjetas y contenedor de botones |
-| `--color-sombra-hover` | `rgba(0, 0, 0, 0.15)` | Sombra de botones al pasar el mouse |
-| `--color-sombra-boton` | `rgba(0, 0, 0, 0.2)` | Sombra del botón Guardar |
-| `--color-sombra-sutil` | `rgba(0, 0, 0, 0.04)` | Fondo hover de las etiquetas de radio |
-| `--border-radius2` | `10px` | Bordes redondeados en inputs, botones y tarjetas |
+| Variable                         | Valor                    | ¿Para qué se usa en el formulario?                        |
+| -------------------------------- | ------------------------ | --------------------------------------------------------- |
+| `--color-fondo-oscuro`           | `#021F54`                | Fondo de botones principales, color de textos importantes |
+| `--color-texto-claro`            | `#FFFFFF`                | Texto de botones sobre fondo oscuro                       |
+| `--color-fondo-card`             | `#ffffff`                | Fondo de las tarjetas (columnas del formulario)           |
+| `--color-borde-claro`            | `#e5e7eb`                | Bordes de tarjetas, tablas y grupos                       |
+| `--color-input-fondo`            | `#f9fafb`                | Fondo de inputs, selects y textareas                      |
+| `--color-input-borde`            | `#d1d5db`                | Borde de inputs y selects                                 |
+| `--color-input-focus-sombra`     | `rgba(2, 31, 84, 0.12)`  | Sombra de enfoque al hacer clic en inputs                 |
+| `--color-texto-secundario`       | `#374151`                | Texto de etiquetas de radio, botón cancelar               |
+| `--color-fondo-tabla-head`       | `#f3f4f6`                | Fondo de cabeceras de tabla                               |
+| `--color-boton-hover`            | `#034088`                | Color al pasar el mouse sobre botones principales         |
+| `--color-boton-secundario-fondo` | `#e5e7eb`                | Fondo de botones "New"                                    |
+| `--color-boton-secundario-texto` | `#374151`                | Texto de botones "New"                                    |
+| `--color-error`                  | `#e74c3c`                | Asterisco de campos requeridos, bordes inválidos          |
+| `--color-error-fondo`            | `#fee2e2`                | Fondo del botón eliminar (✕)                              |
+| `--color-error-fondo-hover`      | `#fecaca`                | Fondo del botón eliminar al pasar el mouse                |
+| `--color-error-texto`            | `#991b1b`                | Color del icono ✕                                         |
+| `--color-error-borde`            | `#fca5a5`                | Borde del botón ✕                                         |
+| `--color-error-sombra`           | `rgba(231, 76, 60, 0.2)` | Sombra de inputs inválidos al enfocar                     |
+| `--color-sombra-card`            | `rgba(0, 0, 0, 0.08)`    | Sombra de tarjetas y contenedor de botones                |
+| `--color-sombra-hover`           | `rgba(0, 0, 0, 0.15)`    | Sombra de botones al pasar el mouse                       |
+| `--color-sombra-boton`           | `rgba(0, 0, 0, 0.2)`     | Sombra del botón Guardar                                  |
+| `--color-sombra-sutil`           | `rgba(0, 0, 0, 0.04)`    | Fondo hover de las etiquetas de radio                     |
+| `--border-radius2`               | `10px`                   | Bordes redondeados en inputs, botones y tarjetas          |
 
 ---
 
@@ -205,11 +205,14 @@ Esto significa que todos los colores, sombras y bordes del formulario hacen refe
 **Archivo:** `sections/DatosCliente.tsx`
 
 ### ¿Qué hace?
+
 Muestra dos campos:
+
 - **Cliente**: Un `<select>` (lista desplegable) para elegir el cliente.
 - **Equipo**: Un `<input type="text">` para escribir el nombre del equipo.
 
 ### ¿Cómo funciona?
+
 ```typescript
 // Recibe 3 props (propiedades):
 interface DatosClienteProps {
@@ -240,12 +243,14 @@ interface DatosClienteProps {
 ```
 
 ### ¿Qué pasa cuando el usuario selecciona un cliente?
+
 1. El `<select>` detecta el cambio.
 2. Ejecuta `onChange` con `{ target: { name: 'cliente', value: 'cliente1' } }`.
 3. El hook `useFormReporte` actualiza `formData.cliente = 'cliente1'`.
 4. El componente se re-renderiza mostrando el cliente seleccionado.
 
 ### Datos de ejemplo (vienen de `constants/opciones.ts`):
+
 ```typescript
 export const CLIENTES = [
   { value: '', label: 'Selecciona un cliente' },
@@ -264,17 +269,20 @@ export const CLIENTES = [
 **Archivo:** `sections/DatosServicio.tsx`
 
 ### ¿Qué hace?
+
 Muestra cuatro campos de texto largos (textarea):
 
-| Campo | Obligatorio | ¿Qué se debe escribir? |
-|-------|:-----------:|------------------------|
-| **Descripción de la falla** | ✅ Sí | Lo que el cliente reportó que fallaba |
-| **Trabajo realizado** | ✅ Sí | Qué se hizo durante el servicio |
-| **Posible causa** | ❌ No | Solo si hay pruebas suficientes (circuitos quemados, etc.) |
-| **Anotaciones** | ❌ No | Voltaje de alimentación + cualquier observación adicional |
+| Campo                       | Obligatorio | ¿Qué se debe escribir?                                     |
+| --------------------------- | :---------: | ---------------------------------------------------------- |
+| **Descripción de la falla** |    ✅ Sí    | Lo que el cliente reportó que fallaba                      |
+| **Trabajo realizado**       |    ✅ Sí    | Qué se hizo durante el servicio                            |
+| **Posible causa**           |    ❌ No    | Solo si hay pruebas suficientes (circuitos quemados, etc.) |
+| **Anotaciones**             |    ❌ No    | Voltaje de alimentación + cualquier observación adicional  |
 
 ### Detalle técnico
+
 Cada campo usa el componente `CampoFormulario` con `type="textarea"`:
+
 ```typescript
 <CampoFormulario
   label="Descripción de la falla"
@@ -296,6 +304,7 @@ Cuando el usuario escribe, el `onChange` captura el texto y actualiza `formData.
 **Archivo:** `sections/RepuestosEmpleados.tsx`
 
 ### ¿Qué hace?
+
 Permite seleccionar repuestos, asignarles una cantidad y agregarlos a una lista.
 
 ### Paso a paso:
@@ -334,22 +343,23 @@ const agregarRepuesto = () => {
   // Solo agrega si hay un repuesto seleccionado Y cantidad válida
   if (formData.repuestoSeleccionado && formData.cantidad && parseInt(formData.cantidad) > 0) {
     const nuevoRepuesto: Repuesto = {
-      repuesto: formData.repuestoSeleccionado,  // Ej: "repuesto1"
-      cantidad: formData.cantidad                // Ej: "3"
+      repuesto: formData.repuestoSeleccionado, // Ej: "repuesto1"
+      cantidad: formData.cantidad, // Ej: "3"
     };
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      repuestos: [...prev.repuestos, nuevoRepuesto],  // Agrega al array
-      repuestoSeleccionado: '',                         // Limpia selección
-      cantidad: ''                                      // Limpia cantidad
+      repuestos: [...prev.repuestos, nuevoRepuesto], // Agrega al array
+      repuestoSeleccionado: '', // Limpia selección
+      cantidad: '', // Limpia cantidad
     }));
   }
 };
-
 ```
 
 ### El componente `SelectConBotones` con tipo `"conCantidad"`
+
 Cuando `tipo="conCantidad"`, el componente muestra:
+
 - Un `<select>` para elegir el repuesto.
 - Un botón "Add" para agregarlo.
 - Un botón "New" (para crear nuevo repuesto, funcionalidad futura).
@@ -357,15 +367,18 @@ Cuando `tipo="conCantidad"`, el componente muestra:
 - Una tabla con columnas: **Repuesto** | **Cantidad** | **Acciones**
 
 ### Estructura del dato `Repuesto` (definido en `types/index.ts`):
+
 ```typescript
 export interface Repuesto {
-  repuesto: string;   // El valor del repuesto seleccionado
-  cantidad: string;   // La cantidad (se guarda como string por el input)
+  repuesto: string; // El valor del repuesto seleccionado
+  cantidad: string; // La cantidad (se guarda como string por el input)
 }
 ```
 
 ### IMPORTANTE sobre `handleNumericInput`
+
 Para la cantidad se usa una función especial `handleNumericInput` que:
+
 - Solo permite números positivos (enteros o decimales).
 - Usa una expresión regular: `/^\d*\.?\d*$/` (solo dígitos y un punto decimal).
 - No permite números negativos.
@@ -377,6 +390,7 @@ Para la cantidad se usa una función especial `handleNumericInput` que:
 **Archivo:** `sections/DeclaracionRadio.tsx`
 
 ### ¿Qué hace?
+
 Muestra 4 opciones de radio button para declarar el estado final del equipo:
 
 ```typescript
@@ -389,6 +403,7 @@ export const DECLARACIONES = [
 ```
 
 ### Funcionamiento:
+
 - Solo se puede seleccionar una opción (radio button).
 - Es un campo **obligatorio** para poder guardar.
 - Se renderiza mediante el componente `GrupoRadio`.
@@ -404,9 +419,11 @@ export const DECLARACIONES = [
 ```
 
 ### ¿Cómo se comporta un radio button?
+
 Cuando el usuario selecciona "Operativo", el estado se actualiza a:
+
 ```typescript
-formData.declaracion = 'operativo'
+formData.declaracion = 'operativo';
 ```
 
 ---
@@ -416,7 +433,9 @@ formData.declaracion = 'operativo'
 **Archivo:** `sections/EtiquetasTecnicos.tsx`
 
 ### ¿Qué hace?
+
 Muestra dos secciones similares:
+
 1. **Etiquetas**: Permite seleccionar etiquetas que categorizan el servicio.
 2. **Técnicos**: Permite seleccionar los técnicos que realizaron el servicio.
 
@@ -436,39 +455,42 @@ ETIQUETAS                       TÉCNICOS
 ```
 
 ### Agregar una etiqueta (paso a paso en el código):
+
 ```typescript
 // En useFormReporte.ts
 const agregarEtiqueta = () => {
   // Solo agrega si hay una etiqueta seleccionada
   if (formData.etiquetaSeleccionada) {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      etiquetas: [...prev.etiquetas, formData.etiquetaSeleccionada],  // Agrega al array
-      etiquetaSeleccionada: ''  // Limpia la selección
+      etiquetas: [...prev.etiquetas, formData.etiquetaSeleccionada], // Agrega al array
+      etiquetaSeleccionada: '', // Limpia la selección
     }));
   }
 };
 ```
 
 ### Agregar un técnico (es idéntico al de etiquetas):
+
 ```typescript
 const agregarTecnico = () => {
   if (formData.tecnicoSeleccionado) {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
       tecnicos: [...prev.tecnicos, formData.tecnicoSeleccionado],
-      tecnicoSeleccionado: ''
+      tecnicoSeleccionado: '',
     }));
   }
 };
 ```
 
 ### Eliminar:
+
 ```typescript
 const eliminarEtiqueta = (index: number) => {
-  setFormData(prev => ({
+  setFormData((prev) => ({
     ...prev,
-    etiquetas: prev.etiquetas.filter((_, i) => i !== index)  // Filtra el elemento por su índice
+    etiquetas: prev.etiquetas.filter((_, i) => i !== index), // Filtra el elemento por su índice
   }));
 };
 ```
@@ -482,27 +504,30 @@ const eliminarEtiqueta = (index: number) => {
 **Archivo:** `sections/DatosControl.tsx`
 
 ### ¿Qué hace?
+
 Muestra los campos de control del reporte:
 
-| Campo | Tipo | Obligatorio | Descripción |
-|-------|------|:-----------:|-------------|
-| **Número del reporte** | `number` | ✅ | Identificador único del reporte |
-| **Plantilla** | `select` | ✅ | Plantilla a usar para el reporte |
-| **Fecha reporte** | `date` | ✅ | Fecha en que se crea el reporte |
-| **Fecha atención** | `date` | ✅ | Fecha en que se realizó el servicio |
-| **Hora de inicio** | `time` | ✅ | Hora de inicio del servicio |
-| **Hora de finalización** | `time` | ✅ | Hora en que terminó el servicio |
+| Campo                    | Tipo     | Obligatorio | Descripción                         |
+| ------------------------ | -------- | :---------: | ----------------------------------- |
+| **Número del reporte**   | `number` |     ✅      | Identificador único del reporte     |
+| **Plantilla**            | `select` |     ✅      | Plantilla a usar para el reporte    |
+| **Fecha reporte**        | `date`   |     ✅      | Fecha en que se crea el reporte     |
+| **Fecha atención**       | `date`   |     ✅      | Fecha en que se realizó el servicio |
+| **Hora de inicio**       | `time`   |     ✅      | Hora de inicio del servicio         |
+| **Hora de finalización** | `time`   |     ✅      | Hora en que terminó el servicio     |
 
 ### Comportamiento especial del número de reporte
+
 El campo "Número del reporte" usa `onNumberChange` en lugar de `onChange` normal:
+
 ```typescript
 const handleNumberChange = (e) => {
   const { name, value } = e.target;
   // Solo permite: vacío O números enteros >= 0
   if (value === '' || (parseInt(value) >= 0 && !isNaN(parseInt(value)))) {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      [name]: value
+      [name]: value,
     }));
   }
 };
@@ -523,18 +548,18 @@ La función `validarCamposRequeridos()` verifica que los siguientes campos tenga
 ```typescript
 const validarCamposRequeridos = () => {
   return (
-    formData.cliente &&           // Cliente seleccionado
-    formData.descripcionFalla &&  // Descripción de falla escrita
-    formData.trabajoRealizado &&  // Trabajo realizado escrito
-    formData.equipo &&            // Equipo escrito
-    formData.declaracion &&       // Declaración seleccionada
-    formData.etiquetas.length > 0 &&  // Al menos 1 etiqueta
-    formData.tecnicos.length > 0 &&   // Al menos 1 técnico
-    formData.numeroReporte &&     // Número de reporte escrito
-    formData.fechaReporte &&      // Fecha reporte seleccionada
-    formData.fechaAtencion &&     // Fecha atención seleccionada
-    formData.horaInicio &&        // Hora inicio seleccionada
-    formData.horaFinalizacion     // Hora finalización seleccionada
+    formData.cliente && // Cliente seleccionado
+    formData.descripcionFalla && // Descripción de falla escrita
+    formData.trabajoRealizado && // Trabajo realizado escrito
+    formData.equipo && // Equipo escrito
+    formData.declaracion && // Declaración seleccionada
+    formData.etiquetas.length > 0 && // Al menos 1 etiqueta
+    formData.tecnicos.length > 0 && // Al menos 1 técnico
+    formData.numeroReporte && // Número de reporte escrito
+    formData.fechaReporte && // Fecha reporte seleccionada
+    formData.fechaAtencion && // Fecha atención seleccionada
+    formData.horaInicio && // Hora inicio seleccionada
+    formData.horaFinalizacion // Hora finalización seleccionada
   );
 };
 ```
@@ -542,39 +567,51 @@ const validarCamposRequeridos = () => {
 > **⚠️ Nota:** Si esta función retorna `false`, el botón "Guardar Reporte" se **deshabilita** (no se puede hacer clic).
 
 ### Paso 2: Validar fechas
+
 ```typescript
 const validarFechas = (fechaReporte, fechaAtencion) => {
   // Si fechaAtencion es anterior a fechaReporte → ERROR
   // Ej: Si el reporte es del 10 de junio pero la atención es del 5 de junio
   if (fechaAtencion < fechaReporte) {
-    return { valido: false, mensaje: '❌ Error: La fecha de atención no puede ser anterior a la fecha del reporte' };
+    return {
+      valido: false,
+      mensaje: '❌ Error: La fecha de atención no puede ser anterior a la fecha del reporte',
+    };
   }
   return { valido: true };
 };
 ```
 
 ### Paso 3: Validar horas
+
 ```typescript
 const validarHoras = (horaInicio, horaFinalizacion) => {
   // Validación 1: La hora final no puede ser menor a la inicial
   if (horaFinalizacion < horaInicio) {
-    return { valido: false, mensaje: '❌ Error: La hora de finalización no puede ser anterior a la hora de inicio' };
+    return {
+      valido: false,
+      mensaje: '❌ Error: La hora de finalización no puede ser anterior a la hora de inicio',
+    };
   }
-  
+
   // Validación 2: La duración mínima debe ser de 15 minutos
   // Calcula la diferencia en minutos
-  const minutosInicio = horaInicio.split(':').map(Number);  // "09:30" → [9, 30]
+  const minutosInicio = horaInicio.split(':').map(Number); // "09:30" → [9, 30]
   const minutosFin = horaFinalizacion.split(':').map(Number);
-  const duracion = (minutosFin[0] * 60 + minutosFin[1]) - (minutosInicio[0] * 60 + minutosInicio[1]);
-  
+  const duracion = minutosFin[0] * 60 + minutosFin[1] - (minutosInicio[0] * 60 + minutosInicio[1]);
+
   if (duracion < 15) {
-    return { valido: true, mensaje: '⚠️ Advertencia: La duración mínima del servicio debe ser de 15 minutos' };
+    return {
+      valido: true,
+      mensaje: '⚠️ Advertencia: La duración mínima del servicio debe ser de 15 minutos',
+    };
   }
   return { valido: true };
 };
 ```
 
 ### Paso 4: Validar número de reporte
+
 ```typescript
 const validarNumeroPositivo = (valor) => {
   const num = parseFloat(valor);
@@ -586,11 +623,12 @@ const validarNumeroPositivo = (valor) => {
 ```
 
 ### Paso 5: Si todo está bien
+
 ```typescript
 // handleSubmit() en useFormReporte.ts
 if (todasLasValidacionesSonCorrectas) {
-  console.log('Formulario enviado:', formData);  // Muestra los datos en consola
-  alert('✅ Reporte guardado correctamente');    // Mensaje al usuario
+  console.log('Formulario enviado:', formData); // Muestra los datos en consola
+  alert('✅ Reporte guardado correctamente'); // Mensaje al usuario
   return true;
 }
 ```
@@ -605,27 +643,28 @@ if (todasLasValidacionesSonCorrectas) {
 
 **¿Qué hace?** Es un componente "inteligente" que renderiza diferentes tipos de campos según la prop `type`:
 
-| Prop `type` | Renderiza |
-|:-----------:|-----------|
-| `'text'` | `<input type="text">` |
-| `'number'` | `<input type="number">` |
-| `'date'` | `<input type="date">` |
-| `'time'` | `<input type="time">` |
-| `'textarea'` | `<textarea>` |
-| `'select'` | `<select>` con opciones |
+| Prop `type`  | Renderiza               |
+| :----------: | ----------------------- |
+|   `'text'`   | `<input type="text">`   |
+|  `'number'`  | `<input type="number">` |
+|   `'date'`   | `<input type="date">`   |
+|   `'time'`   | `<input type="time">`   |
+| `'textarea'` | `<textarea>`            |
+|  `'select'`  | `<select>` con opciones |
 
 **Props que recibe:**
+
 ```typescript
 interface CampoFormularioProps {
-  label: string;     // Texto que aparece arriba del campo
-  name: string;      // Nombre del campo (clave en formData)
-  value: string;     // Valor actual
-  onChange: function;// Función que se ejecuta al cambiar
+  label: string; // Texto que aparece arriba del campo
+  name: string; // Nombre del campo (clave en formData)
+  value: string; // Valor actual
+  onChange: function; // Función que se ejecuta al cambiar
   placeholder?: string;
   required?: boolean;
   type?: 'text' | 'number' | 'date' | 'time' | 'textarea' | 'select';
-  opciones?: Array<{ value: string; label: string }>;  // Solo para selects
-  min?: string | number;  // Valor mínimo (para number, date)
+  opciones?: Array<{ value: string; label: string }>; // Solo para selects
+  min?: string | number; // Valor mínimo (para number, date)
 }
 ```
 
@@ -634,10 +673,12 @@ interface CampoFormularioProps {
 **¿Qué hace?** Renderiza un `<select>` con botones "Add" y "New", y una tabla debajo que muestra los items agregados.
 
 **Tiene dos modos:**
+
 - `tipo='simple'`: Para etiquetas y técnicos (solo texto).
 - `tipo='conCantidad'`: Para repuestos (incluye columna de cantidad).
 
 **Props clave:**
+
 ```typescript
 {
   label: string;                  // Título del campo
@@ -677,9 +718,9 @@ interface GrupoRadioProps {
 
 ```typescript
 interface BotonesAccionProps {
-  onCancelar: () => void;       // Limpia el formulario
-  onGuardar: () => void;        // Ejecuta validaciones y guarda
-  deshabilitado: boolean;       // Deshabilita "Guardar" si hay campos requeridos vacíos
+  onCancelar: () => void; // Limpia el formulario
+  onGuardar: () => void; // Ejecuta validaciones y guarda
+  deshabilitado: boolean; // Deshabilita "Guardar" si hay campos requeridos vacíos
 }
 ```
 
@@ -793,6 +834,7 @@ interface BotonesAccionProps {
 ## 📝 Notas para Desarrolladores Juniors
 
 ### ¿Qué es `useState`?
+
 Es una función de React que permite almacenar datos que pueden cambiar con el tiempo. Cuando los datos cambian, React automáticamente actualiza la pantalla.
 
 ```typescript
@@ -802,23 +844,28 @@ const [formData, setFormData] = useState(estadoInicial);
 ```
 
 ### ¿Qué es el operador spread `...`?
+
 Crea una copia de un objeto o array:
+
 ```typescript
 const nuevoEstado = {
-  ...prev,                    // Copia todas las propiedades actuales
-  cliente: 'nuevo valor'      // Solo cambia esta propiedad
+  ...prev, // Copia todas las propiedades actuales
+  cliente: 'nuevo valor', // Solo cambia esta propiedad
 };
 ```
 
 ### ¿Qué es `filter`?
+
 Crea un nuevo array con los elementos que cumplan una condición:
+
 ```typescript
-[1, 2, 3, 4].filter(num => num > 2)  // Resultado: [3, 4]
+[1, 2, 3, 4].filter((num) => num > 2); // Resultado: [3, 4]
 // En el código: elimina el elemento en la posición 'index'
-repuestos.filter((_, i) => i !== index)  // Quita el elemento en 'index'
+repuestos.filter((_, i) => i !== index); // Quita el elemento en 'index'
 ```
 
 ### ¿Dónde se conecta con el backend?
+
 Actualmente **NO hay conexión con backend**. El guardado solo muestra un mensaje en pantalla y en la consola. Para conectarlo a una API, se debe modificar la función `handleSubmit()` en `useFormReporte.ts`.
 
 ---
@@ -830,6 +877,7 @@ R: Porque falta llenar algún campo obligatorio. Revisa: Cliente, Equipo, Descri
 
 **P: ¿Cómo agrego una nueva opción al select de clientes?**
 R: Ve a `constants/opciones.ts` y agrega un nuevo objeto al array `CLIENTES`:
+
 ```typescript
 { value: 'cliente4', label: 'Cliente 4' },
 ```

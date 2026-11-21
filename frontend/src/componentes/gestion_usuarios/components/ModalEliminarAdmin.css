@@ -49,7 +49,9 @@
   color: var(--color-texto-oscuro);
   background: var(--color-fondo-card);
   box-sizing: border-box;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .modal-eliminar-admin-input:focus {

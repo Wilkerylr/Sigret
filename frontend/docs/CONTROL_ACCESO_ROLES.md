@@ -8,17 +8,18 @@ Se ha implementado un sistema de control de acceso basado en roles (RBAC) que pe
 
 ## Roles y Credenciales
 
-| Rol | Usuario | Contraseña | Acceso |
-|-----|---------|------------|--------|
-| **Admin** | `admin` | `password` | Acceso total a todas las funcionalidades |
-| **Técnico** | `tecnico` | `tecnico123` | Solo Búsqueda de Reportes y Estadísticas |
-| **Administrativo** | `administrativo` | `admin123` | Registrar/Gestionar Reportes, Estadísticas y Gestión de Registros |
+| Rol                | Usuario          | Contraseña   | Acceso                                                            |
+| ------------------ | ---------------- | ------------ | ----------------------------------------------------------------- |
+| **Admin**          | `admin`          | `password`   | Acceso total a todas las funcionalidades                          |
+| **Técnico**        | `tecnico`        | `tecnico123` | Solo Búsqueda de Reportes y Estadísticas                          |
+| **Administrativo** | `administrativo` | `admin123`   | Registrar/Gestionar Reportes, Estadísticas y Gestión de Registros |
 
 ---
 
 ## Permisos por Rol
 
 ### Admin (`admin`)
+
 - ✅ Inicio (Estadísticas)
 - ✅ Registrar Reportes
 - ✅ Búsqueda de Reportes
@@ -26,6 +27,7 @@ Se ha implementado un sistema de control de acceso basado en roles (RBAC) que pe
 - ✅ Gestión de Usuarios
 
 ### Técnico (`tecnico`)
+
 - ✅ Inicio (Estadísticas)
 - ❌ Registrar Reportes
 - ✅ Búsqueda de Reportes
@@ -33,6 +35,7 @@ Se ha implementado un sistema de control de acceso basado en roles (RBAC) que pe
 - ❌ Gestión de Usuarios
 
 ### Administrativo (`administrativo`)
+
 - ✅ Inicio (Estadísticas)
 - ✅ Registrar Reportes
 - ✅ Búsqueda de Reportes
@@ -143,9 +146,10 @@ Usuario ve solo las opciones a las que tiene acceso
 ## Cómo Agregar Nuevos Roles o Cambiar Permisos
 
 ### Agregar un nuevo rol
+
 1. En `AuthContext.tsx`, agregar el rol al tipo `UserRole`:
    ```typescript
-   export type UserRole = "admin" | "tecnico" | "administrativo" | "nuevo-rol";
+   export type UserRole = 'admin' | 'tecnico' | 'administrativo' | 'nuevo-rol';
    ```
 2. Agregar el usuario en `VALID_USERS`:
    ```typescript
@@ -155,6 +159,7 @@ Usuario ve solo las opciones a las que tiene acceso
 4. Definir los permisos en `main.tsx` (componente `ProtectedRoute`)
 
 ### Cambiar permisos de un rol existente
+
 - **Sidebar**: Modificar el array `allowedRoles` del ítem en `AppSidebar.tsx`
 - **Rutas**: Modificar el array `allowedRoles` del `ProtectedRoute` en `main.tsx`
 

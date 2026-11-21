@@ -80,13 +80,14 @@ export function useGestionReportes() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filtros, paginaActual, itemsPorPagina]);
 
-  const actualizarFiltro = useCallback((
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
-  ) => {
-    const { name, value } = e.target;
-    setFiltros(prev => ({ ...prev, [name]: value }));
-    setPaginaActual(1);
-  }, []);
+  const actualizarFiltro = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+      const { name, value } = e.target;
+      setFiltros((prev) => ({ ...prev, [name]: value }));
+      setPaginaActual(1);
+    },
+    [],
+  );
 
   const limpiarFiltros = useCallback(() => {
     setFiltros({ ...FILTROS_INICIALES });

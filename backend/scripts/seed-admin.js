@@ -49,7 +49,7 @@ function leerConfiguracion() {
   }
   if (password.length < LONGITUD_MINIMA_PASSWORD) {
     errores.push(
-      `ADMIN_PASSWORD es obligatoria y debe tener al menos ${LONGITUD_MINIMA_PASSWORD} caracteres.`
+      `ADMIN_PASSWORD es obligatoria y debe tener al menos ${LONGITUD_MINIMA_PASSWORD} caracteres.`,
     );
   }
   if (!Number.isInteger(rolId) || rolId <= 0) {
@@ -79,17 +79,12 @@ async function obtenerRol(rolId) {
   }
 
   if (!rol) {
-    const { data: disponibles } = await supabase
-      .from('roles')
-      .select('id, nombre_rol')
-      .order('id');
+    const { data: disponibles } = await supabase.from('roles').select('id, nombre_rol').order('id');
 
     logger.error(`[SEED] El rol ${rolId} no existe en la tabla roles.`);
     if (disponibles?.length) {
       logger.error(
-        `[SEED] Roles disponibles: ${disponibles
-          .map((r) => `${r.id}=${r.nombre_rol}`)
-          .join(', ')}`
+        `[SEED] Roles disponibles: ${disponibles.map((r) => `${r.id}=${r.nombre_rol}`).join(', ')}`,
       );
     }
     process.exit(1);
@@ -107,7 +102,7 @@ async function asignarPermisos(usuarioId, permisos) {
       .from('permisos_adicionales')
       .upsert(
         { nombre_permiso: nombre, valor_permiso: 1 },
-        { onConflict: 'nombre_permiso', ignoreDuplicates: false }
+        { onConflict: 'nombre_permiso', ignoreDuplicates: false },
       )
       .select('id')
       .maybeSingle();
@@ -164,7 +159,7 @@ async function main() {
   if (existente) {
     if (!configuracion.resetPassword) {
       logger.info(
-        `[SEED] El usuario ${configuracion.email} ya existe (ID ${existente.id}). No se modifica.`
+        `[SEED] El usuario ${configuracion.email} ya existe (ID ${existente.id}). No se modifica.`,
       );
       logger.info('[SEED] Usa ADMIN_RESET_PASSWORD=true para restablecer su contraseña.');
       return;

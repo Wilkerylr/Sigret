@@ -20,7 +20,6 @@ const router = express.Router();
 const { supabase } = require('../db/supabase');
 const { verificarToken, requiereAdmin } = require('../middlewares/auth');
 
-
 function formatearEstado(estado) {
   return {
     id: estado.id,
@@ -253,10 +252,7 @@ router.delete('/:id', verificarToken, requiereAdmin, async (req, res) => {
       });
     }
 
-    const { error } = await supabase
-      .from('estados_equipos')
-      .delete()
-      .eq('id', estadoId);
+    const { error } = await supabase.from('estados_equipos').delete().eq('id', estadoId);
 
     if (error) {
       logger.error('[ESTADOS] Error al eliminar:', error.message);

@@ -28,9 +28,11 @@ export function useOpcionesBusqueda() {
   const etiquetas = useQuery({
     queryKey: ['opciones-busqueda', 'etiquetas'],
     queryFn: () =>
-      apiClient.get<ItemOpcion[]>('/etiquetas').then((r) =>
-        r.data.map((item) => aOpcion(item.nombre)).filter((o): o is OpcionCombobox => o !== null),
-      ),
+      apiClient
+        .get<ItemOpcion[]>('/etiquetas')
+        .then((r) =>
+          r.data.map((item) => aOpcion(item.nombre)).filter((o): o is OpcionCombobox => o !== null),
+        ),
     staleTime: 5 * 60 * 1000,
   });
 

@@ -59,7 +59,9 @@ export function crearConfigUsuarioCrear(): SeccionConfig[] {
           placeholder: 'Mínimo 6 caracteres',
           ancho: 'mitad',
           validacion: (valor: unknown) =>
-            !valor || String(valor).length < 6 ? 'La contraseña debe tener al menos 6 caracteres' : null,
+            !valor || String(valor).length < 6
+              ? 'La contraseña debe tener al menos 6 caracteres'
+              : null,
         },
       ],
     },
@@ -74,7 +76,9 @@ export function crearConfigUsuarioCrear(): SeccionConfig[] {
           placeholder: 'Ej: Juan',
           ancho: 'mitad',
           validacion: (valor: unknown) =>
-            !valor || String(valor).trim().length < 2 ? 'El nombre debe tener al menos 2 caracteres' : null,
+            !valor || String(valor).trim().length < 2
+              ? 'El nombre debe tener al menos 2 caracteres'
+              : null,
         },
         {
           nombre: 'apellido_usuario',
@@ -84,7 +88,9 @@ export function crearConfigUsuarioCrear(): SeccionConfig[] {
           placeholder: 'Ej: Pérez García',
           ancho: 'mitad',
           validacion: (valor: unknown) =>
-            !valor || String(valor).trim().length < 2 ? 'El apellido debe tener al menos 2 caracteres' : null,
+            !valor || String(valor).trim().length < 2
+              ? 'El apellido debe tener al menos 2 caracteres'
+              : null,
         },
       ],
     },
@@ -129,7 +135,9 @@ export function crearConfigUsuarioEditar(): SeccionConfig[] {
           placeholder: 'Ej: Juan',
           ancho: 'mitad',
           validacion: (valor: unknown) =>
-            !valor || String(valor).trim().length < 2 ? 'El nombre debe tener al menos 2 caracteres' : null,
+            !valor || String(valor).trim().length < 2
+              ? 'El nombre debe tener al menos 2 caracteres'
+              : null,
         },
         {
           nombre: 'apellido_usuario',
@@ -139,7 +147,9 @@ export function crearConfigUsuarioEditar(): SeccionConfig[] {
           placeholder: 'Ej: Pérez García',
           ancho: 'mitad',
           validacion: (valor: unknown) =>
-            !valor || String(valor).trim().length < 2 ? 'El apellido debe tener al menos 2 caracteres' : null,
+            !valor || String(valor).trim().length < 2
+              ? 'El apellido debe tener al menos 2 caracteres'
+              : null,
         },
         {
           nombre: 'email_usuario',
@@ -189,8 +199,23 @@ function seccionCliente(opciones: OpcionesReporteConfig, opcionalPlantilla = fal
   return {
     titulo: 'Datos del Cliente',
     campos: [
-      { nombre: 'clienteId', etiqueta: 'Cliente', tipo: 'combobox', requerido: true, opciones: opciones.clientes, placeholder: 'Buscar cliente...', ancho: 'mitad' },
-      { nombre: 'equipo', etiqueta: 'Equipo', tipo: 'texto', requerido: true, placeholder: 'Ej: Servidor HP ProLiant DL380', ancho: 'mitad' },
+      {
+        nombre: 'clienteId',
+        etiqueta: 'Cliente',
+        tipo: 'combobox',
+        requerido: true,
+        opciones: opciones.clientes,
+        placeholder: 'Buscar cliente...',
+        ancho: 'mitad',
+      },
+      {
+        nombre: 'equipo',
+        etiqueta: 'Equipo',
+        tipo: 'texto',
+        requerido: true,
+        placeholder: 'Ej: Servidor HP ProLiant DL380',
+        ancho: 'mitad',
+      },
     ],
   };
 }
@@ -199,11 +224,43 @@ function seccionServicio(): SeccionConfig {
   return {
     titulo: 'Descripción del Servicio',
     campos: [
-      { nombre: 'descripcionFalla', etiqueta: 'Descripción de la Falla', tipo: 'textarea', requerido: true, placeholder: 'Describa la falla reportada...', ancho: 'completo' },
-      { nombre: 'trabajoRealizado', etiqueta: 'Trabajo Realizado', tipo: 'textarea', requerido: true, placeholder: 'Describa el trabajo realizado...', ancho: 'completo' },
-      { nombre: 'posibleCausa', etiqueta: 'Posible Causa', tipo: 'texto', placeholder: 'Causa probable de la falla', ancho: 'mitad' },
-      { nombre: 'anotaciones', etiqueta: 'Anotaciones', tipo: 'texto', placeholder: 'Notas adicionales', ancho: 'mitad' },
-      { nombre: 'reportadoPor', etiqueta: 'Reportado Por', tipo: 'texto', placeholder: 'Persona que reportó', ancho: 'mitad' },
+      {
+        nombre: 'descripcionFalla',
+        etiqueta: 'Descripción de la Falla',
+        tipo: 'textarea',
+        requerido: true,
+        placeholder: 'Describa la falla reportada...',
+        ancho: 'completo',
+      },
+      {
+        nombre: 'trabajoRealizado',
+        etiqueta: 'Trabajo Realizado',
+        tipo: 'textarea',
+        requerido: true,
+        placeholder: 'Describa el trabajo realizado...',
+        ancho: 'completo',
+      },
+      {
+        nombre: 'posibleCausa',
+        etiqueta: 'Posible Causa',
+        tipo: 'texto',
+        placeholder: 'Causa probable de la falla',
+        ancho: 'mitad',
+      },
+      {
+        nombre: 'anotaciones',
+        etiqueta: 'Anotaciones',
+        tipo: 'texto',
+        placeholder: 'Notas adicionales',
+        ancho: 'mitad',
+      },
+      {
+        nombre: 'reportadoPor',
+        etiqueta: 'Reportado Por',
+        tipo: 'texto',
+        placeholder: 'Persona que reportó',
+        ancho: 'mitad',
+      },
     ],
   };
 }
@@ -212,8 +269,22 @@ function seccionEtiquetaTecnico(opciones: OpcionesReporteConfig): SeccionConfig 
   return {
     titulo: 'Etiqueta y Técnico',
     campos: [
-      { nombre: 'etiquetaId', etiqueta: 'Etiqueta', tipo: 'select', requerido: true, opciones: opciones.etiquetas, ancho: 'mitad' },
-      { nombre: 'tecnicoId', etiqueta: 'Técnico', tipo: 'select', requerido: true, opciones: opciones.tecnicos, ancho: 'mitad' },
+      {
+        nombre: 'etiquetaId',
+        etiqueta: 'Etiqueta',
+        tipo: 'select',
+        requerido: true,
+        opciones: opciones.etiquetas,
+        ancho: 'mitad',
+      },
+      {
+        nombre: 'tecnicoId',
+        etiqueta: 'Técnico',
+        tipo: 'select',
+        requerido: true,
+        opciones: opciones.tecnicos,
+        ancho: 'mitad',
+      },
     ],
   };
 }
@@ -222,8 +293,21 @@ function seccionDeclaracionPlantilla(opciones: OpcionesReporteConfig): SeccionCo
   return {
     titulo: 'Declaración y Plantilla',
     campos: [
-      { nombre: 'estadoId', etiqueta: 'Declaración', tipo: 'select', requerido: true, opciones: opciones.estados, ancho: 'mitad' },
-      { nombre: 'plantilla', etiqueta: 'Plantilla', tipo: 'select', opciones: opciones.plantillas, ancho: 'mitad' },
+      {
+        nombre: 'estadoId',
+        etiqueta: 'Declaración',
+        tipo: 'select',
+        requerido: true,
+        opciones: opciones.estados,
+        ancho: 'mitad',
+      },
+      {
+        nombre: 'plantilla',
+        etiqueta: 'Plantilla',
+        tipo: 'select',
+        opciones: opciones.plantillas,
+        ancho: 'mitad',
+      },
     ],
   };
 }
@@ -232,11 +316,60 @@ function seccionControl(requerirNumero: boolean): SeccionConfig {
   return {
     titulo: 'Control',
     campos: [
-      { nombre: 'numeroReporte', etiqueta: 'Número de Reporte', tipo: 'texto', requerido: requerirNumero, placeholder: 'Ej: REP-001', ancho: 'tercio', validacion: (v: unknown) => v && !/^REP-\d{3}$/i.test(String(v)) ? 'Formato: REP-001' : null },
-      { nombre: 'fechaReporte', etiqueta: 'Fecha de Reporte', tipo: 'fecha', requerido: true, ancho: 'tercio' },
-      { nombre: 'fechaAtencion', etiqueta: 'Fecha de Atención', tipo: 'fecha', requerido: true, ancho: 'tercio', validacion: (v: unknown, d?: EntidadEditable) => { const vStr = String(v ?? ''); const fr = String(d?.fechaReporte ?? ''); return vStr && fr && vStr < fr ? 'La fecha de atención no puede ser anterior a la fecha de reporte' : null; }, dependeDe: ['fechaReporte'] },
-      { nombre: 'horaInicio', etiqueta: 'Hora de Inicio', tipo: 'hora', requerido: true, ancho: 'mitad' },
-      { nombre: 'horaFinalizacion', etiqueta: 'Hora de Finalización', tipo: 'hora', requerido: true, ancho: 'mitad', validacion: (v: unknown, d?: EntidadEditable) => { const vStr = String(v ?? ''); const hi = String(d?.horaInicio ?? ''); return vStr && hi && vStr <= hi ? 'La hora de finalización debe ser posterior a la de inicio' : null; }, dependeDe: ['horaInicio'] },
+      {
+        nombre: 'numeroReporte',
+        etiqueta: 'Número de Reporte',
+        tipo: 'texto',
+        requerido: requerirNumero,
+        placeholder: 'Ej: REP-001',
+        ancho: 'tercio',
+        validacion: (v: unknown) =>
+          v && !/^REP-\d{3}$/i.test(String(v)) ? 'Formato: REP-001' : null,
+      },
+      {
+        nombre: 'fechaReporte',
+        etiqueta: 'Fecha de Reporte',
+        tipo: 'fecha',
+        requerido: true,
+        ancho: 'tercio',
+      },
+      {
+        nombre: 'fechaAtencion',
+        etiqueta: 'Fecha de Atención',
+        tipo: 'fecha',
+        requerido: true,
+        ancho: 'tercio',
+        validacion: (v: unknown, d?: EntidadEditable) => {
+          const vStr = String(v ?? '');
+          const fr = String(d?.fechaReporte ?? '');
+          return vStr && fr && vStr < fr
+            ? 'La fecha de atención no puede ser anterior a la fecha de reporte'
+            : null;
+        },
+        dependeDe: ['fechaReporte'],
+      },
+      {
+        nombre: 'horaInicio',
+        etiqueta: 'Hora de Inicio',
+        tipo: 'hora',
+        requerido: true,
+        ancho: 'mitad',
+      },
+      {
+        nombre: 'horaFinalizacion',
+        etiqueta: 'Hora de Finalización',
+        tipo: 'hora',
+        requerido: true,
+        ancho: 'mitad',
+        validacion: (v: unknown, d?: EntidadEditable) => {
+          const vStr = String(v ?? '');
+          const hi = String(d?.horaInicio ?? '');
+          return vStr && hi && vStr <= hi
+            ? 'La hora de finalización debe ser posterior a la de inicio'
+            : null;
+        },
+        dependeDe: ['horaInicio'],
+      },
     ],
   };
 }
@@ -267,7 +400,7 @@ export function crearConfigReporteEdicion(opciones: OpcionesReporteConfig): Secc
           validacion: (valor: unknown) => {
             if (!Array.isArray(valor)) return null;
             const invalido = (valor as RepuestoEditable[]).some(
-              (it) => !it?.id || Number(it.cantidad) < 1
+              (it) => !it?.id || Number(it.cantidad) < 1,
             );
             return invalido ? 'Cada repuesto debe tener una cantidad mayor o igual a 1' : null;
           },
@@ -306,21 +439,76 @@ export function crearConfigPlantilla(opciones: OpcionesReporteConfig): SeccionCo
     {
       titulo: 'Información General',
       campos: [
-        { nombre: 'nombre', etiqueta: 'Nombre de la Plantilla', tipo: 'texto', requerido: true, placeholder: 'Ej: Mantenimiento preventivo', ancho: 'completo' },
-        { nombre: 'descripcion', etiqueta: 'Descripción', tipo: 'textarea', placeholder: 'Descripción de la plantilla', ancho: 'completo' },
+        {
+          nombre: 'nombre',
+          etiqueta: 'Nombre de la Plantilla',
+          tipo: 'texto',
+          requerido: true,
+          placeholder: 'Ej: Mantenimiento preventivo',
+          ancho: 'completo',
+        },
+        {
+          nombre: 'descripcion',
+          etiqueta: 'Descripción',
+          tipo: 'textarea',
+          placeholder: 'Descripción de la plantilla',
+          ancho: 'completo',
+        },
       ],
     },
     {
       titulo: 'Valores Predefinidos del Reporte',
       className: 'edicion-seccion--valores',
       campos: [
-        { nombre: 'equipo', etiqueta: 'Equipo', tipo: 'texto', placeholder: 'Ej: Servidor HP ProLiant DL380', ancho: 'completo' },
-        { nombre: 'descripcionFalla', etiqueta: 'Descripción de la Falla', tipo: 'textarea', placeholder: 'Texto predefinido para la descripción de la falla...', ancho: 'completo' },
-        { nombre: 'trabajoRealizado', etiqueta: 'Trabajo Realizado', tipo: 'textarea', placeholder: 'Texto predefinido para el trabajo realizado...', ancho: 'completo' },
-        { nombre: 'posibleCausa', etiqueta: 'Posible Causa', tipo: 'texto', placeholder: 'Causa probable predefinida', ancho: 'mitad' },
-        { nombre: 'anotaciones', etiqueta: 'Anotaciones', tipo: 'textarea', placeholder: 'Anotaciones predefinidas', ancho: 'completo' },
-        { nombre: 'estadoId', etiqueta: 'Estado / Declaración', tipo: 'select', opciones: opciones.estados, ancho: 'mitad' },
-        { nombre: 'etiquetaId', etiqueta: 'Etiqueta', tipo: 'select', opciones: opciones.etiquetas, ancho: 'mitad' },
+        {
+          nombre: 'equipo',
+          etiqueta: 'Equipo',
+          tipo: 'texto',
+          placeholder: 'Ej: Servidor HP ProLiant DL380',
+          ancho: 'completo',
+        },
+        {
+          nombre: 'descripcionFalla',
+          etiqueta: 'Descripción de la Falla',
+          tipo: 'textarea',
+          placeholder: 'Texto predefinido para la descripción de la falla...',
+          ancho: 'completo',
+        },
+        {
+          nombre: 'trabajoRealizado',
+          etiqueta: 'Trabajo Realizado',
+          tipo: 'textarea',
+          placeholder: 'Texto predefinido para el trabajo realizado...',
+          ancho: 'completo',
+        },
+        {
+          nombre: 'posibleCausa',
+          etiqueta: 'Posible Causa',
+          tipo: 'texto',
+          placeholder: 'Causa probable predefinida',
+          ancho: 'mitad',
+        },
+        {
+          nombre: 'anotaciones',
+          etiqueta: 'Anotaciones',
+          tipo: 'textarea',
+          placeholder: 'Anotaciones predefinidas',
+          ancho: 'completo',
+        },
+        {
+          nombre: 'estadoId',
+          etiqueta: 'Estado / Declaración',
+          tipo: 'select',
+          opciones: opciones.estados,
+          ancho: 'mitad',
+        },
+        {
+          nombre: 'etiquetaId',
+          etiqueta: 'Etiqueta',
+          tipo: 'select',
+          opciones: opciones.etiquetas,
+          ancho: 'mitad',
+        },
       ],
     },
   ];
@@ -331,7 +519,14 @@ export const CONFIG_CLIENTE: SeccionConfig[] = [
   {
     titulo: 'Datos del Cliente',
     campos: [
-      { nombre: 'nombre', etiqueta: 'Nombre del Cliente', tipo: 'texto', requerido: true, placeholder: 'Nombre o Razón Social', ancho: 'completo' },
+      {
+        nombre: 'nombre',
+        etiqueta: 'Nombre del Cliente',
+        tipo: 'texto',
+        requerido: true,
+        placeholder: 'Nombre o Razón Social',
+        ancho: 'completo',
+      },
       {
         nombre: 'rif',
         etiqueta: 'RIF',
@@ -362,15 +557,33 @@ export const CONFIG_CLIENTE: SeccionConfig[] = [
         ancho: 'mitad',
         validacion: (valor: unknown) => {
           if (!valor || String(valor).trim() === '') return null;
-          const limpio = String(valor).trim().replace(/[\s().-]/g, '');
+          const limpio = String(valor)
+            .trim()
+            .replace(/[\s().-]/g, '');
           if (!/^\+?\d{7,15}$/.test(limpio)) {
             return 'Teléfono inválido. Use formato: +58 412-1234567 o 0412-1234567 (7 a 15 dígitos)';
           }
           return null;
         },
       },
-      { nombre: 'direccion', etiqueta: 'Dirección', tipo: 'textarea', placeholder: 'Dirección completa', ancho: 'completo' },
-      { nombre: 'email', etiqueta: 'Correo Electrónico', tipo: 'texto', placeholder: 'cliente@ejemplo.com', ancho: 'mitad', validacion: (valor: unknown) => valor && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(valor)) ? 'Correo electrónico inválido' : null },
+      {
+        nombre: 'direccion',
+        etiqueta: 'Dirección',
+        tipo: 'textarea',
+        placeholder: 'Dirección completa',
+        ancho: 'completo',
+      },
+      {
+        nombre: 'email',
+        etiqueta: 'Correo Electrónico',
+        tipo: 'texto',
+        placeholder: 'cliente@ejemplo.com',
+        ancho: 'mitad',
+        validacion: (valor: unknown) =>
+          valor && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(valor))
+            ? 'Correo electrónico inválido'
+            : null,
+      },
     ],
   },
 ];
@@ -380,9 +593,28 @@ export const CONFIG_TECNICO: SeccionConfig[] = [
   {
     titulo: 'Datos del Técnico',
     campos: [
-      { nombre: 'nombre', etiqueta: 'Nombre', tipo: 'texto', requerido: true, placeholder: 'Nombre completo', ancho: 'completo' },
-      { nombre: 'especialidad', etiqueta: 'Especialidad', tipo: 'texto', placeholder: 'Ej: Electrónica, Redes', ancho: 'mitad' },
-      { nombre: 'telefono', etiqueta: 'Teléfono', tipo: 'texto', placeholder: '+58 412-1234567', ancho: 'mitad' },
+      {
+        nombre: 'nombre',
+        etiqueta: 'Nombre',
+        tipo: 'texto',
+        requerido: true,
+        placeholder: 'Nombre completo',
+        ancho: 'completo',
+      },
+      {
+        nombre: 'especialidad',
+        etiqueta: 'Especialidad',
+        tipo: 'texto',
+        placeholder: 'Ej: Electrónica, Redes',
+        ancho: 'mitad',
+      },
+      {
+        nombre: 'telefono',
+        etiqueta: 'Teléfono',
+        tipo: 'texto',
+        placeholder: '+58 412-1234567',
+        ancho: 'mitad',
+      },
     ],
   },
 ];
@@ -392,9 +624,28 @@ export const CONFIG_ETIQUETA: SeccionConfig[] = [
   {
     titulo: 'Datos de la Etiqueta',
     campos: [
-      { nombre: 'nombre', etiqueta: 'Nombre de la Etiqueta', tipo: 'texto', requerido: true, placeholder: 'Ej: Mantenimiento preventivo', ancho: 'completo' },
-      { nombre: 'color', etiqueta: 'Color', tipo: 'texto', placeholder: 'Ej: #3b82f6', ancho: 'mitad' },
-      { nombre: 'descripcion', etiqueta: 'Descripción', tipo: 'textarea', placeholder: 'Descripción opcional', ancho: 'completo' },
+      {
+        nombre: 'nombre',
+        etiqueta: 'Nombre de la Etiqueta',
+        tipo: 'texto',
+        requerido: true,
+        placeholder: 'Ej: Mantenimiento preventivo',
+        ancho: 'completo',
+      },
+      {
+        nombre: 'color',
+        etiqueta: 'Color',
+        tipo: 'texto',
+        placeholder: 'Ej: #3b82f6',
+        ancho: 'mitad',
+      },
+      {
+        nombre: 'descripcion',
+        etiqueta: 'Descripción',
+        tipo: 'textarea',
+        placeholder: 'Descripción opcional',
+        ancho: 'completo',
+      },
     ],
   },
 ];

@@ -1,7 +1,7 @@
-import { Navigate, useLocation } from "react-router-dom";
-import { useAuthContext } from "@/context/AuthContext";
-import type { UserRole, Permission } from "@/types";
-import type { ReactNode } from "react";
+import { Navigate, useLocation } from 'react-router-dom';
+import { useAuthContext } from '@/context/AuthContext';
+import type { UserRole, Permission } from '@/types';
+import type { ReactNode } from 'react';
 
 interface ProtectedRouteProps {
   allowedRoles?: UserRole[];
@@ -20,15 +20,9 @@ export function ProtectedRoute({
   requireAllPermissions = true,
   children,
 }: ProtectedRouteProps) {
-  const {
-    user,
-    hasAccess,
-    hasPermission,
-    hasAnyPermission,
-    primerLogin,
-  } = useAuthContext();
+  const { user, hasAccess, hasPermission, hasAnyPermission, primerLogin } = useAuthContext();
   const location = useLocation();
-  const enPrimerLogin = location.pathname === "/primer-login";
+  const enPrimerLogin = location.pathname === '/primer-login';
 
   if (!user) {
     return <Navigate to="/" replace />;

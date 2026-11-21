@@ -39,14 +39,11 @@ export function useGestionEtiquetas() {
 
   useEffect(() => {
     cargarEtiquetas();
-     
   }, []);
 
-  const actualizarFiltro = useCallback((
-    e: React.ChangeEvent<HTMLInputElement>
-  ) => {
+  const actualizarFiltro = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setFiltros(prev => ({ ...prev, [name]: value }));
+    setFiltros((prev) => ({ ...prev, [name]: value }));
   }, []);
 
   const limpiarFiltros = useCallback(() => {
@@ -56,7 +53,7 @@ export function useGestionEtiquetas() {
   const etiquetasFiltradas = useMemo(() => {
     if (!filtros.nombre.trim()) return etiquetas;
     const term = filtros.nombre.toLowerCase().trim();
-    return etiquetas.filter(e => e.nombre.toLowerCase().includes(term));
+    return etiquetas.filter((e) => e.nombre.toLowerCase().includes(term));
   }, [etiquetas, filtros]);
 
   const iniciarEdicion = useCallback((etiqueta: Etiqueta) => {

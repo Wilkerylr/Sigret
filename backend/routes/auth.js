@@ -1,7 +1,7 @@
 /**
  * Rutas para el módulo de Autenticación
  * Login, Logout, Perfil y Cambio de contraseña
- * 
+ *
  * Endpoints:
  *   POST   /api/auth/login              → Iniciar sesión (email + contraseña → JWT)
  *   POST   /api/auth/logout             → Cerrar sesión
@@ -52,7 +52,7 @@ function generarToken(usuario, permisos) {
       permisos: permisos.map((p) => p.nombre),
     },
     JWT_SECRET,
-    { expiresIn: JWT_EXPIRES_IN }
+    { expiresIn: JWT_EXPIRES_IN },
   );
 }
 
@@ -65,7 +65,8 @@ function generarToken(usuario, permisos) {
 async function obtenerUsuarioConPermisos(usuarioId) {
   const { data: usuario, error } = await supabase
     .from('usuarios')
-    .select(`
+    .select(
+      `
       id,
       nombre_usuario,
       apellido_usuario,
@@ -76,7 +77,8 @@ async function obtenerUsuarioConPermisos(usuarioId) {
         id,
         nombre_rol
       )
-    `)
+    `,
+    )
     .eq('id', usuarioId)
     .eq('is_delete', false)
     .single();
@@ -87,14 +89,16 @@ async function obtenerUsuarioConPermisos(usuarioId) {
 
   const { data: permisosData } = await supabase
     .from('permisos_usuarios')
-    .select(`
+    .select(
+      `
       permiso_usuario,
       permisos_adicionales!inner (
         id,
         nombre_permiso,
         valor_permiso
       )
-    `)
+    `,
+    )
     .eq('usuario_permiso', usuarioId);
 
   const permisos = (permisosData || []).map((p) => ({
@@ -127,16 +131,16 @@ function formatearUsuarioAuth(usuario, permisos) {
 
 /**
  * POST /api/auth/login
- * 
+ *
  * Inicia sesión con email y contraseña.
  * Devuelve un token JWT válido por 8 horas y los datos del usuario.
- * 
+ *
  * --- Request Body (JSON) ---
  * {
  *   "email_usuario": "admin@email.com",
  *   "contraseña": "password123"
  * }
- * 
+ *
  * --- Códigos de Respuesta ---
  *   200 - Login exitoso (token + datos del usuario)
  *   400 - Error de validación
@@ -158,7 +162,8 @@ router.post('/login', async (req, res) => {
     // Buscar usuario por email o nombre de usuario (activo)
     let query = supabase
       .from('usuarios')
-      .select(`
+      .select(
+        `
         id,
         nombre_usuario,
         apellido_usuario,
@@ -170,7 +175,8 @@ router.post('/login', async (req, res) => {
           id,
           nombre_rol
         )
-      `)
+      `,
+      )
       .eq('is_delete', false);
 
     // Si contiene @ busca por email, sino por nombre_usuario
@@ -205,17 +211,19 @@ router.post('/login', async (req, res) => {
     // Obtener permisos del usuario
     const { data: permisosData } = await supabase
       .from('permisos_usuarios')
-      .select(`
+      .select(
+        `
         permiso_usuario,
         permisos_adicionales!inner (
           id,
           nombre_permiso,
           valor_permiso
         )
-      `)
+      `,
+      )
       .eq('usuario_permiso', usuario.id);
 
-    const permisos = (permisosData || []).map(p => ({
+    const permisos = (permisosData || []).map((p) => ({
       id: p.permisos_adicionales.id,
       nombre: p.permisos_adicionales.nombre_permiso,
       valor: p.permisos_adicionales.valor_permiso,
@@ -257,7 +265,7 @@ router.post('/login', async (req, res) => {
 
 /**
  * POST /api/auth/logout
- * 
+ *
  * Cierra la sesión del usuario.
  * En una app con JWT, el logout se maneja del lado del cliente
  * eliminando el token. Este endpoint puede usarse para invalidar
@@ -269,7 +277,7 @@ router.post('/logout', verificarToken, (req, res) => {
 
 /**
  * GET /api/auth/perfil
- * 
+ *
  * Obtiene el perfil completo del usuario autenticado.
  * Requiere token JWT en el header Authorization.
  */
@@ -279,7 +287,8 @@ router.get('/perfil', verificarToken, async (req, res) => {
 
     const { data: usuario, error } = await supabase
       .from('usuarios')
-      .select(`
+      .select(
+        `
         id,
         nombre_usuario,
         apellido_usuario,
@@ -290,7 +299,8 @@ router.get('/perfil', verificarToken, async (req, res) => {
           id,
           nombre_rol
         )
-      `)
+      `,
+      )
       .eq('id', usuarioId)
       .single();
 
@@ -301,17 +311,19 @@ router.get('/perfil', verificarToken, async (req, res) => {
     // Obtener permisos
     const { data: permisosData } = await supabase
       .from('permisos_usuarios')
-      .select(`
+      .select(
+        `
         permiso_usuario,
         permisos_adicionales!inner (
           id,
           nombre_permiso,
           valor_permiso
         )
-      `)
+      `,
+      )
       .eq('usuario_permiso', usuarioId);
 
-    const permisos = (permisosData || []).map(p => p.permisos_adicionales);
+    const permisos = (permisosData || []).map((p) => p.permisos_adicionales);
 
     res.json({
       id: usuario.id,
@@ -322,7 +334,7 @@ router.get('/perfil', verificarToken, async (req, res) => {
         id: usuario.rol_usuario,
         nombre: usuario.roles?.nombre_rol || null,
       },
-      permisos: permisos.map(p => ({
+      permisos: permisos.map((p) => ({
         id: p.id,
         nombre: p.nombre_permiso,
         valor: p.valor_permiso,
@@ -336,7 +348,7 @@ router.get('/perfil', verificarToken, async (req, res) => {
 
 /**
  * PUT /api/auth/cambiar-contraseña
- * 
+ *
  * Cambia la contraseña del usuario autenticado.
  * Requiere la contraseña actual y la nueva contraseña.
  */
@@ -350,7 +362,9 @@ router.put('/cambiar-password', verificarToken, async (req, res) => {
     }
 
     if (nueva_contraseña.length < 6) {
-      return res.status(400).json({ error: 'La nueva contraseña debe tener al menos 6 caracteres' });
+      return res
+        .status(400)
+        .json({ error: 'La nueva contraseña debe tener al menos 6 caracteres' });
     }
 
     if (!contraseña_actual) {
@@ -408,7 +422,9 @@ router.put('/cambiar-password-primer-login', verificarToken, async (req, res) =>
     const usuarioId = req.usuario.id;
 
     if (!nueva_contraseña || typeof nueva_contraseña !== 'string' || nueva_contraseña.length < 6) {
-      return res.status(400).json({ error: 'La nueva contraseña es obligatoria y debe tener al menos 6 caracteres' });
+      return res
+        .status(400)
+        .json({ error: 'La nueva contraseña es obligatoria y debe tener al menos 6 caracteres' });
     }
 
     // Verificar que el usuario esté en su primer login (no tiene preguntas de seguridad)
@@ -418,7 +434,9 @@ router.put('/cambiar-password-primer-login', verificarToken, async (req, res) =>
       .eq('usuario_respuesta', usuarioId);
 
     if (count && count > 0) {
-      return res.status(403).json({ error: 'Este endpoint solo está disponible en el primer inicio de sesión' });
+      return res
+        .status(403)
+        .json({ error: 'Este endpoint solo está disponible en el primer inicio de sesión' });
     }
 
     // Hashear y actualizar la contraseña
@@ -455,7 +473,8 @@ router.get('/refresh-permissions', verificarToken, async (req, res) => {
     // Obtener datos actualizados del usuario
     const { data: usuario, error } = await supabase
       .from('usuarios')
-      .select(`
+      .select(
+        `
         id,
         nombre_usuario,
         apellido_usuario,
@@ -466,7 +485,8 @@ router.get('/refresh-permissions', verificarToken, async (req, res) => {
           id,
           nombre_rol
         )
-      `)
+      `,
+      )
       .eq('id', usuarioId)
       .eq('is_delete', false)
       .single();
@@ -478,17 +498,19 @@ router.get('/refresh-permissions', verificarToken, async (req, res) => {
     // Obtener permisos actualizados
     const { data: permisosData } = await supabase
       .from('permisos_usuarios')
-      .select(`
+      .select(
+        `
         permiso_usuario,
         permisos_adicionales!inner (
           id,
           nombre_permiso,
           valor_permiso
         )
-      `)
+      `,
+      )
       .eq('usuario_permiso', usuarioId);
 
-    const permisos = (permisosData || []).map(p => ({
+    const permisos = (permisosData || []).map((p) => ({
       id: p.permisos_adicionales.id,
       nombre: p.permisos_adicionales.nombre_permiso,
       valor: p.permisos_adicionales.valor_permiso,

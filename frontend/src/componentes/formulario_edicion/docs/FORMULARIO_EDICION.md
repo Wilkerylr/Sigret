@@ -33,17 +33,19 @@ const handleGuardarEdicion = async (datos: EntidadEditable): Promise<boolean> =>
 };
 
 // En el JSX:
-{reporteEditar && (
-  <FormularioEdicion
-    titulo="Reporte"
-    entidad={reporteEditar}
-    configuracion={CONFIG_REPORTE_RESUMIDO}
-    onGuardar={handleGuardarEdicion}
-    onCancelar={() => setReporteEditar(null)}
-    modo="editar"
-    modal={true}
-  />
-)}
+{
+  reporteEditar && (
+    <FormularioEdicion
+      titulo="Reporte"
+      entidad={reporteEditar}
+      configuracion={CONFIG_REPORTE_RESUMIDO}
+      onGuardar={handleGuardarEdicion}
+      onCancelar={() => setReporteEditar(null)}
+      modo="editar"
+      modal={true}
+    />
+  );
+}
 ```
 
 ### Crear un nuevo cliente (inline)
@@ -51,12 +53,12 @@ const handleGuardarEdicion = async (datos: EntidadEditable): Promise<boolean> =>
 ```tsx
 <FormularioEdicion
   titulo="Cliente"
-  entidad={{}}  // vacío para crear
+  entidad={{}} // vacío para crear
   configuracion={CONFIG_CLIENTE}
   onGuardar={handleCrearCliente}
   onCancelar={handleCancelar}
   modo="crear"
-  modal={false}  // inline, sin overlay
+  modal={false} // inline, sin overlay
 />
 ```
 
@@ -64,18 +66,18 @@ const handleGuardarEdicion = async (datos: EntidadEditable): Promise<boolean> =>
 
 ## ⚙️ Props
 
-| Prop | Tipo | Default | Descripción |
-|---|---|---|---|
-| `titulo` | `string` | requerido | Título del formulario |
-| `entidad` | `EntidadEditable` | requerido | Datos iniciales (vacío para crear) |
-| `configuracion` | `SeccionConfig[]` | requerido | Define secciones y campos |
-| `onGuardar` | `(datos) => Promise<boolean>` | requerido | Callback al guardar |
-| `onCancelar` | `() => void` | requerido | Callback al cancelar |
-| `modo` | `'crear' \| 'editar'` | `'editar'` | Modo del formulario |
-| `modal` | `boolean` | `true` | Mostrar como modal overlay |
-| `className` | `string` | `''` | Clase CSS adicional |
-| `textoGuardar` | `string` | automático | Texto personalizado del botón guardar |
-| `textocancelar` | `string` | `'Cancelar'` | Texto del botón cancelar |
+| Prop            | Tipo                          | Default      | Descripción                           |
+| --------------- | ----------------------------- | ------------ | ------------------------------------- |
+| `titulo`        | `string`                      | requerido    | Título del formulario                 |
+| `entidad`       | `EntidadEditable`             | requerido    | Datos iniciales (vacío para crear)    |
+| `configuracion` | `SeccionConfig[]`             | requerido    | Define secciones y campos             |
+| `onGuardar`     | `(datos) => Promise<boolean>` | requerido    | Callback al guardar                   |
+| `onCancelar`    | `() => void`                  | requerido    | Callback al cancelar                  |
+| `modo`          | `'crear' \| 'editar'`         | `'editar'`   | Modo del formulario                   |
+| `modal`         | `boolean`                     | `true`       | Mostrar como modal overlay            |
+| `className`     | `string`                      | `''`         | Clase CSS adicional                   |
+| `textoGuardar`  | `string`                      | automático   | Texto personalizado del botón guardar |
+| `textocancelar` | `string`                      | `'Cancelar'` | Texto del botón cancelar              |
 
 ---
 
@@ -83,41 +85,41 @@ const handleGuardarEdicion = async (datos: EntidadEditable): Promise<boolean> =>
 
 ### Tipos de campo soportados
 
-| Tipo | Descripción | Props específicas |
-|---|---|---|
-| `'texto'` | Input de texto simple | `placeholder`, `ancho` |
-| `'textarea'` | Área de texto multilínea | `placeholder`, `ancho` |
-| `'numero'` | Input numérico | `min`, `max`, `ancho` |
-| `'fecha'` | Selector de fecha | `min`, `max`, `ancho` |
-| `'hora'` | Selector de hora | `ancho` |
-| `'select'` | Select desplegable | `opciones`, `ancho` |
-| `'combobox'` | Selector con búsqueda | `opciones`, `placeholder`, `ancho` |
-| `'radio'` | Grupo de radio buttons | `opciones`, `ancho` |
-| `'lista-items'` | Selector + tags (arrays) | `opciones`, `requerido`, `ancho` |
+| Tipo            | Descripción              | Props específicas                  |
+| --------------- | ------------------------ | ---------------------------------- |
+| `'texto'`       | Input de texto simple    | `placeholder`, `ancho`             |
+| `'textarea'`    | Área de texto multilínea | `placeholder`, `ancho`             |
+| `'numero'`      | Input numérico           | `min`, `max`, `ancho`              |
+| `'fecha'`       | Selector de fecha        | `min`, `max`, `ancho`              |
+| `'hora'`        | Selector de hora         | `ancho`                            |
+| `'select'`      | Select desplegable       | `opciones`, `ancho`                |
+| `'combobox'`    | Selector con búsqueda    | `opciones`, `placeholder`, `ancho` |
+| `'radio'`       | Grupo de radio buttons   | `opciones`, `ancho`                |
+| `'lista-items'` | Selector + tags (arrays) | `opciones`, `requerido`, `ancho`   |
 
 ### Estructura de configuración
 
 ```typescript
 interface CampoConfig {
-  nombre: string;           // Nombre del campo en la entidad
-  etiqueta: string;         // Label visible
-  tipo: TipoCampo;          // Tipo de campo
-  requerido?: boolean;      // Campo obligatorio
-  opciones?: Array<{ value: string; label: string }>;  // Para select, combobox, radio, lista-items
-  placeholder?: string;     // Placeholder
-  ancho?: 'completo' | 'mitad' | 'tercio';  // Ancho del campo
-  validacion?: (valor: any, datosCompletos?: EntidadEditable) => string | null;  // Validación personalizada
-  min?: string | number;    // Valor mínimo
-  max?: string | number;    // Valor máximo
-  deshabilitado?: boolean;  // Campo deshabilitado
-  dependeDe?: string[];     // Campos de los que depende (para re-validación)
+  nombre: string; // Nombre del campo en la entidad
+  etiqueta: string; // Label visible
+  tipo: TipoCampo; // Tipo de campo
+  requerido?: boolean; // Campo obligatorio
+  opciones?: Array<{ value: string; label: string }>; // Para select, combobox, radio, lista-items
+  placeholder?: string; // Placeholder
+  ancho?: 'completo' | 'mitad' | 'tercio'; // Ancho del campo
+  validacion?: (valor: any, datosCompletos?: EntidadEditable) => string | null; // Validación personalizada
+  min?: string | number; // Valor mínimo
+  max?: string | number; // Valor máximo
+  deshabilitado?: boolean; // Campo deshabilitado
+  dependeDe?: string[]; // Campos de los que depende (para re-validación)
 }
 
 interface SeccionConfig {
-  titulo: string;           // Título de la sección
-  campos: CampoConfig[];   // Campos de la sección
-  className?: string;       // Clase CSS adicional
-  colapsable?: boolean;     // Si la sección es colapsable
+  titulo: string; // Título de la sección
+  campos: CampoConfig[]; // Campos de la sección
+  className?: string; // Clase CSS adicional
+  colapsable?: boolean; // Si la sección es colapsable
 }
 ```
 
@@ -146,21 +148,21 @@ interface SeccionConfig {
 
 El módulo incluye configuraciones listas para usar:
 
-| Constante | Descripción |
-|---|---|
-| `CONFIG_REPORTE_COMPLETO` | Formulario completo de reporte (5 secciones, 15 campos) |
+| Constante                 | Descripción                                                             |
+| ------------------------- | ----------------------------------------------------------------------- |
+| `CONFIG_REPORTE_COMPLETO` | Formulario completo de reporte (5 secciones, 15 campos)                 |
 | `CONFIG_REPORTE_RESUMIDO` | Formulario resumido de reporte (2 secciones, ideal para edición rápida) |
-| `CONFIG_CLIENTE` | Formulario de cliente (nombre, RIF, teléfono, dirección, email) |
-| `CONFIG_TECNICO` | Formulario de técnico (nombre, especialidad, teléfono) |
-| `CONFIG_ETIQUETA` | Formulario de etiqueta (nombre, color, descripción) |
+| `CONFIG_CLIENTE`          | Formulario de cliente (nombre, RIF, teléfono, dirección, email)         |
+| `CONFIG_TECNICO`          | Formulario de técnico (nombre, especialidad, teléfono)                  |
+| `CONFIG_ETIQUETA`         | Formulario de etiqueta (nombre, color, descripción)                     |
 
 ```tsx
-import { 
-  CONFIG_REPORTE_COMPLETO, 
-  CONFIG_REPORTE_RESUMIDO, 
+import {
+  CONFIG_REPORTE_COMPLETO,
+  CONFIG_REPORTE_RESUMIDO,
   CONFIG_CLIENTE,
   CONFIG_TECNICO,
-  CONFIG_ETIQUETA 
+  CONFIG_ETIQUETA,
 } from '@/componentes/formulario_edicion';
 ```
 
@@ -188,15 +190,15 @@ Si necesitas control más granular, puedes usar el hook directamente:
 import { useFormularioDinamico } from '@/componentes/formulario_edicion';
 
 const {
-  datos,           // Datos actuales del formulario
-  errores,         // Errores de validación por campo
-  sucio,           // Si el formulario tiene cambios sin guardar
-  guardando,       // Si está en proceso de guardado
-  esValido,        // Si todos los campos son válidos
-  handleChange,    // (nombre, valor) => void
-  handleSubmit,    // () => Promise<boolean>
-  limpiar,         // () => void
-  reiniciar,       // (nuevosDatos) => void
+  datos, // Datos actuales del formulario
+  errores, // Errores de validación por campo
+  sucio, // Si el formulario tiene cambios sin guardar
+  guardando, // Si está en proceso de guardado
+  esValido, // Si todos los campos son válidos
+  handleChange, // (nombre, valor) => void
+  handleSubmit, // () => Promise<boolean>
+  limpiar, // () => void
+  reiniciar, // (nuevosDatos) => void
 } = useFormularioDinamico(entidadInicial, configuracion, onGuardar);
 ```
 
@@ -222,14 +224,14 @@ O usa la prop `className` para agregar clases adicionales.
 
 ## ✅ Beneficios vs Formularios Tradicionales
 
-| Aspecto | Formulario tradicional | FormularioEdicion |
-|---|---|---|
-| Crear nueva entidad | Crear componente desde cero | Solo definir `SeccionConfig[]` |
-| Mantenimiento | Modificar N componentes | Modificar 1 configuración |
-| Validaciones | Código disperso | Centralizadas por campo |
-| Reutilización | Baja (cada formulario es único) | Alta (config-driven) |
-| Consistencia UI | Puede variar entre formularios | Garantizada |
-| Testing | Unitario por componente | Test genérico + configs |
+| Aspecto             | Formulario tradicional          | FormularioEdicion              |
+| ------------------- | ------------------------------- | ------------------------------ |
+| Crear nueva entidad | Crear componente desde cero     | Solo definir `SeccionConfig[]` |
+| Mantenimiento       | Modificar N componentes         | Modificar 1 configuración      |
+| Validaciones        | Código disperso                 | Centralizadas por campo        |
+| Reutilización       | Baja (cada formulario es único) | Alta (config-driven)           |
+| Consistencia UI     | Puede variar entre formularios  | Garantizada                    |
+| Testing             | Unitario por componente         | Test genérico + configs        |
 
 ---
 
@@ -243,3 +245,4 @@ O usa la prop `className` para agregar clases adicionales.
 5. Usuario hace clic en "Guardar cambios"
 6. onGuardar() → API → actualizar estado local
 7. Modal se cierra automáticamente al guardar exitosamente
+```

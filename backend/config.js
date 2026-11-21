@@ -19,8 +19,8 @@ const JWT_SECRET = process.env.JWT_SECRET;
 if (!JWT_SECRET || JWT_SECRET.length < 16) {
   logger.error(
     '[CONFIG] Error: JWT_SECRET debe estar definido en .env y tener al menos 16 caracteres.\n' +
-    '  Genera uno con: node -e "console.log(require(\'crypto\').randomBytes(48).toString(\'hex\'))"\n' +
-    '  Luego añádelo a backend/.env como: JWT_SECRET=<valor generado>'
+      "  Genera uno con: node -e \"console.log(require('crypto').randomBytes(48).toString('hex'))\"\n" +
+      '  Luego añádelo a backend/.env como: JWT_SECRET=<valor generado>',
   );
   process.exit(1);
 }
@@ -30,7 +30,9 @@ const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '8h';
 
 /** Orígenes permitidos para CORS (separados por coma) */
 const CORS_ORIGIN = process.env.CORS_ORIGIN
-  ? process.env.CORS_ORIGIN.split(',').map((o) => o.trim()).filter(Boolean)
+  ? process.env.CORS_ORIGIN.split(',')
+      .map((o) => o.trim())
+      .filter(Boolean)
   : [];
 
 /**
@@ -40,8 +42,8 @@ const CORS_ORIGIN = process.env.CORS_ORIGIN
 if (process.env.NODE_ENV === 'production' && CORS_ORIGIN.length === 0) {
   logger.error(
     '[CONFIG] Error: CORS_ORIGIN es obligatorio en producción.\n' +
-    '  Define la URL del frontend (ej: CORS_ORIGIN=https://tu-sitio.netlify.app).\n' +
-    '  Si hay varios orígenes, sepáralos por coma.'
+      '  Define la URL del frontend (ej: CORS_ORIGIN=https://tu-sitio.netlify.app).\n' +
+      '  Si hay varios orígenes, sepáralos por coma.',
   );
   process.exit(1);
 }

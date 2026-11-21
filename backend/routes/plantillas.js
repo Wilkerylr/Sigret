@@ -23,7 +23,6 @@ const router = express.Router();
 const { supabase } = require('../db/supabase');
 const { verificarToken, requiereAdminOAdministrativo } = require('../middlewares/auth');
 
-
 // ==========================================
 // FUNCIONES AUXILIARES
 // ==========================================
@@ -90,7 +89,10 @@ function formatearPlantilla(plantilla) {
       ? { id: plantilla.estados_equipos.id, nombre: plantilla.estados_equipos.nombre }
       : null,
     etiqueta: plantilla.etiquetas_reportes
-      ? { id: plantilla.etiquetas_reportes.id, nombre: plantilla.etiquetas_reportes.nombre_etiqueta }
+      ? {
+          id: plantilla.etiquetas_reportes.id,
+          nombre: plantilla.etiquetas_reportes.nombre_etiqueta,
+        }
       : null,
   };
 }
@@ -111,7 +113,8 @@ router.get('/', verificarToken, async (req, res) => {
 
     let query = supabase
       .from('plantillas_reportes')
-      .select(`
+      .select(
+        `
         id,
         nombre_plantilla,
         descripcion_plantilla,
@@ -120,7 +123,8 @@ router.get('/', verificarToken, async (req, res) => {
         trabajo_plantilla,
         estados_equipos ( id, nombre ),
         etiquetas_reportes ( id, nombre_etiqueta )
-      `)
+      `,
+      )
       .order('id', { ascending: true });
 
     if (nombre && nombre.trim()) {
@@ -159,7 +163,8 @@ router.get('/:id', verificarToken, async (req, res) => {
 
     const { data, error } = await supabase
       .from('plantillas_reportes')
-      .select(`
+      .select(
+        `
         id,
         nombre_plantilla,
         descripcion_plantilla,
@@ -168,7 +173,8 @@ router.get('/:id', verificarToken, async (req, res) => {
         trabajo_plantilla,
         estados_equipos ( id, nombre ),
         etiquetas_reportes ( id, nombre_etiqueta )
-      `)
+      `,
+      )
       .eq('id', plantillaId)
       .single();
 
@@ -338,8 +344,10 @@ router.put('/:id', verificarToken, requiereAdminOAdministrativo, async (req, res
     if (nombre !== undefined) updateData.nombre_plantilla = nombre.trim();
     if (descripcion !== undefined) updateData.descripcion_plantilla = descripcion?.trim() || '';
     if (equipo !== undefined) updateData.equipo_plantilla = equipo?.trim() || '';
-    if (descripcionFalla !== undefined) updateData.descripcion_falla_plantilla = descripcionFalla?.trim() || '';
-    if (trabajoRealizado !== undefined) updateData.trabajo_plantilla = trabajoRealizado?.trim() || '';
+    if (descripcionFalla !== undefined)
+      updateData.descripcion_falla_plantilla = descripcionFalla?.trim() || '';
+    if (trabajoRealizado !== undefined)
+      updateData.trabajo_plantilla = trabajoRealizado?.trim() || '';
     if (estadoId !== undefined) updateData.estado_plantilla = Number(estadoId);
     if (etiquetaId !== undefined) updateData.etiqueta_plantilla = Number(etiquetaId);
 
@@ -360,7 +368,8 @@ router.put('/:id', verificarToken, requiereAdminOAdministrativo, async (req, res
     // Retornar plantilla actualizada
     const { data: plantillaActualizada } = await supabase
       .from('plantillas_reportes')
-      .select(`
+      .select(
+        `
         id,
         nombre_plantilla,
         descripcion_plantilla,
@@ -369,7 +378,8 @@ router.put('/:id', verificarToken, requiereAdminOAdministrativo, async (req, res
         trabajo_plantilla,
         estados_equipos ( id, nombre ),
         etiquetas_reportes ( id, nombre_etiqueta )
-      `)
+      `,
+      )
       .eq('id', plantillaId)
       .single();
 
@@ -406,10 +416,7 @@ router.delete('/:id', verificarToken, requiereAdminOAdministrativo, async (req, 
       return res.status(404).json({ error: 'Plantilla no encontrada' });
     }
 
-    const { error } = await supabase
-      .from('plantillas_reportes')
-      .delete()
-      .eq('id', plantillaId);
+    const { error } = await supabase.from('plantillas_reportes').delete().eq('id', plantillaId);
 
     if (error) {
       logger.error('[PLANTILLAS] Error al eliminar:', error.message);
