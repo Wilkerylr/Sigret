@@ -13,6 +13,7 @@ interface PaginacionProps {
   itemsPorPagina: number;
   onCambiarPagina: (pagina: number) => void;
   onCambiarItemsPorPagina: (items: number) => void;
+  className?: string;
 }
 
 const OPCIONES_ITEMS = [10, 20, 30];
@@ -24,6 +25,7 @@ const Paginacion: React.FC<PaginacionProps> = ({
   itemsPorPagina,
   onCambiarPagina,
   onCambiarItemsPorPagina,
+  className = '',
 }) => {
   if (totalPaginas <= 0) return null;
 
@@ -59,7 +61,7 @@ const Paginacion: React.FC<PaginacionProps> = ({
   const rangoFin = Math.min(paginaActual * itemsPorPagina, totalItems);
 
   return (
-    <div className="busqueda-paginacion">
+    <div className={`busqueda-paginacion ${className}`.trim()}>
       <div className="busqueda-paginacion-info">
         <span className="busqueda-paginacion-texto">
           Mostrando {rangoInicio}–{rangoFin} de {totalItems} reportes

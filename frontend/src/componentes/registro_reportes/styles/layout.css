@@ -1,0 +1,116 @@
+/* ==========================================
+   CONTENEDOR PRINCIPAL
+   ========================================== */
+.registro-reporte-contenedor {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  padding-bottom: 6rem;
+}
+
+.registro-reporte-contenedor form {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+/* ==========================================
+   COLUMNA IZQUIERDA (campos del formulario)
+   ========================================== */
+.registro-reporte-campos {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  background: var(--rr-color-fondo);
+  padding: 1.5rem;
+  border-radius: var(--rr-radius);
+  box-shadow: 0 1px 3px var(--rr-color-sombra);
+  border: 1px solid var(--rr-color-borde);
+}
+
+/* ---- Títulos de sección ---- */
+.seccion-titulo {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--rr-color-focus);
+  margin: 0 0 0.25rem 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--rr-color-focus);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  letter-spacing: 0.01em;
+}
+
+/* Separador entre secciones */
+.seccion-divisor {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, var(--rr-color-borde), transparent);
+  margin: 0.25rem 0;
+  border: none;
+}
+
+/* ==========================================
+   COLUMNA DERECHA (datos de control)
+   ========================================== */
+.registro-reporte-control {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  background: var(--rr-color-fondo);
+  padding: 1.5rem;
+  border-radius: var(--rr-radius);
+  box-shadow: 0 1px 3px var(--rr-color-sombra);
+  border: 1px solid var(--rr-color-borde);
+  position: sticky;
+  top: 1.5rem;
+  align-self: flex-start;
+  max-height: calc(100vh - 8rem);
+  overflow-y: auto;
+}
+
+/* ---- Numeros del reporte (columna derecha) ---- */
+.numero-reporte {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.numero-reporte > label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--rr-color-focus);
+  letter-spacing: 0.01em;
+  margin-top: 0.5rem;
+}
+
+.numero-reporte > label:first-child {
+  margin-top: 0;
+}
+
+.numero-reporte > input,
+.numero-reporte > select {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.9rem;
+  color: var(--rr-color-texto);
+  background: var(--rr-color-input-fondo);
+  border: 1px solid var(--rr-color-input-borde);
+  border-radius: var(--rr-radius);
+  transition:
+    border-color var(--rr-transition),
+    box-shadow var(--rr-transition);
+  outline: none;
+  box-sizing: border-box;
+}
+
+.numero-reporte > input:focus,
+.numero-reporte > select:focus {
+  border-color: var(--rr-color-focus);
+  box-shadow: 0 0 0 3px var(--rr-color-focus-sombra);
+  background: var(--rr-color-fondo);
+}

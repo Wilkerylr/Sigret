@@ -7,22 +7,22 @@ export type { ReporteResumen, ReporteRepuesto } from '@/types';
 
 export interface FiltrosBusqueda {
   numeroReporte: string;
-  etiqueta: string;
+  etiqueta: string[];
   cantidadReportes: string;
-  repuesto: string;
+  repuesto: string[];
   fechaDesde: string;
   fechaHasta: string;
-  tecnico: string;
+  tecnico: string[];
 }
 
 export const FILTROS_INICIALES: FiltrosBusqueda = {
   numeroReporte: '',
-  etiqueta: '',
+  etiqueta: [],
   cantidadReportes: '',
-  repuesto: '',
+  repuesto: [],
   fechaDesde: '',
   fechaHasta: '',
-  tecnico: '',
+  tecnico: [],
 };
 
 // Re-exportado del componente reutilizable

@@ -1,7 +1,7 @@
 /* ======================================
    components/DetalleResumen.tsx
-   Vista resumida expandible de un reporte (sin botón de editar,
-   se reemplazó por "Vista Ampliada")
+   Vista resumida expandible de un reporte.
+   Muestra solo la información clave solicitada al desplegar "Ver detalle".
    ====================================== */
 
 import React from 'react';
@@ -12,67 +12,16 @@ interface DetalleResumenProps {
 }
 
 const DetalleResumen: React.FC<DetalleResumenProps> = ({ reporte }) => {
+  const horario = [reporte.horaInicio, reporte.horaFinalizacion].filter(Boolean).join(' - ');
+
   return (
     <div className="busqueda-detalle">
       <div className="busqueda-detalle-grid">
-        <div className="busqueda-detalle-campo">
-          <span className="busqueda-detalle-campo-label">N° Reporte</span>
-          <span className="busqueda-detalle-campo-valor">{reporte.numeroReporte}</span>
-        </div>
-
-        <div className="busqueda-detalle-campo">
-          <span className="busqueda-detalle-campo-label">Cliente</span>
-          <span className="busqueda-detalle-campo-valor">{reporte.cliente}</span>
-        </div>
-
-        <div className="busqueda-detalle-campo">
-          <span className="busqueda-detalle-campo-label">Equipo</span>
-          <span className="busqueda-detalle-campo-valor">{reporte.equipo}</span>
-        </div>
-
-        <div className="busqueda-detalle-campo">
-          <span className="busqueda-detalle-campo-label">Plantilla</span>
-          <span className="busqueda-detalle-campo-valor">{reporte.plantilla}</span>
-        </div>
-
-        <div className="busqueda-detalle-campo">
-          <span className="busqueda-detalle-campo-label">Fecha Reporte</span>
-          <span className="busqueda-detalle-campo-valor">{reporte.fechaReporte}</span>
-        </div>
-
-        <div className="busqueda-detalle-campo">
-          <span className="busqueda-detalle-campo-label">Fecha Atención</span>
-          <span className="busqueda-detalle-campo-valor">{reporte.fechaAtencion}</span>
-        </div>
-
-        <div className="busqueda-detalle-campo">
-          <span className="busqueda-detalle-campo-label">Hora Inicio</span>
-          <span className="busqueda-detalle-campo-valor">{reporte.horaInicio}</span>
-        </div>
-
-        <div className="busqueda-detalle-campo">
-          <span className="busqueda-detalle-campo-label">Hora Finalización</span>
-          <span className="busqueda-detalle-campo-valor">{reporte.horaFinalizacion}</span>
-        </div>
-
-        <div className="busqueda-detalle-campo">
-          <span className="busqueda-detalle-campo-label">Declaración</span>
-          <span className="busqueda-detalle-campo-valor">{reporte.declaracion}</span>
-        </div>
-
-        <div className="busqueda-detalle-campo">
-          <span className="busqueda-detalle-campo-label">Repuestos</span>
-          <div className="busqueda-detalle-tags">
-            {reporte.repuestos.length > 0 ? (
-              reporte.repuestos.map((repuesto) => (
-                <span key={repuesto.id || repuesto.nombre} className="busqueda-detalle-tag">
-                  {repuesto.cantidad}x {repuesto.nombre}
-                </span>
-              ))
-            ) : (
-              <span className="busqueda-detalle-campo-valor">Sin repuestos</span>
-            )}
-          </div>
+        <div className="busqueda-detalle-campo busqueda-detalle-campo-descripcion">
+          <span className="busqueda-detalle-campo-label">Descripción de la falla</span>
+          <span className="busqueda-detalle-campo-valor">
+            {reporte.descripcionFalla || 'Sin descripción'}
+          </span>
         </div>
 
         <div className="busqueda-detalle-campo">
@@ -91,7 +40,7 @@ const DetalleResumen: React.FC<DetalleResumenProps> = ({ reporte }) => {
         </div>
 
         <div className="busqueda-detalle-campo">
-          <span className="busqueda-detalle-campo-label">Técnicos</span>
+          <span className="busqueda-detalle-campo-label">Técnico</span>
           <div className="busqueda-detalle-tags">
             {reporte.tecnicos.length > 0 ? (
               reporte.tecnicos.map((tecnico) => (
@@ -105,14 +54,31 @@ const DetalleResumen: React.FC<DetalleResumenProps> = ({ reporte }) => {
           </div>
         </div>
 
-        <div className="busqueda-detalle-campo busqueda-detalle-campo-descripcion">
-          <span className="busqueda-detalle-campo-label">Descripción de la Falla</span>
-          <span className="busqueda-detalle-campo-valor">{reporte.descripcionFalla}</span>
+        <div className="busqueda-detalle-campo">
+          <span className="busqueda-detalle-campo-label">Repuestos</span>
+          <div className="busqueda-detalle-tags">
+            {reporte.repuestos.length > 0 ? (
+              reporte.repuestos.map((repuesto) => (
+                <span key={repuesto.id || repuesto.nombre} className="busqueda-detalle-tag">
+                  {repuesto.cantidad}x {repuesto.nombre}
+                </span>
+              ))
+            ) : (
+              <span className="busqueda-detalle-campo-valor">Sin repuestos</span>
+            )}
+          </div>
         </div>
 
-        <div className="busqueda-detalle-campo busqueda-detalle-campo-descripcion">
-          <span className="busqueda-detalle-campo-label">Trabajo Realizado</span>
-          <span className="busqueda-detalle-campo-valor">{reporte.trabajoRealizado}</span>
+        <div className="busqueda-detalle-campo">
+          <span className="busqueda-detalle-campo-label">Hora de inicio y fin</span>
+          <span className="busqueda-detalle-campo-valor">{horario || 'Sin horario'}</span>
+        </div>
+
+        <div className="busqueda-detalle-campo">
+          <span className="busqueda-detalle-campo-label">Declaración</span>
+          <span className="busqueda-detalle-campo-valor">
+            {reporte.declaracion || 'Sin declaración'}
+          </span>
         </div>
       </div>
     </div>

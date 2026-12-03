@@ -1,0 +1,50 @@
+/* ==========================================
+   GRUPO DE RADIOS (declaración)
+   ========================================== */
+.declaracion-radio-grupo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.75rem;
+  background: var(--rr-color-input-fondo);
+  border-radius: var(--rr-radius);
+  border: 1px solid var(--rr-color-borde);
+}
+
+.declaracion-radio-grupo label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--rr-color-texto-sec);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  cursor: pointer;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--rr-radius);
+  transition: all var(--rr-transition);
+  border: 1px solid transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.declaracion-radio-grupo label:hover {
+  background: var(--rr-color-tabla-head);
+  border-color: var(--rr-color-input-borde);
+}
+
+/* Opción seleccionada - estilo tarjeta */
+.declaracion-radio-grupo label.radio-seleccionado {
+  background: var(--rr-color-fondo);
+  border-color: var(--rr-color-focus);
+  color: var(--rr-color-focus);
+  font-weight: 600;
+  box-shadow: 0 0 0 2px var(--rr-color-focus-sombra);
+}
+
+.declaracion-radio-grupo input[type='radio'] {
+  width: auto;
+  accent-color: var(--rr-color-focus);
+  cursor: pointer;
+  margin: 0;
+}

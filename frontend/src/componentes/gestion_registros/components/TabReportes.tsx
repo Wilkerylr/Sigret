@@ -1,14 +1,24 @@
 /* ======================================
    components/TabReportes.tsx
-   Visualización de reportes usando el componente BusquedaReportes existente
+   Visualización y edición de reportes usando BusquedaReportes en modo embebido.
    ====================================== */
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { useGestionReportes } from '../hooks/useGestionReportes';
 import BusquedaReportes from '@/componentes/busqueda_reportes/Busqueda_reportes';
+import {
+  FormularioEdicion,
+  crearConfigReporteEdicion,
+} from '@/componentes/formulario_edicion';
+import type { EntidadEditable } from '@/componentes/formulario_edicion';
+import { useOpcionesFormulario } from '@/componentes/formulario_edicion/hooks/useOpcionesFormulario';
 
 const TabReportes: React.FC = () => {
-  const { reportes, cargando } = useGestionReportes();
+  const { reportes, cargando, reporteEditando, iniciarEdicion, guardarEdicion, cancelarEdicion } =
+    useGestionReportes();
+  const { opciones } = useOpcionesFormulario();
+
+  const configReporte = useMemo(() => crearConfigReporteEdicion(opciones), [opciones]);
 
   if (cargando && reportes.length === 0) {
     return (
@@ -23,7 +33,23 @@ const TabReportes: React.FC = () => {
 
   return (
     <div className="tab-reportes">
-      <BusquedaReportes datosIniciales={reportes} modoEmbebido={true} />
+      <BusquedaReportes
+        datosIniciales={reportes}
+        modoEmbebido={true}
+        onEditarReporte={iniciarEdicion}
+      />
+
+      {reporteEditando && (
+        <FormularioEdicion
+          titulo={`Editar Reporte ${reporteEditando.numeroReporte}`}
+          entidad={reporteEditando as unknown as EntidadEditable}
+          configuracion={configReporte}
+          onGuardar={guardarEdicion}
+          onCancelar={cancelarEdicion}
+          modo="editar"
+          modal={true}
+        />
+      )}
     </div>
   );
 };

@@ -29,6 +29,11 @@ export function mapearReporteApi(r: ReporteApi): ReporteResumen {
     etiquetaId: r.etiquetaId ?? null,
     tecnicos: Array.isArray(r.tecnicos) ? r.tecnicos : r.tecnico ? [r.tecnico] : [],
     tecnicoId: r.tecnicoId ?? null,
+    tecnicoIds: Array.isArray(r.tecnicoIds)
+      ? r.tecnicoIds
+      : r.tecnicoId != null
+        ? [r.tecnicoId]
+        : [],
     repuestos,
     repuestoId: r.repuestoId ?? null,
     declaracion: r.estado ?? '',

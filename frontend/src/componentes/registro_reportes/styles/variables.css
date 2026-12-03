@@ -1,0 +1,33 @@
+/* ======================================
+   form_registro_reportes.css
+   Estilos del formulario de registro de reportes
+   Versión mejorada con jerarquía visual, consistencia y responsive
+   ====================================== */
+
+/* ==========================================
+   VARIABLES LOCALES (fallback)
+   ========================================== */
+.registro-reporte-contenedor {
+  --rr-color-fondo: var(--color-fondo-card, #ffffff);
+  --rr-color-borde: var(--color-borde-claro, #e2e8f0);
+  --rr-color-sombra: var(--color-sombra-card, rgba(0, 0, 0, 0.05));
+  --rr-color-texto: var(--color-texto-oscuro, #1e293b);
+  --rr-color-texto-sec: var(--color-texto-secundario, #64748b);
+  --rr-color-input-fondo: var(--color-input-fondo, #f8fafc);
+  --rr-color-input-borde: var(--color-input-borde, #cbd5e1);
+  --rr-color-focus: var(--color-fondo-oscuro, #1e293b);
+  --rr-color-focus-sombra: var(--color-input-focus-sombra, rgba(30, 41, 59, 0.15));
+  --rr-color-error: var(--color-error, #dc2626);
+  --rr-color-error-fondo: var(--color-error-fondo, #fef2f2);
+  --rr-color-error-borde: var(--color-error-borde, #fecaca);
+  --rr-color-exito: #16a34a;
+  --rr-color-exito-fondo: #f0fdf4;
+  --rr-color-boton-hover: var(--color-boton-hover, #334155);
+  --rr-color-sombra-hover: var(--color-sombra-hover, rgba(0, 0, 0, 0.15));
+  --rr-color-sombra-boton: var(--color-sombra-boton, rgba(30, 41, 59, 0.25));
+  --rr-color-tabla-head: var(--color-fondo-tabla-head, #f1f5f9);
+  --rr-color-texto-claro: var(--color-texto-claro, #ffffff);
+  --rr-sidebar-width: var(--sidebar-width, 16rem);
+  --rr-radius: var(--border-radius2, 8px);
+  --rr-transition: 0.2s ease;
+}

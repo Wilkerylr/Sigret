@@ -32,6 +32,8 @@ export interface ReporteApi {
   tecnicos?: string[];
   tecnico: string | null;
   tecnicoId: number | null;
+  /** IDs de todos los técnicos asignados (principal + adicionales) */
+  tecnicoIds?: number[];
   estado: string | null;
   estadoId: number | null;
   repuestos?: ReporteRepuesto[];
@@ -59,6 +61,8 @@ export interface ReporteResumen {
   etiquetaId?: number | null;
   tecnicos: string[];
   tecnicoId?: number | null;
+  /** IDs de todos los técnicos asignados (principal + adicionales) */
+  tecnicoIds?: number[];
   repuestos: ReporteRepuesto[];
   repuestoId?: number | null;
   declaracion: string;

@@ -1,0 +1,62 @@
+/* ==========================================
+   BOTONES (Add, New, Agregar)
+   ========================================== */
+.btn-agregar,
+.btn-nuevo-item {
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  margin: 0.25rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--rr-radius);
+  cursor: pointer;
+  transition: all var(--rr-transition);
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-width: 4rem;
+  white-space: nowrap;
+}
+
+.btn-agregar {
+  background: var(--rr-color-focus);
+  color: var(--rr-color-texto-claro);
+}
+
+.btn-agregar:hover {
+  background: var(--rr-color-boton-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px var(--rr-color-sombra-hover);
+}
+
+.btn-agregar:active {
+  transform: translateY(0);
+}
+
+.btn-nuevo-item {
+  background: transparent;
+  color: var(--rr-color-texto-sec);
+  border: 1px solid var(--rr-color-input-borde);
+}
+
+.btn-nuevo-item:hover {
+  background: var(--rr-color-input-fondo);
+  border-color: var(--rr-color-texto-sec);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px var(--rr-color-sombra-hover);
+}
+
+.btn-nuevo-item:active {
+  transform: translateY(0);
+}
+
+/* ==========================================
+   BOTÓN DESHABILITADO DURANTE ENVÍO
+   ========================================== */
+button:disabled,
+button[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

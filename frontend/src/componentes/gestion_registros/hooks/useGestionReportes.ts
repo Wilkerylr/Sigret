@@ -12,6 +12,7 @@ import queryClient from '@/lib/queryClient';
 import type { ReporteApi, ReporteResumen } from '@/types';
 import { mapearReporteApi } from '@/utils/reporteMapper';
 import { mensajeDeError } from '@/utils/errorMessage';
+import type { EntidadEditable, RepuestoEditable } from '@/componentes/formulario_edicion';
 import type { FiltrosReportes } from '../types';
 
 const FILTROS_INICIALES: FiltrosReportes = {
@@ -107,6 +108,56 @@ export function useGestionReportes() {
     setReporteEditando(reporte);
   }, []);
 
+  const guardarEdicion = async (datos: EntidadEditable): Promise<boolean> => {
+    setCargando(true);
+    try {
+      const repuestosPayload = Array.isArray(datos.repuestos)
+        ? (datos.repuestos as RepuestoEditable[]).map((r) => ({
+            repuestoId: Number(r.id),
+            cantidad: Number(r.cantidad) || 1,
+          }))
+        : [];
+
+      const tecnicoIdsPayload = Array.isArray(datos.tecnicoIds)
+        ? (datos.tecnicoIds as Array<string | number>)
+            .map((id) => Number(id))
+            .filter((id) => !isNaN(id) && id > 0)
+        : [];
+
+      await apiClient.put(ENDPOINTS.REPORTES.BY_ID(String(datos.id)), {
+        clienteId: datos.clienteId,
+        equipo: datos.equipo,
+        fechaReporte: datos.fechaReporte,
+        fechaAtencion: datos.fechaAtencion,
+        horaInicio: datos.horaInicio,
+        horaFinalizacion: datos.horaFinalizacion,
+        descripcionFalla: datos.descripcionFalla,
+        trabajoRealizado: datos.trabajoRealizado,
+        etiquetaId: datos.etiquetaId,
+        tecnicoId: datos.tecnicoId,
+        tecnicos: tecnicoIdsPayload,
+        estadoId: datos.estadoId,
+        repuestoId: datos.repuestoId,
+        repuestos: repuestosPayload,
+        posibleCausa: datos.posibleCausa,
+        anotaciones: datos.anotaciones,
+        reportadoPor: datos.reportadoPor,
+        motivoModificacion: datos.motivoModificacion,
+      });
+
+      await cargarReportes();
+      setReporteEditando(null);
+      queryClient.invalidateQueries({ queryKey: ['estadisticas'] });
+      return true;
+    } catch (error: unknown) {
+      const msg = mensajeDeError(error, 'Error al guardar el reporte');
+      logError('[REPORTES] Error al guardar:', msg);
+      return false;
+    } finally {
+      setCargando(false);
+    }
+  };
+
   const cancelarEdicion = useCallback(() => {
     setReporteEditando(null);
   }, []);
@@ -170,6 +221,7 @@ export function useGestionReportes() {
     cambiarPagina,
     cambiarItemsPorPagina,
     iniciarEdicion,
+    guardarEdicion,
     cancelarEdicion,
     solicitarEliminar,
     confirmarEliminar,

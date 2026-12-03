@@ -3,22 +3,113 @@
    Panel de filtros avanzados para la búsqueda de reportes
    ====================================== */
 
-import React from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ChevronDown } from 'lucide-react';
 import { FiltrosBusqueda as FiltrosBusquedaType } from '../types';
 import { useOpcionesBusqueda } from '../hooks/useOpcionesBusqueda';
 import { OPCIONES_CANTIDAD_REPORTES } from '../constants/opcionesBusqueda';
 
 interface FiltrosBusquedaProps {
   filtros: FiltrosBusquedaType;
-  onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => void;
+  onCambiarFiltro: (name: keyof FiltrosBusquedaType, value: string | string[]) => void;
   onAplicar: () => void;
   onLimpiar: () => void;
   visible: boolean;
 }
 
+interface MultiSelectProps {
+  id: string;
+  label: string;
+  opciones: Array<{ value: string; label: string }>;
+  valores: string[];
+  placeholder: string;
+  onChange: (valores: string[]) => void;
+}
+
+const MultiSelectFiltro: React.FC<MultiSelectProps> = ({
+  id,
+  label,
+  opciones,
+  valores,
+  placeholder,
+  onChange,
+}) => {
+  const [abierto, setAbierto] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  const opcionesFiltradas = useMemo(
+    () => opciones.filter((op) => op.value !== ''),
+    [opciones],
+  );
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setAbierto(false);
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const toggleValor = (valor: string) => {
+    if (valores.includes(valor)) {
+      onChange(valores.filter((v) => v !== valor));
+    } else {
+      onChange([...valores, valor]);
+    }
+  };
+
+  const resumen =
+    valores.length === 0
+      ? placeholder
+      : valores.length === 1
+        ? valores[0]
+        : `${valores.length} seleccionados`;
+
+  return (
+    <div className="busqueda-filtro-grupo busqueda-filtro-grupo-multi" ref={ref}>
+      <label htmlFor={id} className="busqueda-filtro-label">
+        {label}
+      </label>
+      <button
+        id={id}
+        type="button"
+        className={`busqueda-filtro-multi-trigger ${abierto ? 'abierto' : ''}`}
+        onClick={() => setAbierto((prev) => !prev)}
+        aria-expanded={abierto}
+      >
+        <span className={valores.length === 0 ? 'busqueda-filtro-multi-placeholder' : ''}>
+          {resumen}
+        </span>
+        <ChevronDown size={16} />
+      </button>
+      {abierto && (
+        <div className="busqueda-filtro-multi-dropdown" role="listbox" aria-multiselectable="true">
+          {opcionesFiltradas.length === 0 ? (
+            <div className="busqueda-filtro-multi-vacio">Sin opciones</div>
+          ) : (
+            opcionesFiltradas.map((op) => {
+              const checked = valores.includes(op.value);
+              return (
+                <label key={op.value} className="busqueda-filtro-multi-opcion">
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    onChange={() => toggleValor(op.value)}
+                  />
+                  <span>{op.label}</span>
+                </label>
+              );
+            })
+          )}
+        </div>
+      )}
+    </div>
+  );
+};
+
 const FiltrosBusqueda: React.FC<FiltrosBusquedaProps> = ({
   filtros,
-  onChange,
+  onCambiarFiltro,
   onAplicar,
   onLimpiar,
   visible,
@@ -27,134 +118,101 @@ const FiltrosBusqueda: React.FC<FiltrosBusquedaProps> = ({
 
   if (!visible) return null;
 
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    onCambiarFiltro(e.target.name as keyof FiltrosBusquedaType, e.target.value);
+  };
+
   return (
     <div className="busqueda-panel-filtros">
       <div className="busqueda-filtros-grid">
-        {/* Número de reporte */}
         <div className="busqueda-filtro-grupo">
-          <label className="busqueda-filtro-label" htmlFor="filtro-numero">
-            N° Reporte
+          <label htmlFor="filtro-numeroReporte" className="busqueda-filtro-label">
+            N° de Reporte
           </label>
           <input
-            id="filtro-numero"
-            name="numeroReporte"
+            id="filtro-numeroReporte"
             type="text"
+            name="numeroReporte"
             className="busqueda-filtro-input"
             placeholder="Ej: REP-001"
             value={filtros.numeroReporte}
-            onChange={onChange}
+            onChange={handleInputChange}
           />
         </div>
 
-        {/* Etiqueta */}
-        <div className="busqueda-filtro-grupo">
-          <label className="busqueda-filtro-label" htmlFor="filtro-etiqueta">
-            Etiqueta
-          </label>
-          <select
-            id="filtro-etiqueta"
-            name="etiqueta"
-            className="busqueda-filtro-select"
-            value={filtros.etiqueta}
-            onChange={onChange}
-          >
-            {etiquetas.map((opcion) => (
-              <option key={opcion.value || 'vacio'} value={opcion.value}>
-                {opcion.label}
-              </option>
-            ))}
-          </select>
-        </div>
+        <MultiSelectFiltro
+          id="filtro-etiqueta"
+          label="Etiquetas"
+          opciones={etiquetas}
+          valores={filtros.etiqueta}
+          placeholder="Todas las etiquetas"
+          onChange={(valores) => onCambiarFiltro('etiqueta', valores)}
+        />
 
-        {/* Cantidad de reportes */}
         <div className="busqueda-filtro-grupo">
-          <label className="busqueda-filtro-label" htmlFor="filtro-cantidad">
+          <label htmlFor="filtro-cantidadReportes" className="busqueda-filtro-label">
             Cantidad de Reportes
           </label>
           <select
-            id="filtro-cantidad"
+            id="filtro-cantidadReportes"
             name="cantidadReportes"
             className="busqueda-filtro-select"
             value={filtros.cantidadReportes}
-            onChange={onChange}
+            onChange={handleInputChange}
           >
-            {OPCIONES_CANTIDAD_REPORTES.map((opcion) => (
-              <option key={opcion.value} value={opcion.value}>
-                {opcion.label}
+            {OPCIONES_CANTIDAD_REPORTES.map((op) => (
+              <option key={op.value} value={op.value}>
+                {op.label}
               </option>
             ))}
           </select>
         </div>
 
-        {/* Repuesto */}
-        <div className="busqueda-filtro-grupo">
-          <label className="busqueda-filtro-label" htmlFor="filtro-repuesto">
-            Repuesto
-          </label>
-          <select
-            id="filtro-repuesto"
-            name="repuesto"
-            className="busqueda-filtro-select"
-            value={filtros.repuesto}
-            onChange={onChange}
-          >
-            {repuestos.map((opcion) => (
-              <option key={opcion.value || 'vacio'} value={opcion.value}>
-                {opcion.label}
-              </option>
-            ))}
-          </select>
-        </div>
+        <MultiSelectFiltro
+          id="filtro-repuesto"
+          label="Repuestos"
+          opciones={repuestos}
+          valores={filtros.repuesto}
+          placeholder="Todos los repuestos"
+          onChange={(valores) => onCambiarFiltro('repuesto', valores)}
+        />
 
-        {/* Rango de tiempo - Desde */}
         <div className="busqueda-filtro-grupo">
-          <label className="busqueda-filtro-label" htmlFor="filtro-fecha-desde">
+          <label htmlFor="filtro-fechaDesde" className="busqueda-filtro-label">
             Fecha Desde
           </label>
           <input
-            id="filtro-fecha-desde"
-            name="fechaDesde"
+            id="filtro-fechaDesde"
             type="date"
+            name="fechaDesde"
             className="busqueda-filtro-input"
             value={filtros.fechaDesde}
-            onChange={onChange}
+            onChange={handleInputChange}
           />
         </div>
 
-        {/* Rango de tiempo - Hasta */}
         <div className="busqueda-filtro-grupo">
-          <label className="busqueda-filtro-label" htmlFor="filtro-fecha-hasta">
+          <label htmlFor="filtro-fechaHasta" className="busqueda-filtro-label">
             Fecha Hasta
           </label>
           <input
-            id="filtro-fecha-hasta"
-            name="fechaHasta"
+            id="filtro-fechaHasta"
             type="date"
+            name="fechaHasta"
             className="busqueda-filtro-input"
             value={filtros.fechaHasta}
-            onChange={onChange}
+            onChange={handleInputChange}
           />
         </div>
 
-        {/* Técnico */}
-        <div className="busqueda-filtro-grupo">
-          <label className="busqueda-filtro-label" htmlFor="filtro-tecnico">
-            Técnico
-          </label>
-          <select
-            id="filtro-tecnico"
-            name="tecnico"
-            className="busqueda-filtro-select"
-            value={filtros.tecnico}
-            onChange={onChange}
-          >
-            {tecnicos.map((opcion) => (
-              <option key={opcion.value || 'vacio'} value={opcion.value}>
-                {opcion.label}
-              </option>
-            ))}
-          </select>
-        </div>
+        <MultiSelectFiltro
+          id="filtro-tecnico"
+          label="Técnicos"
+          opciones={tecnicos}
+          valores={filtros.tecnico}
+          placeholder="Todos los técnicos"
+          onChange={(valores) => onCambiarFiltro('tecnico', valores)}
+        />
       </div>
 
       <div className="busqueda-filtros-acciones">

@@ -4,7 +4,7 @@
    ====================================== */
 
 import React, { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Edit3 } from 'lucide-react';
 import { ReporteResumen } from '../types';
 import VistaAmpliadaReporte from './VistaAmpliadaReporte';
 import DetalleResumen from './DetalleResumen';
@@ -19,6 +19,7 @@ interface ResultadosBusquedaProps {
   itemsPorPagina: number;
   onCambiarPagina: (pagina: number) => void;
   onCambiarItemsPorPagina: (items: number) => void;
+  onEditarReporte?: (reporte: ReporteResumen) => void;
 }
 
 const ResultadosBusqueda: React.FC<ResultadosBusquedaProps> = ({
@@ -30,6 +31,7 @@ const ResultadosBusqueda: React.FC<ResultadosBusquedaProps> = ({
   itemsPorPagina,
   onCambiarPagina,
   onCambiarItemsPorPagina,
+  onEditarReporte,
 }) => {
   const [expandidoId, setExpandidoId] = useState<string | null>(null);
   const [ampliadoId, setAmpliadoId] = useState<string | null>(null);
@@ -82,6 +84,19 @@ const ResultadosBusqueda: React.FC<ResultadosBusquedaProps> = ({
               </div>
             </div>
             <div className="busqueda-resultado-acciones">
+              {onEditarReporte && (
+                <button
+                  type="button"
+                  className="busqueda-btn-editar"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onEditarReporte(reporte);
+                  }}
+                >
+                  <Edit3 size={15} />
+                  Editar reporte
+                </button>
+              )}
               <button
                 type="button"
                 className={`busqueda-btn-ver-ampliado ${ampliadoId === reporte.id ? 'activo' : ''}`}

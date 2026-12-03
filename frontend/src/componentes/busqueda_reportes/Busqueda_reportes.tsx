@@ -8,116 +8,169 @@ import { Filter, Search } from 'lucide-react';
 import './busqueda_reportes.css';
 import FiltrosBusqueda from './components/FiltrosBusqueda';
 import ResultadosBusqueda from './components/ResultadosBusqueda';
-import { FiltrosBusqueda as FiltrosBusquedaType, ReporteResumen, FILTROS_INICIALES } from './types';
+import Paginacion from './components/Paginacion';
+import {
+  FiltrosBusqueda as FiltrosBusquedaType,
+  ReporteResumen,
+  FILTROS_INICIALES,
+} from './types';
 
 interface BusquedaReportesProps {
   /** Datos iniciales desde una fuente externa (API) */
   datosIniciales?: ReporteResumen[];
   /** Si es true, oculta el título "Búsqueda de Reportes" (modo embebido) */
   modoEmbebido?: boolean;
+  /** Callback para editar un reporte (usado en gestión de registros) */
+  onEditarReporte?: (reporte: ReporteResumen) => void;
 }
 
 // ─── Componente principal ────────────────────────────────────────────────────
 const BusquedaReportes: React.FC<BusquedaReportesProps> = ({
   datosIniciales,
   modoEmbebido = false,
+  onEditarReporte,
 }) => {
+  // Usar datos de props si existen, sino vacío (a la espera de la API)
+  const reportes: ReporteResumen[] = datosIniciales ?? [];
   const [terminoBusqueda, setTerminoBusqueda] = useState('');
   const [filtrosVisibles, setFiltrosVisibles] = useState(false);
   const [filtros, setFiltros] = useState<FiltrosBusquedaType>({ ...FILTROS_INICIALES });
-  const [resultadosCompletos, setResultadosCompletos] = useState<ReporteResumen[]>([]);
-  const [busquedaRealizada, setBusquedaRealizada] = useState(false);
+  const [filtrosAplicados, setFiltrosAplicados] = useState<FiltrosBusquedaType>({
+    ...FILTROS_INICIALES,
+  });
+  const [resultados, setResultados] = useState<ReporteResumen[]>([]);
+  const [haBuscado, setHaBuscado] = useState(false);
+
+  // ── Estado de paginación ──
   const [paginaActual, setPaginaActual] = useState(1);
   const [itemsPorPagina, setItemsPorPagina] = useState(10);
 
-  // Si se proveen datos iniciales, usarlos como fuente
-  const fuenteDatos = useMemo(() => datosIniciales || [], [datosIniciales]);
-
-  // Actualizar resultados cuando cambian los datos iniciales
+  // Sincronizar resultados cuando cambien los datos externos
   useEffect(() => {
     if (datosIniciales && datosIniciales.length > 0) {
-      setResultadosCompletos(datosIniciales);
-      setBusquedaRealizada(true);
+      setResultados(datosIniciales);
+      setHaBuscado(true);
+      setPaginaActual(1);
     }
   }, [datosIniciales]);
 
-  const toggleFiltros = () => {
-    setFiltrosVisibles((prev) => !prev);
-  };
+  // ── Lógica de filtrado ──
+  const ejecutarBusqueda = useCallback(() => {
+    const termino = terminoBusqueda.toLowerCase().trim();
+    let resultado = [...reportes];
 
-  const handleFiltroChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    const { name, value } = e.target;
-    setFiltros((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const realizarBusqueda = useCallback(() => {
-    let filtrados = [...fuenteDatos];
-
-    // Búsqueda por texto libre (busca en todas las propiedades)
-    if (terminoBusqueda.trim()) {
-      const term = terminoBusqueda.toLowerCase().trim();
-      filtrados = filtrados.filter(
+    // Filtrar por término de búsqueda
+    if (termino) {
+      resultado = resultado.filter(
         (r) =>
-          r.numeroReporte.toLowerCase().includes(term) ||
-          r.cliente.toLowerCase().includes(term) ||
-          r.equipo.toLowerCase().includes(term) ||
-          r.descripcionFalla.toLowerCase().includes(term) ||
-          r.trabajoRealizado.toLowerCase().includes(term) ||
-          r.etiquetas.some((e) => e.toLowerCase().includes(term)) ||
-          r.tecnicos.some((t) => t.toLowerCase().includes(term)) ||
-          r.repuestos.some((rp) => rp.nombre.toLowerCase().includes(term)) ||
-          r.plantilla.toLowerCase().includes(term) ||
-          r.declaracion.toLowerCase().includes(term),
+          r.numeroReporte.toLowerCase().includes(termino) ||
+          r.cliente.toLowerCase().includes(termino) ||
+          r.equipo.toLowerCase().includes(termino),
       );
     }
 
-    // Filtros avanzados
-    if (filtros.numeroReporte) {
-      filtrados = filtrados.filter((r) =>
-        r.numeroReporte.toLowerCase().includes(filtros.numeroReporte.toLowerCase()),
+    // Aplicar filtros avanzados (OR dentro del filtro, AND entre filtros)
+    if (filtrosAplicados.etiqueta.length > 0) {
+      resultado = resultado.filter((r) =>
+        filtrosAplicados.etiqueta.some((e) => r.etiquetas.includes(e)),
       );
     }
-    if (filtros.etiqueta) {
-      filtrados = filtrados.filter((r) =>
-        r.etiquetas.some((e) => e.toLowerCase() === filtros.etiqueta.toLowerCase()),
+    if (filtrosAplicados.repuesto.length > 0) {
+      resultado = resultado.filter((r) =>
+        r.repuestos.some((rep) => filtrosAplicados.repuesto.includes(rep.nombre)),
       );
     }
-    if (filtros.repuesto) {
-      filtrados = filtrados.filter((r) =>
-        r.repuestos.some((rp) => rp.nombre.toLowerCase() === filtros.repuesto.toLowerCase()),
+    if (filtrosAplicados.fechaDesde) {
+      resultado = resultado.filter((r) => r.fechaReporte >= filtrosAplicados.fechaDesde);
+    }
+    if (filtrosAplicados.fechaHasta) {
+      resultado = resultado.filter((r) => r.fechaReporte <= filtrosAplicados.fechaHasta);
+    }
+    if (filtrosAplicados.tecnico.length > 0) {
+      resultado = resultado.filter((r) =>
+        filtrosAplicados.tecnico.some((t) => r.tecnicos.includes(t)),
       );
-    }
-    if (filtros.tecnico) {
-      filtrados = filtrados.filter((r) =>
-        r.tecnicos.some((t) => t.toLowerCase() === filtros.tecnico.toLowerCase()),
-      );
-    }
-    if (filtros.fechaDesde) {
-      filtrados = filtrados.filter((r) => r.fechaReporte >= filtros.fechaDesde);
-    }
-    if (filtros.fechaHasta) {
-      filtrados = filtrados.filter((r) => r.fechaReporte <= filtros.fechaHasta);
-    }
-    if (filtros.cantidadReportes) {
-      const max = parseInt(filtros.cantidadReportes, 10);
-      filtrados = filtrados.slice(0, max);
     }
 
-    setResultadosCompletos(filtrados);
+    setResultados(resultado);
+    setHaBuscado(true);
     setPaginaActual(1);
-    setBusquedaRealizada(true);
-  }, [terminoBusqueda, filtros, fuenteDatos]);
+  }, [terminoBusqueda, filtrosAplicados, reportes]);
+
+  // ── Handlers ──
+  const handleBuscar = () => {
+    ejecutarBusqueda();
+  };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
-      e.preventDefault();
-      realizarBusqueda();
+      ejecutarBusqueda();
     }
   };
 
-  const handleLimpiarFiltros = () => {
-    setFiltros({ ...FILTROS_INICIALES });
+  const handleCambiarFiltro = (name: keyof FiltrosBusquedaType, value: string | string[]) => {
+    setFiltros((prev) => ({ ...prev, [name]: value }));
   };
+
+  const handleAplicarFiltros = () => {
+    const filtrosNuevos = { ...filtros };
+    setFiltrosAplicados(filtrosNuevos);
+
+    // Ejecutar búsqueda inmediatamente con los nuevos filtros
+    const termino = terminoBusqueda.toLowerCase().trim();
+    let resultado = [...reportes];
+
+    if (termino) {
+      resultado = resultado.filter(
+        (r) =>
+          r.numeroReporte.toLowerCase().includes(termino) ||
+          r.cliente.toLowerCase().includes(termino) ||
+          r.equipo.toLowerCase().includes(termino),
+      );
+    }
+    if (filtrosNuevos.etiqueta.length > 0) {
+      resultado = resultado.filter((r) =>
+        filtrosNuevos.etiqueta.some((e) => r.etiquetas.includes(e)),
+      );
+    }
+    if (filtrosNuevos.repuesto.length > 0) {
+      resultado = resultado.filter((r) =>
+        r.repuestos.some((rep) => filtrosNuevos.repuesto.includes(rep.nombre)),
+      );
+    }
+    if (filtrosNuevos.fechaDesde) {
+      resultado = resultado.filter((r) => r.fechaReporte >= filtrosNuevos.fechaDesde);
+    }
+    if (filtrosNuevos.fechaHasta) {
+      resultado = resultado.filter((r) => r.fechaReporte <= filtrosNuevos.fechaHasta);
+    }
+    if (filtrosNuevos.tecnico.length > 0) {
+      resultado = resultado.filter((r) =>
+        filtrosNuevos.tecnico.some((t) => r.tecnicos.includes(t)),
+      );
+    }
+
+    setResultados(resultado);
+    setHaBuscado(true);
+    setPaginaActual(1);
+  };
+
+  const handleLimpiarFiltros = () => {
+    const filtrosLimpios = { ...FILTROS_INICIALES };
+    setFiltros(filtrosLimpios);
+    setFiltrosAplicados(filtrosLimpios);
+    setTerminoBusqueda('');
+    setResultados(reportes);
+    setHaBuscado(false);
+    setPaginaActual(1);
+  };
+
+  // ── Paginación ──
+  const totalPaginas = Math.max(1, Math.ceil(resultados.length / itemsPorPagina));
+  const resultadosPaginados = useMemo(() => {
+    const inicio = (paginaActual - 1) * itemsPorPagina;
+    return resultados.slice(inicio, inicio + itemsPorPagina);
+  }, [resultados, paginaActual, itemsPorPagina]);
 
   const handleCambiarPagina = (pagina: number) => {
     setPaginaActual(pagina);
@@ -128,19 +181,13 @@ const BusquedaReportes: React.FC<BusquedaReportesProps> = ({
     setPaginaActual(1);
   };
 
-  // Calcular paginación
-  const totalPaginas = useMemo(() => {
-    return Math.max(1, Math.ceil(resultadosCompletos.length / itemsPorPagina));
-  }, [resultadosCompletos.length, itemsPorPagina]);
-
-  // Slice de resultados para la página actual
-  const resultadosPagina = useMemo(() => {
-    const inicio = (paginaActual - 1) * itemsPorPagina;
-    return resultadosCompletos.slice(inicio, inicio + itemsPorPagina);
-  }, [resultadosCompletos, paginaActual, itemsPorPagina]);
+  const hayFiltrosActivos = Object.values(filtrosAplicados).some((value) =>
+    Array.isArray(value) ? value.length > 0 : value !== '',
+  );
+  const mostrarPaginacion = haBuscado && resultados.length > 0;
 
   return (
-    <div className="busqueda-contenedor">
+    <div className={modoEmbebido ? '' : 'busqueda-contenedor'}>
       {!modoEmbebido && <h1 className="busqueda-titulo">Búsqueda de Reportes</h1>}
 
       {/* Barra de búsqueda superior */}
@@ -149,45 +196,60 @@ const BusquedaReportes: React.FC<BusquedaReportesProps> = ({
           <input
             type="text"
             className="busqueda-input-texto"
-            placeholder="Buscar por número de reporte, cliente, equipo, técnico, etiqueta, repuesto..."
+            placeholder="Buscar por número de reporte, cliente o equipo..."
             value={terminoBusqueda}
             onChange={(e) => setTerminoBusqueda(e.target.value)}
             onKeyDown={handleKeyDown}
           />
         </div>
-        <button type="button" className="busqueda-btn-buscar" onClick={realizarBusqueda}>
-          <Search size={18} />
+        <button type="button" className="busqueda-btn-buscar" onClick={handleBuscar}>
+          <Search size={16} />
           Buscar
         </button>
         <button
           type="button"
           className={`busqueda-btn-filtros ${filtrosVisibles ? 'activo' : ''}`}
-          onClick={toggleFiltros}
+          onClick={() => setFiltrosVisibles(!filtrosVisibles)}
         >
           <Filter size={16} />
-          {filtrosVisibles ? 'Ocultar filtros' : 'Filtros'}
+          Filtros
+          {hayFiltrosActivos && ' •'}
         </button>
       </div>
 
-      {/* Panel de filtros avanzados */}
+      {/* Paginación debajo de la barra de búsqueda */}
+      {mostrarPaginacion && (
+        <Paginacion
+          className="busqueda-paginacion--top"
+          paginaActual={paginaActual}
+          totalPaginas={totalPaginas}
+          totalItems={resultados.length}
+          itemsPorPagina={itemsPorPagina}
+          onCambiarPagina={handleCambiarPagina}
+          onCambiarItemsPorPagina={handleCambiarItemsPorPagina}
+        />
+      )}
+
+      {/* Panel de filtros */}
       <FiltrosBusqueda
         filtros={filtros}
-        onChange={handleFiltroChange}
-        onAplicar={realizarBusqueda}
+        onCambiarFiltro={handleCambiarFiltro}
+        onAplicar={handleAplicarFiltros}
         onLimpiar={handleLimpiarFiltros}
         visible={filtrosVisibles}
       />
 
-      {/* Resultados de la búsqueda */}
+      {/* Resultados */}
       <ResultadosBusqueda
-        resultados={resultadosPagina}
-        resultadosTotal={resultadosCompletos.length}
-        busquedaRealizada={busquedaRealizada}
+        resultados={resultadosPaginados}
+        resultadosTotal={resultados.length}
+        busquedaRealizada={haBuscado}
         paginaActual={paginaActual}
         totalPaginas={totalPaginas}
         itemsPorPagina={itemsPorPagina}
         onCambiarPagina={handleCambiarPagina}
         onCambiarItemsPorPagina={handleCambiarItemsPorPagina}
+        onEditarReporte={onEditarReporte}
       />
     </div>
   );

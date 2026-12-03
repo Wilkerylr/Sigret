@@ -1,0 +1,118 @@
+/* ==========================================
+   OVERLAY Y SPINNER (guardando)
+   ========================================== */
+.rr-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rr-overlay.rr-spinner-bg {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.rr-overlay.rr-alerta-bg {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.rr-spinner-contenido {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--rr-color-fondo);
+  padding: 1.5rem 2rem;
+  border-radius: var(--rr-radius);
+  border: 1px solid var(--rr-color-borde);
+  box-shadow: 0 4px 12px var(--rr-color-sombra);
+}
+
+.rr-spin {
+  animation: rr-spin 0.8s linear infinite;
+}
+
+@keyframes rr-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.rr-spinner-texto {
+  font-size: 0.95rem;
+  color: var(--rr-color-texto);
+  font-weight: 500;
+}
+
+/* ==========================================
+   ALERTA MODAL (ventana emergente)
+   ========================================== */
+.rr-alerta-modal {
+  position: relative;
+  background: var(--rr-color-fondo);
+  border-radius: var(--rr-radius);
+  border: 1px solid var(--rr-color-borde);
+  box-shadow: 0 8px 24px var(--rr-color-sombra);
+  max-width: 480px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  animation: rr-modal-entrar 0.2s ease-out;
+}
+
+@keyframes rr-modal-entrar {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.rr-alerta-contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+}
+
+.rr-alerta-icono {
+  font-size: 1.5rem;
+}
+
+.rr-alerta-contenido strong {
+  font-size: 1.1rem;
+  color: var(--rr-color-texto);
+}
+
+.rr-alerta-contenido p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--rr-color-texto-sec);
+}
+
+.rr-alerta-cerrar {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: transparent;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+  color: var(--rr-color-texto-sec);
+  padding: 0.25rem;
+  line-height: 1;
+}
+
+.rr-alerta-cerrar:hover {
+  color: var(--rr-color-texto);
+}
+
+/* Variantes de color */
+.rr-alerta-exito .rr-alerta-contenido strong {
+  color: var(--rr-color-exito);
+}
+
+.rr-alerta-error .rr-alerta-contenido strong {
+  color: var(--rr-color-error);
+}

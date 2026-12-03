@@ -1,5 +1,6 @@
 import './form_registro_reportes.css';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { Loader2} from 'lucide-react';
 import { useFormReporte } from './hooks/useFormReporte';
 import { useOpcionesReporte } from './hooks/useOpcionesReporte';
 import { useQueryClient } from '@tanstack/react-query';
@@ -13,11 +14,15 @@ import {
   DeclaracionRadio,
   DatosControl,
 } from './sections';
+import { Smile, Frown } from 'lucide-react';
+
+
+type TipoAlerta = 'exito' | 'error';
 
 function FormRegistroReportes() {
   const { isLoading, error: loadError, opciones, plantillasData } = useOpcionesReporte();
   const queryClient = useQueryClient();
-  const [mensajeExito, setMensajeExito] = useState<string | null>(null);
+  const [alerta, setAlerta] = useState<{ tipo: TipoAlerta; mensaje: string } | null>(null);
 
   const crearEtiqueta = async (nombre: string) => {
     const { data } = await apiClient.post('/etiquetas', { nombre });
@@ -51,12 +56,17 @@ function FormRegistroReportes() {
     submitError,
   } = useFormReporte({ plantillasData });
 
+  useEffect(() => {
+    if (submitError) {
+      setAlerta({ tipo: 'error', mensaje: submitError });
+    }
+  }, [submitError]);
+
   const handleGuardar = async () => {
-    setMensajeExito(null);
     const exito = await handleSubmit();
     if (exito) {
-      setMensajeExito('Reporte guardado exitosamente');
-      setTimeout(() => setMensajeExito(null), 5000);
+      setAlerta({ tipo: 'exito', mensaje: 'Reporte guardado exitosamente' });
+      setTimeout(() => setAlerta(null), 5000);
     }
   };
 
@@ -108,25 +118,36 @@ function FormRegistroReportes() {
         </div>
       )}
 
-      {submitError && (
-        <div className="rr-alerta rr-alerta--error" role="alert">
-          <span className="rr-alerta-icono" aria-hidden="true">
-            ⚠️
-          </span>
-          <div className="rr-alerta-contenido">
-            <strong>No se pudo guardar el reporte</strong>
-            <p>{submitError}</p>
+      {/* Overlay de spinner mientras se guarda */}
+      {submitting && (
+        <div className="rr-overlay rr-spinner-bg">
+          <div className="rr-spinner-contenido">
+            <Loader2 className="rr-spin" size={24} />
+            <span className="rr-spinner-texto">Guardando reporte...</span>
           </div>
         </div>
       )}
 
-      {mensajeExito && (
-        <div className="rr-alerta rr-alerta--exito" role="status">
-          <span className="rr-alerta-icono" aria-hidden="true">
-            ✅
-          </span>
-          <div className="rr-alerta-contenido">
-            <strong>{mensajeExito}</strong>
+      {/* Ventana emergente de éxito/error */}
+      {alerta && (
+        <div className="rr-overlay rr-alerta-bg">
+          <div className={"rr-alerta-modal rr-alerta-" + alerta.tipo}>
+            <div className="rr-alerta-contenido">
+              {alerta.tipo === 'exito' ? (
+                <span className="rr-alerta-icono"><Smile /></span>
+              ) : (
+                <span className="rr-alerta-icono"><Frown /></span>
+              )}
+              <strong>{alerta.tipo === 'exito' ? 'Éxito' : 'Error'}</strong>
+              <p>{alerta.mensaje}</p>
+            </div>
+            <button
+              type="button"
+              className="rr-alerta-cerrar"
+              onClick={() => setAlerta(null)}
+            >
+              ✕
+            </button>
           </div>
         </div>
       )}
@@ -222,3 +243,5 @@ function FormRegistroReportes() {
 }
 
 export default FormRegistroReportes;
+
+

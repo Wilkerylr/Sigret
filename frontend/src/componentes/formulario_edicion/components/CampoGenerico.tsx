@@ -218,9 +218,11 @@ const CampoListaItems: React.FC<CampoListaItemsProps> = ({
   onChange,
   deshabilitado = false,
 }) => {
-  // Normalizar: aceptar strings o objetos {id, cantidad}
+  // Normalizar: aceptar strings, números u objetos {id, cantidad}
   const lista = Array.isArray(valor)
-    ? valor.map((item) => (typeof item === 'string' ? item : String(item.id)))
+    ? valor.map((item) =>
+        typeof item === 'string' || typeof item === 'number' ? String(item) : String(item.id),
+      )
     : [];
 
   const [seleccionado, setSeleccionado] = React.useState('');
@@ -310,9 +312,14 @@ const CampoListaItemsCantidad: React.FC<CampoListaItemsCantidadProps> = ({
   const [seleccionado, setSeleccionado] = React.useState('');
   const [cantidad, setCantidad] = React.useState('1');
 
-  // Normalizar: aceptar strings o objetos {id, cantidad}
+  // Normalizar: aceptar strings, números u objetos {id, cantidad}
   const lista = Array.isArray(valor)
-    ? valor.map((item) => (typeof item === 'string' ? { id: item, cantidad: '1' } : item))
+    ? valor.map((item) => {
+        if (typeof item === 'string' || typeof item === 'number') {
+          return { id: String(item), cantidad: '1' };
+        }
+        return { id: String(item.id ?? ''), cantidad: String(item.cantidad ?? '1') };
+      })
     : [];
 
   const agregarItem = () => {

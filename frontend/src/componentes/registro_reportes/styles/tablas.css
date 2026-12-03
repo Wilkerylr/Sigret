@@ -1,0 +1,69 @@
+/* ==========================================
+   TABLAS (repuestos, etiquetas, técnicos)
+   ========================================== */
+.tabla-items {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-top: 0.5rem;
+  border-radius: var(--rr-radius);
+  border: 1px solid var(--rr-color-borde);
+}
+
+.tabla-repuestos,
+.tabla-etiquetas {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  min-width: 280px;
+}
+
+.tabla-repuestos th,
+.tabla-etiquetas th {
+  background: var(--rr-color-tabla-head);
+  color: var(--rr-color-focus);
+  font-weight: 600;
+  text-align: left;
+  padding: 0.625rem 0.75rem;
+  border-bottom: 2px solid var(--rr-color-borde);
+  white-space: nowrap;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.tabla-repuestos td,
+.tabla-etiquetas td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--rr-color-tabla-head);
+  vertical-align: middle;
+}
+
+.tabla-repuestos tr:last-child td,
+.tabla-etiquetas tr:last-child td {
+  border-bottom: none;
+}
+
+.tabla-repuestos tbody tr,
+.tabla-etiquetas tbody tr {
+  transition: background var(--rr-transition);
+}
+
+.tabla-repuestos tbody tr:hover,
+.tabla-etiquetas tbody tr:hover {
+  background: var(--rr-color-input-fondo);
+}
+
+.tabla-repuestos tbody tr:active,
+.tabla-etiquetas tbody tr:active {
+  background: var(--rr-color-tabla-head);
+}
+
+/* ---- Tabla vacía (mensaje) ---- */
+.tabla-items-vacia {
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--rr-color-texto-sec);
+  font-size: 0.85rem;
+  font-style: italic;
+}

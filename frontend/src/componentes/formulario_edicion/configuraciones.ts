@@ -267,7 +267,7 @@ function seccionServicio(): SeccionConfig {
 
 function seccionEtiquetaTecnico(opciones: OpcionesReporteConfig): SeccionConfig {
   return {
-    titulo: 'Etiqueta y Técnico',
+    titulo: 'Etiqueta y Técnicos',
     campos: [
       {
         nombre: 'etiquetaId',
@@ -278,10 +278,9 @@ function seccionEtiquetaTecnico(opciones: OpcionesReporteConfig): SeccionConfig 
         ancho: 'mitad',
       },
       {
-        nombre: 'tecnicoId',
-        etiqueta: 'Técnico',
-        tipo: 'select',
-        requerido: true,
+        nombre: 'tecnicoIds',
+        etiqueta: 'Técnicos',
+        tipo: 'lista-items',
         opciones: opciones.tecnicos,
         ancho: 'mitad',
       },
@@ -324,7 +323,9 @@ function seccionControl(requerirNumero: boolean): SeccionConfig {
         placeholder: 'Ej: REP-001',
         ancho: 'tercio',
         validacion: (v: unknown) =>
-          v && !/^REP-\d{3}$/i.test(String(v)) ? 'Formato: REP-001' : null,
+          v && !/^REP-\d+$/i.test(String(v))
+            ? 'Formato inválido. Use REP- seguido del número (ej: REP-1, REP-001, REP-1234)'
+            : null,
       },
       {
         nombre: 'fechaReporte',

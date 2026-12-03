@@ -94,13 +94,18 @@ function formatearReporte(reporte, mapaDetallesRepuestos, mapaTecnicos) {
 
   // Tecnicos: principal (FK tecnico_reporte) + adicionales (servicios_tecnicos)
   const tecnicosLista = [];
+  const tecnicoIds = [];
   if (reporte.usuarios) {
     tecnicosLista.push(reporte.usuarios.nombre_usuario + ' ' + reporte.usuarios.apellido_usuario);
+    tecnicoIds.push(reporte.usuarios.id);
   }
   if (mapaTecnicos && mapaTecnicos.has(reporte.id)) {
     for (const t of mapaTecnicos.get(reporte.id)) {
       if (!tecnicosLista.includes(t.nombre)) {
         tecnicosLista.push(t.nombre);
+      }
+      if (!tecnicoIds.includes(t.id)) {
+        tecnicoIds.push(t.id);
       }
     }
   }
@@ -119,6 +124,11 @@ function formatearReporte(reporte, mapaDetallesRepuestos, mapaTecnicos) {
     etiqueta: reporte.etiquetas_reportes?.nombre_etiqueta || null,
     etiquetaId: reporte.etiquetas_reportes?.id || null,
     tecnicos: tecnicosLista,
+    tecnico: reporte.usuarios
+      ? reporte.usuarios.nombre_usuario + ' ' + reporte.usuarios.apellido_usuario
+      : null,
+    tecnicoId: reporte.usuarios?.id || null,
+    tecnicoIds,
 
     estado: reporte.estados_equipos?.nombre || null,
     estadoId: reporte.estados_equipos?.id || null,
@@ -388,6 +398,10 @@ router.get('/:id', verificarToken, async (req, res) => {
     const mapaDetalles = await obtenerDetallesRepuestos([reporteId]);
     const reporteFormateado = formatearReporte(reporte, mapaDetalles);
     reporteFormateado.tecnicosAdicionales = tecnicosAdicionales;
+    const ids = [reporteFormateado.tecnicoId, ...tecnicosAdicionales.map((t) => t.id)].filter(
+      (id) => id != null,
+    );
+    reporteFormateado.tecnicoIds = [...new Set(ids)];
 
     res.json(reporteFormateado);
   } catch (error) {
@@ -836,6 +850,7 @@ router.put('/:id', verificarToken, async (req, res) => {
       trabajoRealizado,
       etiquetaId,
       tecnicoId,
+      tecnicos,
       estadoId,
       repuestoId,
       repuestos,
@@ -1022,6 +1037,58 @@ router.put('/:id', verificarToken, async (req, res) => {
       }
     }
 
+    // ── Procesar tecnicos[] (si se envía) ──
+    // Reemplaza el técnico principal y los adicionales (servicios_tecnicos).
+    let tecnicosNuevos = null;
+    if (Array.isArray(tecnicos)) {
+      const vistosTecnicos = new Set();
+      tecnicosNuevos = [];
+      for (const t of tecnicos) {
+        const tId = Number(t?.id ?? t?.tecnicoId ?? t);
+        if (isNaN(tId) || tId < 1) {
+          return res.status(400).json({ error: 'Cada técnico debe tener un id válido' });
+        }
+        if (vistosTecnicos.has(tId)) continue;
+        vistosTecnicos.add(tId);
+        const { data: tecnico } = await supabase
+          .from('usuarios')
+          .select('id')
+          .eq('id', tId)
+          .eq('is_delete', false)
+          .maybeSingle();
+        if (!tecnico) {
+          return res
+            .status(400)
+            .json({ error: `El técnico ${tId} no existe o está inactivo` });
+        }
+        tecnicosNuevos.push(tId);
+      }
+
+      if (tecnicosNuevos.length > 0) {
+        const { data: serviciosActuales } = await supabase
+        .from('servicios_tecnicos')
+        .select('tecnico_servicio')
+        .eq('reporte_servicio', reporteId);
+      const adicionalesActuales = (serviciosActuales || [])
+        .map((s) => s.tecnico_servicio)
+        .sort((a, b) => a - b);
+      const principalActual = reporteActual.tecnico_reporte;
+      const principalNuevo = tecnicosNuevos[0];
+      const adicionalesNuevos = [...tecnicosNuevos.slice(1)].sort((a, b) => a - b);
+      const tecnicosCambio =
+        principalActual !== principalNuevo ||
+        adicionalesActuales.length !== adicionalesNuevos.length ||
+        adicionalesActuales.some((id, i) => id !== adicionalesNuevos[i]);
+
+      if (tecnicosCambio) {
+        valoresAnteriores.tecnicos = [principalActual, ...adicionalesActuales].filter(Boolean);
+        valoresNuevos.tecnicos = tecnicosNuevos;
+        camposModificados.push('tecnicos');
+        valoresBody.tecnicoId = principalNuevo;
+      }
+      }
+    }
+
     // ── Procesar repuestos[] (si se envía) ──
     // Si el body incluye el array `repuestos`, este reemplaza por completo el
     // detalle del reporte (delete + insert idempotente). El primer elemento se
@@ -1103,8 +1170,9 @@ router.put('/:id', verificarToken, async (req, res) => {
 
     const hayCambiosCampos = Object.keys(updateData).length > 0;
     const hayCambiosRepuestos = camposModificados.includes('repuestos');
+    const hayCambiosTecnicos = camposModificados.includes('tecnicos');
 
-    if (!hayCambiosCampos && !hayCambiosRepuestos) {
+    if (!hayCambiosCampos && !hayCambiosRepuestos && !hayCambiosTecnicos) {
       return res.json({
         message: 'No se detectaron cambios',
         reporte: formatearReporte(reporteActual, await obtenerDetallesRepuestos([reporteId])),
@@ -1150,6 +1218,34 @@ router.put('/:id', verificarToken, async (req, res) => {
         if (insError) {
           logger.error('[REPORTES] Error al insertar detalle de repuestos:', insError.message);
           return res.status(500).json({ error: 'Error al actualizar los repuestos del reporte' });
+        }
+      }
+    }
+
+    // Persistir técnicos adicionales (reemplazo total)
+    if (tecnicosNuevos !== null && camposModificados.includes('tecnicos')) {
+      const { error: delTecError } = await supabase
+        .from('servicios_tecnicos')
+        .delete()
+        .eq('reporte_servicio', reporteId);
+      if (delTecError) {
+        logger.error('[REPORTES] Error al limpiar técnicos del reporte:', delTecError.message);
+        return res.status(500).json({ error: 'Error al actualizar los técnicos del reporte' });
+      }
+      const principalNuevo = tecnicosNuevos[0];
+      const serviciosInsert = tecnicosNuevos
+        .filter((tId) => tId !== principalNuevo)
+        .map((tId) => ({
+          tecnico_servicio: tId,
+          reporte_servicio: reporteId,
+        }));
+      if (serviciosInsert.length > 0) {
+        const { error: insTecError } = await supabase
+          .from('servicios_tecnicos')
+          .insert(serviciosInsert);
+        if (insTecError) {
+          logger.error('[REPORTES] Error al insertar técnicos del reporte:', insTecError.message);
+          return res.status(500).json({ error: 'Error al actualizar los técnicos del reporte' });
         }
       }
     }
